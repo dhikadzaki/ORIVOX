@@ -16,7 +16,8 @@ export type HealthCheckId =
   | 'project-structure'
   | 'build'
   | 'imports'
-  | 'cli';
+  | 'cli'
+  | 'permissions';
 
 export interface HealthCheckResult {
   id: HealthCheckId;

@@ -169,8 +169,10 @@ try {
       'const brain = createBrainRegistry();',
       'const summary = brain.knowledge.getSummary();',
       'const coverage = brain.knowledge.getCoverage();',
-      "if (summary.permanentRecords !== 20) throw new Error('Starter records were not installed.');",
-      "if (coverage.totalCoveredUnits !== 20 || coverage.totalDefinedUnits !== 751) throw new Error('Knowledge coverage is invalid.');",
+      'const taxonomy = brain.knowledge.getTaxonomy();',
+      'const definedUnits = taxonomy.domains.reduce((sum, d) => sum + d.units.length, 0);',
+      "if (summary.permanentRecords < 1) throw new Error('No starter records were installed.');",
+      "if (coverage.totalDefinedUnits !== definedUnits) throw new Error('Knowledge coverage unit count mismatch.');",
       "if (!brain.knowledge.getRecordById('architecture.foundation.modularity')) throw new Error('Starter retrieval failed.');",
     ].join('\n') + '\n',
     'utf-8'

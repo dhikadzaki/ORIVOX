@@ -465,6 +465,42 @@ export const createSystemPatrol = (options: SystemPatrolOptions): SystemPatrol =
   const doctorChecks = async (): Promise<HealthCheckResult[]> => {
     const checks: HealthCheckResult[] = [];
     checks.push(
+      await runCheck('permissions', 'Filesystem permissions', async () => {
+        const checkPaths = [
+          options.cwd,
+          path.join(options.packageRoot, 'dist'),
+          path.join(options.packageRoot, 'dist', 'data'),
+        ];
+        const errors: string[] = [];
+        for (const checkPath of checkPaths) {
+          if (!(await pathExists(checkPath))) continue;
+          try {
+            await access(checkPath, constants.R_OK);
+          } catch {
+            errors.push(`${checkPath} is not readable`);
+          }
+        }
+        if (errors.length > 0) {
+          return result(
+            'permissions',
+            'Filesystem permissions',
+            'FAIL',
+            `${errors.length} path${errors.length === 1 ? '' : 's'} have permission issues.`,
+            {
+              details: errors,
+              action: 'Verify that the ORIVOX directories have read permissions.',
+            }
+          );
+        }
+        return result(
+          'permissions',
+          'Filesystem permissions',
+          'PASS',
+          'All required paths have read access.'
+        );
+      })
+    );
+    checks.push(
       await runCheck('versions', 'Version consistency', async () => {
         const packageJson = await readJsonObject(
           path.join(options.packageRoot, 'package.json')

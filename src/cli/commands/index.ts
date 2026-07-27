@@ -1,6 +1,8 @@
 import { CommandContext } from '../../application/commandContext.js';
 import { commandCatalog } from '../../application/commands/helpCommand.js';
 import { print, printError } from '../output.js';
+import { parseLogFlags } from '../logger.js';
+import { formatUserError } from '../user-error.js';
 import { executeArchitect } from './architect.js';
 import { executeDefault } from './default.js';
 import { executeDoctor } from './doctor.js';
@@ -45,16 +47,22 @@ export const run = async (
   argv: string[],
   context: CommandContext
 ): Promise<number> => {
-  const [commandName, ...args] = argv;
+  const remainingArgs = parseLogFlags(argv);
+  const [commandName, ...args] = remainingArgs;
 
   if (
     commandName &&
     argumentFreeCommands.has(commandName) &&
-    args.length > 0
+    args.length > 0 &&
+    !args.includes('--help') &&
+    !args.includes('-h')
   ) {
-    printError(
-      `Unexpected argument${args.length === 1 ? '' : 's'} for '${commandName}': ${args.join(', ')}`
-    );
+    const error = formatUserError({
+      problem: `Unexpected arguments for '${commandName}'.`,
+      cause: args.join(', '),
+      solution: `Run \`orivox help\` to see correct usage for '${commandName}'.`,
+    });
+    printError(error);
     return 2;
   }
 
@@ -62,55 +70,48 @@ export const run = async (
     case 'help':
     case '--help':
     case '-h':
-      await executeHelp();
-      return 0;
+      return executeHelp();
     case 'version':
     case '--version':
     case '-v':
       print(context.version);
       return 0;
     case 'status':
-      await executeStatus(args, context);
-      return 0;
+      return executeStatus(args, context);
     case 'doctor':
       return executeDoctor(args, context);
     case 'identity':
-      await executeIdentity();
-      return 0;
+      return executeIdentity();
     case 'init':
       return executeInit(args, context);
     case 'scope':
       return executeScope(args);
     case 'knowledge':
-      await executeKnowledge(context);
-      return 0;
+      return executeKnowledge(context);
     case 'principles':
-      await executePrinciples();
-      return 0;
+      return executePrinciples();
     case 'patterns':
-      await executePatterns();
-      return 0;
+      return executePatterns();
     case 'styles':
-      await executeStyles();
-      return 0;
+      return executeStyles();
     case 'standards':
-      await executeStandards();
-      return 0;
+      return executeStandards();
     case 'technologies':
-      await executeTechnologies();
-      return 0;
+      return executeTechnologies();
     case 'quality':
-      await executeQuality();
-      return 0;
+      return executeQuality();
     case 'architect':
       return executeArchitect(args);
     case undefined:
     case '':
-      await executeDefault(args, context);
-      return 0;
+      return executeDefault(args, context);
     default:
-      printError(`Unknown command: ${commandName}`);
-      printError('Run `orivox help` to list available commands.');
+      const error = formatUserError({
+        problem: `Unknown command: ${commandName}`,
+        cause: `'${commandName}' is not a recognized ORIVOX command.`,
+        solution: 'Run `orivox help` to list available commands.',
+      });
+      printError(error);
       return 2;
   }
 };
