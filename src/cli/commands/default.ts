@@ -19,7 +19,10 @@ export const executeDefault = async (
     section('Readiness');
     statusLine('Workspace', result.workspace.initialized ? 'initialized' : 'not initialized', result.workspace.initialized);
     bullet('Path', result.cwd);
-    bullet('Provider', `${result.providerName} (${result.providerReady ? 'available' : 'not configured'})`);
+    bullet(
+      'Provider',
+      `${result.providerName} (${result.providerReady ? 'configured' : 'not configured'})`
+    );
     return 0;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

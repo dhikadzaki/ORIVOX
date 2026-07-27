@@ -1,3 +1,17 @@
+export interface WorkspaceProviderRetryPolicy {
+  maxAttempts: number;
+  baseDelayMs: number;
+}
+
+export interface WorkspaceProviderConfig {
+  name: string;
+  model?: string;
+  endpoint?: string;
+  timeoutMs?: number;
+  retry?: WorkspaceProviderRetryPolicy;
+  credentialEnv?: string;
+}
+
 export interface Workspace {
   name: string;
   version: string;
@@ -5,6 +19,7 @@ export interface Workspace {
   initialized: boolean;
   createdAt: string;
   updatedAt: string;
+  provider?: WorkspaceProviderConfig;
 }
 
 export interface WorkspaceSummary {

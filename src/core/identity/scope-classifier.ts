@@ -83,7 +83,11 @@ const defaultRules: ScopeRules = {
 };
 
 const normalize = (text: string): string => {
-  return text
+  const latin = text
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\x00-\x7f]/g, '');
+  return latin
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
@@ -162,6 +166,16 @@ export const evaluateScope = (
   const normalized = normalize(request);
 
   if (normalized.length === 0) {
+    if (request.length > 0) {
+      return {
+        request,
+        classification: 'NEEDS_CLARIFICATION',
+        confidence: 'low',
+        score: 0,
+        matchedIndicators: [],
+        reason: 'The request does not contain recognizable architecture indicators.',
+      };
+    }
     return {
       request,
       classification: 'NEEDS_CLARIFICATION',

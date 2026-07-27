@@ -125,11 +125,28 @@ const executeRecommend = async (args: string[]): Promise<number> => {
 export const executeArchitect = async (args: string[]): Promise<number> => {
   const [subcommand, ...subArgs] = args;
 
+  if (subcommand === '--help' || subcommand === '-h' || subcommand === undefined || subcommand === '') {
+    print(`${c('bold')}Usage:${c('reset')} orivox architect recommend [flags]`);
+    print();
+    print('Recommend an architecture style using deterministic rules.');
+    print();
+    print(`${c('bold')}Flags:${c('reset')}`);
+    print('  --team-size=<size>         small, medium, large');
+    print('  --domain=<complexity>      small, medium, large');
+    print('  --deployment=<unit>        single, distributed');
+    print('  --throughput=<level>       low, medium, high');
+    print('  --communication-style=<s>  sync, async');
+    print('  --coupling=<level>         loose, tight');
+    print('  --latency=<level>          low, medium, high');
+    print('  --domain-boundaries=<b>    clear, emerging');
+    return 0;
+  }
+
   switch (subcommand) {
     case 'recommend':
       return executeRecommend(subArgs);
     default:
-      printError(`${c('yellow')}⚠${c('reset')}  Unknown subcommand: ${subcommand ?? ''}`);
+      printError(`${c('yellow')}⚠${c('reset')}  Unknown subcommand: ${subcommand}`);
       printError('Usage: orivox architect recommend [flags]');
       return 2;
   }

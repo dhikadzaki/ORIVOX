@@ -18,6 +18,11 @@ export const executeStatus = async (
       result.workspace.initialized
     );
     bullet('Provider', result.providerName);
+    if (result.providerModel) bullet('Provider model', result.providerModel);
+    if (result.providerSource) bullet('Provider source', result.providerSource);
+    if (result.providerConnectivity) {
+      bullet('Provider connectivity', result.providerConnectivity);
+    }
     statusLine('Provider ready', result.providerReady ? 'yes' : 'no', result.providerReady);
     statusLine('System ready', result.ready ? 'yes' : 'no', result.ready);
     print();
