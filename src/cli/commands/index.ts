@@ -18,6 +18,7 @@ import { executeStandards } from './standards.js';
 import { executeStatus } from './status.js';
 import { executeStyles } from './styles.js';
 import { executeTechnologies } from './technologies.js';
+import { executeProvider } from './provider.js';
 
 export const COMMAND_NAMES = Object.freeze(
   commandCatalog.flatMap((entry) =>
@@ -80,6 +81,8 @@ export const run = async (
       return executeStatus(args, context);
     case 'doctor':
       return executeDoctor(args, context);
+    case 'provider':
+      return executeProvider(args, context);
     case 'identity':
       return executeIdentity();
     case 'init':

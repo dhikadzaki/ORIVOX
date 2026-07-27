@@ -196,6 +196,30 @@ describe('system patrol', () => {
     );
   });
 
+  it('never invokes provider network checks during startup or doctor', async () => {
+    const cwd = await createTemporaryDirectory();
+    let networkChecks = 0;
+    const provider: ReasoningProvider = {
+      name: 'local-status',
+      isAvailable: () => true,
+      healthCheck: async () => {
+        networkChecks += 1;
+        throw new Error('must not run');
+      },
+      testConnection: async () => {
+        networkChecks += 1;
+        throw new Error('must not run');
+      },
+      analyze: async () => ({ result: 'x', provider: 'local-status', meta: {} }),
+    };
+
+    const startup = await createPatrol(cwd, provider).inspect({ mode: 'startup' });
+    const doctor = await createPatrol(cwd, provider).inspect({ mode: 'doctor' });
+    assert.equal(networkChecks, 0);
+    assert.equal(startup.checks.find((check) => check.id === 'provider')?.status, 'PASS');
+    assert.equal(doctor.checks.find((check) => check.id === 'provider')?.status, 'PASS');
+  });
+
   it('reports missing runtime files with an actionable filesystem failure', async () => {
     const cwd = await createTemporaryDirectory();
     const packageRoot = await createTemporaryDirectory();

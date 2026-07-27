@@ -125,6 +125,10 @@ orivox doctor --repair # Apply supported, data-preserving repairs
 orivox identity     # Display the ORIVOX identity, role, principles, and scope
 orivox init [name]  # Initialize an ORIVOX workspace in the current directory
 orivox scope "..."  # Evaluate whether a request is within ORIVOX scope
+orivox provider list   # List registered reasoning providers
+orivox provider status # Show local provider configuration without connecting
+orivox provider test   # Explicitly test selected-provider connectivity
+orivox --provider ollama status # Override selection for this invocation only
 
 # Phase 3 — Architecture Knowledge Engine
 orivox knowledge                   # Knowledge engine summary
@@ -186,6 +190,54 @@ Available flags: `--team-size`, `--domain`, `--deployment`, `--throughput`,
 
 The output includes the recommended architecture style, a confidence score,
 dimensional scores (0-100), matched rules, alternatives, and tradeoffs.
+
+### Reasoning providers
+
+ORIVOX includes `noop`, `openai`, and `ollama` reasoning providers. Provider
+selection follows this precedence:
+
+```text
+--provider > ORIVOX_PROVIDER > .orivox/workspace.json > noop
+```
+
+Environment values can select a provider and model without changing workspace
+configuration:
+
+```bash
+export ORIVOX_PROVIDER=openai
+export ORIVOX_MODEL=gpt-4.1-mini
+export OPENAI_API_KEY=your-key
+
+export ORIVOX_PROVIDER=ollama
+export ORIVOX_MODEL=llama3.2
+export OLLAMA_HOST=http://127.0.0.1:11434
+```
+
+Workspace configuration stores only non-secret settings and the name of the
+environment variable containing a credential:
+
+```json
+{
+  "provider": {
+    "name": "openai",
+    "model": "gpt-4.1-mini",
+    "endpoint": "https://api.openai.com/v1",
+    "timeoutMs": 30000,
+    "retry": {
+      "maxAttempts": 2,
+      "baseDelayMs": 250
+    },
+    "credentialEnv": "OPENAI_API_KEY"
+  }
+}
+```
+
+The `provider` object is an optional field inside the existing complete
+`.orivox/workspace.json` document. API keys are never valid workspace fields.
+`provider status` and normal doctor execution are local-only. Only
+`provider test` explicitly performs a bounded connectivity request. See
+`docs/reasoning-providers.md` for contracts, fallback behavior, and security
+limits.
 
 ### Health checks and recovery
 
@@ -294,7 +346,8 @@ data/knowledge/
 - Phase 3 — Architecture Knowledge Engine (rule-based recommendation) ✅
 - Phase 3 — Brain Core Architecture (modular brain) ✅
 - Phase 3.5 - Software Architecture Knowledge Foundation (framework and starter package) ✅
-- Phase 4 — Knowledge ingestion, project analysis, and AI provider integration
+- Phase 4.1 — AI provider foundation ✅
+- Phase 4 — Knowledge ingestion, project analysis, and later AI workflows
 
 ## License
 

@@ -33,6 +33,11 @@ export const commandCatalog = deepFreeze<CommandHelp[]>([
         description: 'Run full system diagnostics and optional safe recovery.',
       },
       {
+        command: 'provider',
+        name: 'orivox provider <list|status|test>',
+        description: 'List, inspect, or explicitly test reasoning providers.',
+      },
+      {
         command: 'identity',
         name: 'orivox identity',
         description: 'Explain what ORIVOX is and its scope.',

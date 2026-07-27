@@ -34,7 +34,8 @@ Startup inspection is read-only and checks:
 - Bundled package discovery and checksum integrity.
 - Permanent repository records, relationships, and source references.
 - Record and relationship index parity with repository state.
-- Reasoning provider contract and availability.
+- Selected reasoning provider, local configuration, model, safe endpoint,
+  credential presence, and an explicit `not tested` connectivity state.
 - Working-directory read/write access.
 - Package identity, version, and workspace configuration contracts.
 - Required runtime files and bundled knowledge data.
@@ -42,6 +43,12 @@ Startup inspection is read-only and checks:
 The default `noop` reasoning provider reports `WARNING`, not `FAIL`. ORIVOX's
 deterministic identity, scope, knowledge, and recommendation features remain
 available without provider-backed analysis.
+
+Startup and doctor checks never contact OpenAI or Ollama. Run `orivox provider
+test` to make an explicit, timeout-bounded connectivity request. Provider
+connectivity and credential failures remain non-fatal to deterministic ORIVOX
+features, although the focused connectivity-test command returns an operational
+failure when its requested test cannot succeed.
 
 ## Doctor Inspection
 

@@ -1,5 +1,12 @@
 import assert from 'node:assert';
-import { mkdtemp, rm, symlink } from 'node:fs/promises';
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -23,13 +30,28 @@ afterEach(async () => {
   );
 });
 
-const runCli = (cwd: string, args: string[]) =>
-  spawnSync(process.execPath, [entry, ...args], {
+const runCli = (
+  cwd: string,
+  args: string[],
+  environment: NodeJS.ProcessEnv = {}
+) => {
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    NO_COLOR: '1',
+    ...environment,
+  };
+  delete env.OPENAI_API_KEY;
+  delete env.ORIVOX_PROVIDER;
+  delete env.ORIVOX_MODEL;
+  delete env.OLLAMA_HOST;
+  Object.assign(env, environment);
+  return spawnSync(process.execPath, [entry, ...args], {
     cwd,
     encoding: 'utf-8',
     timeout: 30_000,
-    env: { ...process.env, NO_COLOR: '1' },
+    env,
   });
+};
 
 describe('CLI reliability', () => {
   it('runs startup patrol before normal commands', async () => {
@@ -137,5 +159,83 @@ describe('CLI reliability', () => {
 
     assert.strictEqual(result.status, 0, result.stderr);
     assert(result.stdout.includes('Available commands'));
+  });
+
+  it('lists providers and reports local status without network access', async () => {
+    const cwd = await createTemporaryDirectory();
+    const listed = runCli(cwd, ['provider', 'list']);
+    assert.strictEqual(listed.status, 0, listed.stderr);
+    assert(listed.stdout.includes('noop (selected)'));
+    assert(listed.stdout.includes('openai'));
+    assert(listed.stdout.includes('ollama'));
+
+    const status = runCli(cwd, ['provider', 'status']);
+    assert.strictEqual(status.status, 0, status.stderr);
+    assert(status.stdout.includes('Selected provider: noop'));
+    assert(status.stdout.includes('Connectivity: not-tested'));
+
+    const tested = runCli(cwd, ['provider', 'test']);
+    assert.strictEqual(tested.status, 1);
+    assert(tested.stdout.includes('deterministic reasoning remains available'));
+  });
+
+  it('uses a temporary CLI provider override without modifying workspace config', async () => {
+    const cwd = await createTemporaryDirectory();
+    const workspaceDirectory = path.join(cwd, '.orivox');
+    const workspacePath = path.join(workspaceDirectory, 'workspace.json');
+    const original = `${JSON.stringify(
+      {
+        name: 'cli-override',
+        version: '0.1.0',
+        path: cwd,
+        initialized: true,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        provider: { name: 'openai', model: 'workspace-model' },
+      },
+      null,
+      2
+    )}\n`;
+    await mkdir(workspaceDirectory);
+    await writeFile(workspacePath, original, 'utf-8');
+
+    const result = runCli(cwd, [
+      '--provider',
+      'ollama',
+      'provider',
+      'status',
+    ]);
+    assert.strictEqual(result.status, 0, result.stderr);
+    assert(result.stdout.includes('Selected provider: ollama'));
+    assert(result.stdout.includes('Selection source: cli'));
+    assert(result.stdout.includes('Model: llama3.2'));
+    assert.strictEqual(
+      await readFile(workspacePath, 'utf-8'),
+      original
+    );
+  });
+
+  it('reports provider credentials safely in doctor without probing externally', async () => {
+    const cwd = await createTemporaryDirectory();
+    const secret = 'sk-super-secret-value-123456';
+    const result = runCli(cwd, ['doctor'], {
+      ORIVOX_PROVIDER: 'openai',
+      ORIVOX_MODEL: 'gpt-doctor-test',
+      OPENAI_API_KEY: secret,
+    });
+
+    assert.strictEqual(result.status, 0, result.stderr);
+    assert(result.stdout.includes('openai is configured; connectivity was not tested'));
+    assert(result.stdout.includes('Model: gpt-doctor-test'));
+    assert(result.stdout.includes('Credentials: present'));
+    assert(!result.stdout.includes(secret));
+    assert(!result.stderr.includes(secret));
+  });
+
+  it('rejects malformed global provider options as usage errors', async () => {
+    const cwd = await createTemporaryDirectory();
+    const result = runCli(cwd, ['--provider', '--debug', 'status']);
+    assert.strictEqual(result.status, 2);
+    assert(result.stderr.includes('--provider option requires'));
   });
 });
