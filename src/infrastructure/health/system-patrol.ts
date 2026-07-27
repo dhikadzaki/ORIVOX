@@ -26,6 +26,8 @@ import {
 } from '../../core/brain/index.js';
 import { ReasoningProvider } from '../../core/reasoning/engine.js';
 import { WorkspaceError } from '../../core/knowledge/workspace.js';
+import { ProviderConfiguration } from '../config/providerConfig.js';
+import { redactText } from '../security/redaction.js';
 
 interface SystemPatrolOptions {
   cwd: string;
@@ -33,6 +35,7 @@ interface SystemPatrolOptions {
   packageRoot: string;
   workspaceRepository: WorkspaceRepository;
   provider: ReasoningProvider;
+  providerConfiguration?: ProviderConfiguration;
   commandNames: readonly string[];
   packageSource?: KnowledgePackageSource;
   getBrain?: () => BrainRegistry;
@@ -84,7 +87,7 @@ const listFiles = async (directory: string): Promise<string[]> => {
 };
 
 const failedMessage = (error: unknown): string =>
-  error instanceof Error ? error.message : String(error);
+  redactText(error instanceof Error ? error.message : String(error));
 
 export const createSystemPatrol = (options: SystemPatrolOptions): SystemPatrol => {
   const packageSource =
@@ -368,28 +371,43 @@ export const createSystemPatrol = (options: SystemPatrolOptions): SystemPatrol =
         ) {
           throw new Error('Provider does not implement the required contract.');
         }
-        const healthCheck = (
-          options.provider as ReasoningProvider & {
-            healthCheck?: () => Promise<{ available: boolean; message?: string }>;
-          }
-        ).healthCheck;
-        const available = healthCheck
-          ? (await healthCheck()).available
-          : options.provider.isAvailable();
+        const configuration = options.providerConfiguration;
+        const available = configuration?.configured ?? options.provider.isAvailable();
+        const details = configuration
+          ? [
+              `Selected: ${configuration.name} (${configuration.source}).`,
+              `Model: ${configuration.model ?? 'not configured'}.`,
+              ...(configuration.endpoint
+                ? [`Endpoint: ${configuration.endpoint}.`]
+                : []),
+              `Credentials: ${configuration.credentialRequired
+                ? configuration.credentialPresent
+                  ? 'present'
+                  : 'missing'
+                : 'not required'}.`,
+              'Connectivity: not tested.',
+              ...configuration.issues,
+            ]
+          : undefined;
         if (!available) {
           return result(
             'provider',
             'Provider',
             'WARNING',
-            `${options.provider.name} is not configured; deterministic features remain available.`,
-            { action: 'Configure a reasoning provider when provider-backed analysis is required.' }
+            `${configuration?.name ?? options.provider.name} is not configured; deterministic features remain available.`,
+            {
+              details,
+              action:
+                'Configure a reasoning provider when provider-backed analysis is required.',
+            }
           );
         }
         return result(
           'provider',
           'Provider',
           'PASS',
-          `${options.provider.name} is available.`
+          `${configuration?.name ?? options.provider.name} is configured; connectivity was not tested.`,
+          { details }
         );
       })
     );

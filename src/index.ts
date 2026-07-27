@@ -8,13 +8,16 @@ import { createCommandContext } from './application/commandContext.js';
 import { COMMAND_NAMES, run } from './cli/commands/index.js';
 import { printHealthReport } from './cli/health-report.js';
 import { printError } from './cli/output.js';
+import { parseGlobalOptions } from './cli/global-options.js';
 import {
   loadPackageMetadata,
   locatePackageRoot,
 } from './infrastructure/config/packageMetadata.js';
 import { createSystemPatrol } from './infrastructure/health/system-patrol.js';
-import { createNoopProvider } from './infrastructure/providers/noopProvider.js';
+import { resolveProviderConfiguration } from './infrastructure/config/providerConfig.js';
+import { createProviderRegistry } from './infrastructure/providers/providerRegistry.js';
 import { createFileWorkspaceRepository } from './infrastructure/storage/workspaceRepository.js';
+import { redactText } from './infrastructure/security/redaction.js';
 import {
   BrainRegistry,
   createBrainRegistry,
@@ -24,13 +27,37 @@ import {
 export const main = async (
   argv: string[] = process.argv.slice(2)
 ): Promise<number> => {
+  const globalOptions = parseGlobalOptions(argv);
+  if (globalOptions.error) {
+    printError(globalOptions.error);
+    printError('Usage: orivox [--provider <name>] <command>');
+    return 2;
+  }
+  const commandArgv = globalOptions.argv;
   const cwd = process.cwd();
   const [packageMetadata, packageRoot] = await Promise.all([
     loadPackageMetadata(),
     locatePackageRoot(),
   ]);
   const workspaceRepository = createFileWorkspaceRepository(cwd);
-  const provider = createNoopProvider();
+  let workspace = null;
+  try {
+    workspace = await workspaceRepository.load();
+  } catch {
+    // System patrol reports invalid workspace configuration without blocking startup.
+  }
+  const providerRegistry = createProviderRegistry();
+  const providerDescriptors = providerRegistry.list();
+  const providerConfiguration = resolveProviderConfiguration({
+    workspace,
+    env: process.env,
+    providerOverride: globalOptions.providerOverride,
+    supportedProviders: providerDescriptors.map((provider) => provider.name),
+    credentialEnvironments: Object.fromEntries(
+      providerDescriptors.map((provider) => [provider.name, provider.credentialEnv])
+    ),
+  });
+  const provider = providerRegistry.create(providerConfiguration, process.env);
   const packageSource = createBundledKnowledgePackageSource();
   let brain: BrainRegistry | undefined;
   const getBrain = (): BrainRegistry => {
@@ -43,6 +70,7 @@ export const main = async (
     cwd,
     workspaceRepository,
     provider,
+    providerConfiguration,
     commandNames: COMMAND_NAMES,
     packageSource,
     getBrain,
@@ -52,18 +80,20 @@ export const main = async (
     cwd,
     workspaceRepository,
     provider,
+    providerConfiguration,
+    providerRegistry,
     patrol,
     getBrain,
   });
 
   let healthExitCode = 0;
-  if (argv[0] !== 'doctor') {
+  if (commandArgv[0] !== 'doctor') {
     const report = await patrol.inspect({ mode: 'startup' });
     printHealthReport(report, 'Startup Health');
     if (report.status === 'FAIL') healthExitCode = 1;
   }
 
-  const commandExitCode = await run(argv, context);
+  const commandExitCode = await run(commandArgv, context);
   return Math.max(healthExitCode, commandExitCode);
 };
 
@@ -83,10 +113,10 @@ if (isDirectExecution()) {
       process.exitCode = exitCode;
     })
     .catch((error: unknown) => {
-      const message = error instanceof Error ? error.message : String(error);
+      const message = redactText(error instanceof Error ? error.message : String(error));
       printError(`Error: ${message}`);
       if (process.env.ORIVOX_DEBUG && error instanceof Error && error.stack) {
-        printError(error.stack);
+        printError(redactText(error.stack));
       }
       process.exitCode = 1;
     });

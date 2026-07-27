@@ -1,4 +1,8 @@
 import process from 'node:process';
+import {
+  redactSensitive,
+  redactText,
+} from '../infrastructure/security/redaction.js';
 
 export type LogLevel = 'TRACE' | 'DEBUG' | 'INFO' | 'WARN' | 'ERROR';
 
@@ -68,10 +72,10 @@ const formatLog = (
   const timestamp = formatTimestamp();
   const contextStr =
     context && Object.keys(context).length > 0
-      ? ` ${JSON.stringify(context)}`
+      ? ` ${JSON.stringify(redactSensitive(context))}`
       : '';
 
-  return `${dim}${timestamp}${reset} ${color}${bold}${level.padEnd(5)}${reset} ${message}${contextStr}`;
+  return `${dim}${timestamp}${reset} ${color}${bold}${level.padEnd(5)}${reset} ${redactText(message)}${contextStr}`;
 };
 
 export const trace = (message: string, context?: Record<string, unknown>): void => {
