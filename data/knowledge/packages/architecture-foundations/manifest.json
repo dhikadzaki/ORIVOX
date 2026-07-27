@@ -1,0 +1,16 @@
+{
+  "id": "architecture-foundations",
+  "name": "Architecture Foundations",
+  "version": "1.0.0",
+  "description": "A starter package of sourced concepts for foundational software architecture reasoning.",
+  "dependencies": [],
+  "knowledgeCount": 20,
+  "relationshipCount": 28,
+  "sourceCount": 9,
+  "checksum": "fnv1a32:bbc28f08",
+  "status": "ready",
+  "taxonomyDomains": [
+    "architecture-foundations"
+  ],
+  "lastReviewedAt": "2026-07-26"
+}

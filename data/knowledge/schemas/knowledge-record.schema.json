@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "knowledge-record.schema.json",
+  "title": "Knowledge Record",
+  "description": "A normalized architecture knowledge record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "name",
+    "summary",
+    "description",
+    "status",
+    "version",
+    "packageId",
+    "taxonomyIds",
+    "tags",
+    "contexts",
+    "forces",
+    "benefits",
+    "liabilities",
+    "risks",
+    "contraindications",
+    "alternatives",
+    "qualityAttributes",
+    "relationshipIds",
+    "sources",
+    "disagreements",
+    "lastReviewedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "architecture-foundation",
+        "architecture-style",
+        "design-pattern",
+        "quality-attribute",
+        "distributed-systems-concept",
+        "data-architecture-concept",
+        "api-integration-concept",
+        "security-architecture-concept",
+        "cloud-infrastructure-concept",
+        "devops-delivery-concept",
+        "observability-concept",
+        "architecture-documentation",
+        "domain-driven-design-concept",
+        "architecture-governance",
+        "technology",
+        "domain-knowledge"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "needs-review",
+        "disputed",
+        "deprecated",
+        "verified"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "packageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxonomyIds": {
+      "$ref": "#/$defs/stringArray",
+      "minItems": 1
+    },
+    "tags": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "contexts": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "forces": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "benefits": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "liabilities": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "risks": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "contraindications": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "alternatives": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "qualityAttributes": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "qualityAttributeScenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "stimulus",
+          "environment",
+          "artifact",
+          "response",
+          "responseMeasure"
+        ],
+        "properties": {
+          "source": { "type": "string", "minLength": 1 },
+          "stimulus": { "type": "string", "minLength": 1 },
+          "environment": { "type": "string", "minLength": 1 },
+          "artifact": { "type": "string", "minLength": 1 },
+          "response": { "type": "string", "minLength": 1 },
+          "responseMeasure": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "technologyProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "capabilities",
+        "strengths",
+        "limitations",
+        "commonUseCases",
+        "operationalComplexity",
+        "scalingModel",
+        "consistencyModel",
+        "deploymentModel",
+        "licensingCategory",
+        "maturity",
+        "ecosystem",
+        "integrationRelationships",
+        "incompatibleAssumptions"
+      ],
+      "properties": {
+        "category": { "type": "string", "minLength": 1 },
+        "capabilities": { "$ref": "#/$defs/stringArray" },
+        "strengths": { "$ref": "#/$defs/stringArray" },
+        "limitations": { "$ref": "#/$defs/stringArray" },
+        "commonUseCases": { "$ref": "#/$defs/stringArray" },
+        "operationalComplexity": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "scalingModel": { "type": "string", "minLength": 1 },
+        "consistencyModel": { "type": "string", "minLength": 1 },
+        "deploymentModel": { "type": "string", "minLength": 1 },
+        "licensingCategory": { "type": "string", "minLength": 1 },
+        "maturity": {
+          "type": "string",
+          "enum": ["emerging", "established", "mature", "declining"]
+        },
+        "ecosystem": { "$ref": "#/$defs/stringArray" },
+        "integrationRelationships": { "$ref": "#/$defs/stringArray" },
+        "incompatibleAssumptions": { "$ref": "#/$defs/stringArray" }
+      }
+    },
+    "domainProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "businessConcepts",
+        "commonWorkflows",
+        "typicalActors",
+        "criticalData",
+        "qualityAttributePriorities",
+        "typicalIntegrations",
+        "commonRisks",
+        "regulatoryConsiderations",
+        "architecturalImplications",
+        "unresolvedJurisdictionRequirements"
+      ],
+      "properties": {
+        "businessConcepts": { "$ref": "#/$defs/stringArray" },
+        "commonWorkflows": { "$ref": "#/$defs/stringArray" },
+        "typicalActors": { "$ref": "#/$defs/stringArray" },
+        "criticalData": { "$ref": "#/$defs/stringArray" },
+        "qualityAttributePriorities": { "$ref": "#/$defs/stringArray" },
+        "typicalIntegrations": { "$ref": "#/$defs/stringArray" },
+        "commonRisks": { "$ref": "#/$defs/stringArray" },
+        "regulatoryConsiderations": { "$ref": "#/$defs/stringArray" },
+        "architecturalImplications": { "$ref": "#/$defs/stringArray" },
+        "unresolvedJurisdictionRequirements": { "$ref": "#/$defs/stringArray" }
+      }
+    },
+    "relationshipIds": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sourceId",
+          "supportedClaims"
+        ],
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supportedClaims": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "disagreements": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "lastReviewedAt": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "verified" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": { "sources": { "minItems": 1 } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "type": { "const": "quality-attribute" } },
+        "required": ["type"]
+      },
+      "then": {
+        "required": ["qualityAttributeScenarios"],
+        "properties": {
+          "qualityAttributeScenarios": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "type": { "const": "technology" } },
+        "required": ["type"]
+      },
+      "then": { "required": ["technologyProfile"] }
+    },
+    {
+      "if": {
+        "properties": { "type": { "const": "domain-knowledge" } },
+        "required": ["type"]
+      },
+      "then": { "required": ["domainProfile"] }
+    }
+  ],
+  "$defs": {
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

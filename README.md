@@ -93,7 +93,8 @@ behavior. Current coverage is reported in `docs/brain/knowledge-coverage.md`.
 
 ## Installation
 
-Requires Node.js >= 22.
+Requires Node.js 22.13 or newer within Node.js 22, or Node.js >= 24, with npm
+>= 10. Node.js 23 is not supported by the development toolchain.
 
 ```bash
 npm install
@@ -119,8 +120,10 @@ node dist/src/index.js
 orivox              # Display the startup banner and readiness status
 orivox help         # Display available commands
 orivox status       # Display version, workspace, configuration, and readiness
+orivox doctor       # Run the complete system health inspection
+orivox doctor --repair # Apply supported, data-preserving repairs
 orivox identity     # Display the ORIVOX identity, role, principles, and scope
-orivox init         # Initialize an ORIVOX workspace in the current directory
+orivox init [name]  # Initialize an ORIVOX workspace in the current directory
 orivox scope "..."  # Evaluate whether a request is within ORIVOX scope
 
 # Phase 3 — Architecture Knowledge Engine
@@ -184,6 +187,24 @@ Available flags: `--team-size`, `--domain`, `--deployment`, `--throughput`,
 The output includes the recommended architecture style, a confidence score,
 dimensional scores (0-100), matched rules, alternatives, and tradeoffs.
 
+### Health checks and recovery
+
+Every command except `doctor` starts with a read-only health patrol. It checks
+the workspace, Brain composition, knowledge contracts and package checksum,
+repository/index consistency, provider status, storage, configuration, and
+required runtime files. A missing reasoning provider is a warning because all
+deterministic features remain available.
+
+Use `orivox doctor` for the startup checks plus version, dependency, project
+structure, build freshness, emitted import, and command-registry checks. The
+command only changes state when `--repair` is provided. Workspace recovery
+preserves invalid configuration as a timestamped backup before creating a
+valid replacement.
+
+Exit codes are stable for automation: `0` means success (including warnings),
+`1` means an operational or health failure, and `2` means invalid command-line
+usage. See `docs/system-health.md` for the check and recovery contracts.
+
 ## Development scripts
 
 | Script | Purpose |
@@ -193,12 +214,14 @@ dimensional scores (0-100), matched rules, alternatives, and tradeoffs.
 | `npm run dev` | Watch and compile TypeScript |
 | `npm run test` | Build and run automated tests |
 | `npm run typecheck` | Run TypeScript without emitting files |
-| `npm run lint` | Run the compiler-backed static check |
+| `npm run lint` | Run ESLint over source and tests |
+| `npm run test:coverage` | Run tests and enforce line, function, and branch coverage thresholds |
+| `npm run audit` | Reject high-severity production or development dependency vulnerabilities |
 | `npm run start` | Run the CLI from the built output |
 | `npm run orivox` | Build and run the CLI |
 | `npm run verify:knowledge` | Validate bundled knowledge integrity and coverage |
 | `npm run verify:package` | Pack, install, and smoke-test the distributable CLI |
-| `npm run verify` | Run static checks, tests, knowledge verification, and package verification |
+| `npm run verify` | Run the complete release quality gate |
 
 ### Release verification
 
@@ -212,7 +235,9 @@ Production builds clean `dist/` before compiling. `npm pack` runs a fresh build
 and publishes only the compiled CLI modules, bundled knowledge data,
 documentation, README, and LICENSE. The package smoke test installs the tarball
 in an isolated temporary directory and executes the installed `orivox --help`
-binary.
+binary. The complete gate also enforces TypeScript, ESLint, test coverage,
+knowledge integrity, and dependency audit checks. GitHub Actions runs the same
+gate on Node.js 22.13, the current Node.js 22 release, and Node.js 24.
 
 ## Architecture
 
@@ -274,8 +299,3 @@ data/knowledge/
 ## License
 
 MIT. See `LICENSE`.
-# ORIVOX
-# ORIVOX
-# ORIVOX
-# ORIVOX
-# ORIVOX

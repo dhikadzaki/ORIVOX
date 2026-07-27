@@ -1,0 +1,55 @@
+{
+  "name": "orivox",
+  "version": "0.1.0",
+  "description": "ORIVOX — A specialized Software Architect CLI application.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "bin": {
+    "orivox": "dist/src/index.js"
+  },
+  "files": [
+    "dist/data",
+    "dist/src",
+    "docs",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc && node scripts/copy-data.mjs",
+    "dev": "tsc --watch",
+    "start": "node dist/src/index.js",
+    "orivox": "npm run build && node dist/src/index.js",
+    "test": "npm run build && node --test \"dist/tests/**/*.test.js\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-functions=75 --test-coverage-branches=70 --test-coverage-include=\"dist/src/**/*.js\" \"dist/tests/**/*.test.js\"",
+    "audit": "npm audit --audit-level=high",
+    "verify:knowledge": "npm run build && node scripts/knowledge-verify.mjs",
+    "verify:package": "node scripts/package-smoke.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run test:coverage && npm run verify:knowledge && npm run verify:package && npm run audit",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run verify"
+  },
+  "keywords": [
+    "cli",
+    "software-architect",
+    "architecture",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "packageManager": "npm@10.9.8",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.1",
+    "eslint": "^10.8.0",
+    "typescript": "^5.5.0",
+    "typescript-eslint": "^8.65.0"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0",
+    "npm": ">=10.0.0"
+  }
+}

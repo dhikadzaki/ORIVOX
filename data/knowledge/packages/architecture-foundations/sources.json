@@ -1,0 +1,135 @@
+[
+  {
+    "id": "iso-iec-ieee-42010-2011",
+    "title": "ISO/IEC/IEEE 42010:2011 Systems and software engineering: Architecture description",
+    "authors": [
+      "International Organization for Standardization",
+      "International Electrotechnical Commission",
+      "Institute of Electrical and Electronics Engineers"
+    ],
+    "organization": "ISO, IEC, and IEEE",
+    "sourceType": "standard",
+    "publicationDate": "2011-12",
+    "url": "https://www.iso.org/standard/50508.html",
+    "identifier": "ISO/IEC/IEEE 42010:2011",
+    "reviewedAt": "2026-07-26"
+  },
+  {
+    "id": "bass-clements-kazman-2021",
+    "title": "Software Architecture in Practice, Fourth Edition",
+    "authors": [
+      "Len Bass",
+      "Paul Clements",
+      "Rick Kazman"
+    ],
+    "organization": "Addison-Wesley Professional",
+    "sourceType": "book",
+    "publicationDate": "2021",
+    "identifier": "ISBN-13 978-0136886099",
+    "reviewedAt": "2026-07-26"
+  },
+  {
+    "id": "parnas-1972-modules",
+    "title": "On the Criteria To Be Used in Decomposing Systems into Modules",
+    "authors": [
+      "David L. Parnas"
+    ],
+    "organization": "Communications of the ACM",
+    "sourceType": "paper",
+    "publicationDate": "1972-12",
+    "url": "https://doi.org/10.1145/361598.361623",
+    "identifier": "DOI 10.1145/361598.361623",
+    "reviewedAt": "2026-07-26"
+  },
+  {
+    "id": "yourdon-constantine-1979",
+    "title": "Structured Design: Fundamentals of a Discipline of Computer Program and Systems Design",
+    "authors": [
+      "Edward Yourdon",
+      "Larry L. Constantine"
+    ],
+    "organization": "Prentice Hall",
+    "sourceType": "book",
+    "publicationDate": "1979",
+    "identifier": "ISBN-13 978-0138544713",
+    "reviewedAt": "2026-07-26"
+  },
+  {
+    "id": "conway-1968",
+    "title": "How Do Committees Invent?",
+    "authors": [
+      "Melvin E. Conway"
+    ],
+    "organization": "Datamation",
+    "sourceType": "paper",
+    "publicationDate": "1968-04",
+    "url": "https://www.melconway.com/Home/Committees_Paper.html",
+    "reviewedAt": "2026-07-26"
+  },
+  {
+    "id": "ford-et-al-2022",
+    "title": "Building Evolutionary Architectures: Automated Software Governance, Second Edition",
+    "authors": [
+      "Neal Ford",
+      "Rebecca Parsons",
+      "Patrick Kua",
+      "Pramod Sadalage"
+    ],
+    "organization": "O'Reilly Media",
+    "sourceType": "book",
+    "publicationDate": "2022",
+    "identifier": "ISBN-13 978-1492097549",
+    "reviewedAt": "2026-07-26"
+  },
+  {
+    "id": "brown-et-al-2010-technical-debt",
+    "title": "Managing Technical Debt in Software-Reliant Systems",
+    "authors": [
+      "Nanette Brown",
+      "Yuanfang Cai",
+      "Yuepu Guo",
+      "Rick Kazman",
+      "Miryung Kim",
+      "Philippe Kruchten",
+      "Erin Lim",
+      "Alan MacCormack",
+      "Robert L. Nord",
+      "Ipek Ozkaya",
+      "Raghvinder Sangwan",
+      "Carolyn Seaman",
+      "Kevin Sullivan",
+      "Nico Zazworka"
+    ],
+    "organization": "Carnegie Mellon Software Engineering Institute",
+    "sourceType": "paper",
+    "publicationDate": "2010",
+    "url": "https://doi.org/10.1145/1882362.1882373",
+    "identifier": "DOI 10.1145/1882362.1882373",
+    "reviewedAt": "2026-07-26"
+  },
+  {
+    "id": "togaf-standard-10",
+    "title": "The TOGAF Standard, 10th Edition",
+    "authors": [
+      "The Open Group"
+    ],
+    "organization": "The Open Group",
+    "sourceType": "standard",
+    "publicationDate": "2022-04",
+    "url": "https://publications.opengroup.org/c220",
+    "identifier": "C220",
+    "reviewedAt": "2026-07-26"
+  },
+  {
+    "id": "martin-2017-clean-architecture",
+    "title": "Clean Architecture: A Craftsman's Guide to Software Structure and Design",
+    "authors": [
+      "Robert C. Martin"
+    ],
+    "organization": "Prentice Hall",
+    "sourceType": "book",
+    "publicationDate": "2017",
+    "identifier": "ISBN-13 978-0134494166",
+    "reviewedAt": "2026-07-26"
+  }
+]

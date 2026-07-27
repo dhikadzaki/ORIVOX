@@ -1,0 +1,314 @@
+[
+  {
+    "id": "architecture.foundation.relationship.decision-part-of-architecture",
+    "sourceId": "architecture.foundation.architecture-decision",
+    "type": "part_of",
+    "targetId": "architecture.foundation.software-architecture",
+    "explanation": "Architecturally significant decisions and their rationale help determine and explain a system's architecture.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "iso-iec-ieee-42010-2011"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.decision-constrained-by-characteristic",
+    "sourceId": "architecture.foundation.architecture-decision",
+    "type": "constrained_by",
+    "targetId": "architecture.foundation.architecture-characteristic",
+    "explanation": "An architecture decision is constrained by required characteristics that provide criteria for acceptable options.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "bass-clements-kazman-2021"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.separation-supports-modularity",
+    "sourceId": "architecture.foundation.separation-of-concerns",
+    "type": "supports",
+    "targetId": "architecture.foundation.modularity",
+    "explanation": "Separating responsibilities by distinct concerns provides a basis for defining meaningful module boundaries.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "parnas-1972-modules"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.abstraction-supports-separation",
+    "sourceId": "architecture.foundation.abstraction",
+    "type": "supports",
+    "targetId": "architecture.foundation.separation-of-concerns",
+    "explanation": "Purpose-specific abstractions let one concern use another without depending on all of its implementation detail.",
+    "strength": "moderate",
+    "evidenceReferences": [
+      "martin-2017-clean-architecture"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.information-hiding-supports-modularity",
+    "sourceId": "architecture.foundation.information-hiding",
+    "type": "supports",
+    "targetId": "architecture.foundation.modularity",
+    "explanation": "Hiding change-prone design decisions gives modules boundaries that can limit change propagation.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "parnas-1972-modules"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.cohesion-supports-modularity",
+    "sourceId": "architecture.foundation.cohesion",
+    "type": "supports",
+    "targetId": "architecture.foundation.modularity",
+    "explanation": "Grouping elements around a focused responsibility makes a module boundary easier to understand and maintain.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "yourdon-constantine-1979"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.coupling-impacts-modularity",
+    "sourceId": "architecture.foundation.coupling",
+    "type": "impacts",
+    "targetId": "architecture.foundation.modularity",
+    "explanation": "The kind and degree of dependencies between modules determine how independently those modules can change and be reasoned about.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "yourdon-constantine-1979",
+      "bass-clements-kazman-2021"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.encapsulation-supports-information-hiding",
+    "sourceId": "architecture.foundation.encapsulation",
+    "type": "supports",
+    "targetId": "architecture.foundation.information-hiding",
+    "explanation": "Controlled access through an interface can prevent clients from directly depending on hidden state and implementation choices.",
+    "strength": "moderate",
+    "evidenceReferences": [
+      "parnas-1972-modules",
+      "martin-2017-clean-architecture"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.dependency-direction-reduces-coupling",
+    "sourceId": "architecture.foundation.dependency-direction",
+    "type": "reduces",
+    "targetId": "architecture.foundation.coupling",
+    "explanation": "Directing source dependencies toward stable policy reduces the policy's knowledge coupling to volatile implementations.",
+    "strength": "moderate",
+    "evidenceReferences": [
+      "martin-2017-clean-architecture"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.tradeoff-part-of-decision",
+    "sourceId": "architecture.foundation.tradeoff",
+    "type": "part_of",
+    "targetId": "architecture.foundation.architecture-decision",
+    "explanation": "Comparing competing effects on stakeholder concerns is part of making an evidence-based architecture decision.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "bass-clements-kazman-2021"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.decision-constrained-by-constraint",
+    "sourceId": "architecture.foundation.architecture-decision",
+    "type": "constrained_by",
+    "targetId": "architecture.foundation.constraint",
+    "explanation": "An architecture decision is constrained when options that cannot satisfy a genuine restriction are unacceptable.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "iso-iec-ieee-42010-2011",
+      "bass-clements-kazman-2021"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.risk-impacts-decision",
+    "sourceId": "architecture.foundation.risk",
+    "type": "impacts",
+    "targetId": "architecture.foundation.architecture-decision",
+    "explanation": "Uncertainty about material consequences affects whether a decision should be selected, mitigated, tested, or deferred.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "bass-clements-kazman-2021"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.technical-debt-introduces-risk",
+    "sourceId": "architecture.foundation.technical-debt",
+    "type": "introduces_risk",
+    "targetId": "architecture.foundation.risk",
+    "explanation": "Unresolved technical debt creates uncertain future cost and can restrict the system's ability to change safely.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "brown-et-al-2010-technical-debt"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.decision-constrained-by-principle",
+    "sourceId": "architecture.foundation.architecture-decision",
+    "type": "constrained_by",
+    "targetId": "architecture.foundation.architecture-principle",
+    "explanation": "An architecture decision is constrained or guided by an applicable principle's rationale and stated implications.",
+    "strength": "moderate",
+    "evidenceReferences": [
+      "togaf-standard-10"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.conways-law-impacts-architecture",
+    "sourceId": "architecture.foundation.conways-law",
+    "type": "impacts",
+    "targetId": "architecture.foundation.software-architecture",
+    "explanation": "The communication paths available to design groups influence the boundaries and interfaces they can effectively create.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "conway-1968"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.evolutionary-architecture-applies-to-architecture",
+    "sourceId": "architecture.foundation.evolutionary-architecture",
+    "type": "applies_to",
+    "targetId": "architecture.foundation.software-architecture",
+    "explanation": "Evolutionary architecture applies incremental change and explicit feedback to the architecture of a changing system.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "ford-et-al-2022"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.fitness-function-supports-evolutionary-architecture",
+    "sourceId": "architecture.foundation.fitness-function",
+    "type": "supports",
+    "targetId": "architecture.foundation.evolutionary-architecture",
+    "explanation": "Fitness functions provide repeatable feedback that guides and constrains incremental architecture change.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "ford-et-al-2022"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.fitness-function-applies-to-characteristic",
+    "sourceId": "architecture.foundation.fitness-function",
+    "type": "applies_to",
+    "targetId": "architecture.foundation.architecture-characteristic",
+    "explanation": "A fitness function evaluates a selected architecture characteristic using an objective signal or check.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "ford-et-al-2022"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.governance-supports-principle",
+    "sourceId": "architecture.foundation.architecture-governance",
+    "type": "supports",
+    "targetId": "architecture.foundation.architecture-principle",
+    "explanation": "Governance supplies ownership, review, compliance, and exception mechanisms that keep principles actionable.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "togaf-standard-10"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.governance-applies-to-decision",
+    "sourceId": "architecture.foundation.architecture-governance",
+    "type": "applies_to",
+    "targetId": "architecture.foundation.architecture-decision",
+    "explanation": "Governance establishes decision authority, review expectations, and accountability for significant architecture choices.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "togaf-standard-10"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.governance-mitigates-risk",
+    "sourceId": "architecture.foundation.architecture-governance",
+    "type": "mitigates",
+    "targetId": "architecture.foundation.risk",
+    "explanation": "Proportionate review, compliance checks, and explicit accountability can identify and reduce architecture risk.",
+    "strength": "moderate",
+    "evidenceReferences": [
+      "togaf-standard-10"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.decision-impacts-technical-debt",
+    "sourceId": "architecture.foundation.architecture-decision",
+    "type": "impacts",
+    "targetId": "architecture.foundation.technical-debt",
+    "explanation": "Architecture decisions can deliberately incur, avoid, or retire technical debt depending on their short- and long-term consequences.",
+    "strength": "moderate",
+    "evidenceReferences": [
+      "brown-et-al-2010-technical-debt"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.separation-related-to-information-hiding",
+    "sourceId": "architecture.foundation.separation-of-concerns",
+    "type": "related_to",
+    "targetId": "architecture.foundation.information-hiding",
+    "explanation": "Information hiding is one way to preserve separation by preventing one concern from acquiring unnecessary knowledge of another.",
+    "strength": "moderate",
+    "evidenceReferences": [
+      "parnas-1972-modules"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.abstraction-supports-encapsulation",
+    "sourceId": "architecture.foundation.abstraction",
+    "type": "supports",
+    "targetId": "architecture.foundation.encapsulation",
+    "explanation": "A purpose-specific abstraction can form the public interface through which an encapsulated implementation is accessed.",
+    "strength": "moderate",
+    "evidenceReferences": [
+      "martin-2017-clean-architecture"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.cohesion-related-to-coupling",
+    "sourceId": "architecture.foundation.cohesion",
+    "type": "related_to",
+    "targetId": "architecture.foundation.coupling",
+    "explanation": "Cohesion within modules and coupling between modules are complementary properties used together to assess a decomposition.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "yourdon-constantine-1979"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.constraint-impacts-tradeoff",
+    "sourceId": "architecture.foundation.constraint",
+    "type": "impacts",
+    "targetId": "architecture.foundation.tradeoff",
+    "explanation": "Constraints change which balances among stakeholder concerns are feasible and which costs cannot be avoided.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "bass-clements-kazman-2021"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.characteristic-impacts-tradeoff",
+    "sourceId": "architecture.foundation.architecture-characteristic",
+    "type": "impacts",
+    "targetId": "architecture.foundation.tradeoff",
+    "explanation": "Prioritized architecture characteristics create the criteria against which competing effects of a design choice are balanced.",
+    "strength": "strong",
+    "evidenceReferences": [
+      "bass-clements-kazman-2021"
+    ]
+  },
+  {
+    "id": "architecture.foundation.relationship.modularity-supports-evolutionary-architecture",
+    "sourceId": "architecture.foundation.modularity",
+    "type": "supports",
+    "targetId": "architecture.foundation.evolutionary-architecture",
+    "explanation": "Well-chosen module boundaries can limit the scope of incremental architecture changes and their verification.",
+    "strength": "moderate",
+    "evidenceReferences": [
+      "parnas-1972-modules",
+      "ford-et-al-2022"
+    ]
+  }
+]

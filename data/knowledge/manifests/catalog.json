@@ -1,0 +1,242 @@
+[
+  {
+    "id": "architecture-styles",
+    "name": "Architecture Styles",
+    "version": "0.1.0",
+    "description": "Draft package for recognizable structural and interaction styles.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "architecture-styles"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "design-patterns",
+    "name": "Design and Architecture Patterns",
+    "version": "0.1.0",
+    "description": "Draft package for reusable design and architecture patterns.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "design-patterns"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "quality-attributes",
+    "name": "Quality Attributes",
+    "version": "0.1.0",
+    "description": "Draft package for architecture quality attributes and their evaluation.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "quality-attributes"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "distributed-systems",
+    "name": "Distributed Systems",
+    "version": "0.1.0",
+    "description": "Draft package for distributed systems concepts and tradeoffs.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "distributed-systems"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "data-architecture",
+    "name": "Data Architecture",
+    "version": "0.1.0",
+    "description": "Draft package for data structures, movement, governance, and use.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "data-architecture"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "api-integration-architecture",
+    "name": "API and Integration Architecture",
+    "version": "0.1.0",
+    "description": "Draft package for APIs, contracts, protocols, and system integration.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "api-integration-architecture"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "security-architecture",
+    "name": "Security Architecture",
+    "version": "0.1.0",
+    "description": "Draft package for architecture-level security concepts and controls.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "security-architecture"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "cloud-architecture",
+    "name": "Cloud and Infrastructure Architecture",
+    "version": "0.1.0",
+    "description": "Draft package for cloud services and infrastructure architecture.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "cloud-architecture"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "devops-architecture",
+    "name": "DevOps and Delivery Architecture",
+    "version": "0.1.0",
+    "description": "Draft package for delivery architecture and DevOps practices.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "devops-architecture"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "observability",
+    "name": "Observability and Operations",
+    "version": "0.1.0",
+    "description": "Draft package for production observability and operational practices.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "observability"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "domain-driven-design",
+    "name": "Domain-Driven Design",
+    "version": "0.1.0",
+    "description": "Draft package for strategic and tactical domain-driven design concepts.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "domain-driven-design"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture-documentation",
+    "name": "Architecture Documentation",
+    "version": "0.1.0",
+    "description": "Draft package for architecture descriptions, decisions, views, and models.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "architecture-documentation"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture-governance",
+    "name": "Architecture Evaluation and Governance",
+    "version": "0.1.0",
+    "description": "Draft package for architecture evaluation, review, and governance practices.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "architecture-governance"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "technology-catalog",
+    "name": "Technology Knowledge",
+    "version": "0.1.0",
+    "description": "Draft package for evidence-based technology capabilities and lifecycle knowledge.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "technology-catalog"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "domain-knowledge",
+    "name": "Domain Knowledge Framework",
+    "version": "0.1.0",
+    "description": "Draft package for architecture-relevant business-domain knowledge.",
+    "dependencies": [],
+    "knowledgeCount": 0,
+    "relationshipCount": 0,
+    "sourceCount": 0,
+    "checksum": "fnv1a32:0ebb3e00",
+    "status": "draft",
+    "taxonomyDomains": [
+      "domain-knowledge"
+    ],
+    "lastReviewedAt": "2026-07-26"
+  }
+]

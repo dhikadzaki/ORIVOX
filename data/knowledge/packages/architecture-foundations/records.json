@@ -1,0 +1,1343 @@
+[
+  {
+    "id": "architecture.foundation.software-architecture",
+    "type": "architecture-foundation",
+    "name": "Software Architecture",
+    "summary": "The fundamental organization of a software-intensive system, expressed through elements, relationships, and guiding decisions.",
+    "description": "Software architecture identifies structures and significant decisions needed to reason about a system's stakeholder concerns and expected evolution. It is embodied in the system and can be communicated through one or more architecture descriptions; it is not limited to diagrams, infrastructure, or a technology list.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-software-architecture"
+    ],
+    "tags": [
+      "architecture",
+      "system-structure",
+      "stakeholder-concerns"
+    ],
+    "contexts": [
+      "Designing or evolving a software-intensive system",
+      "Communicating system structure and rationale across stakeholders"
+    ],
+    "forces": [
+      "Stakeholder concerns differ and can conflict",
+      "Important structural choices can have long-lived consequences"
+    ],
+    "benefits": [
+      "Provides a shared basis for analysis and communication",
+      "Connects significant design choices to stakeholder concerns"
+    ],
+    "liabilities": [
+      "Architecture descriptions require maintenance as the system and its context change"
+    ],
+    "risks": [
+      "Treating architecture as a static document can separate it from the implemented system"
+    ],
+    "contraindications": [],
+    "alternatives": [],
+    "qualityAttributes": [
+      "modifiability",
+      "performance",
+      "reliability",
+      "security"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.decision-part-of-architecture",
+      "architecture.foundation.relationship.conways-law-impacts-architecture",
+      "architecture.foundation.relationship.evolutionary-architecture-applies-to-architecture"
+    ],
+    "sources": [
+      {
+        "sourceId": "iso-iec-ieee-42010-2011",
+        "supportedClaims": [
+          "Architecture concerns the fundamental concepts or properties of a system in its environment, embodied in elements, relationships, and design principles.",
+          "An architecture description communicates architecture through stakeholder concerns, viewpoints, views, and related rationale."
+        ]
+      },
+      {
+        "sourceId": "bass-clements-kazman-2021",
+        "supportedClaims": [
+          "Software architecture comprises system structures, externally visible element properties, and relationships needed for reasoning about quality and change."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Usage varies on whether architecture denotes properties of the system, a description of those properties, or both."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.architecture-decision",
+    "type": "architecture-foundation",
+    "name": "Architecture Decision",
+    "summary": "A choice with significant consequences for system structure, qualities, constraints, or evolution.",
+    "description": "An architecture decision selects or rejects an option whose effects matter beyond a local implementation detail. A useful decision record preserves context, considered alternatives, rationale, consequences, and conditions that could justify revisiting the choice.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-architecture-decision"
+    ],
+    "tags": [
+      "decision",
+      "rationale",
+      "tradeoff"
+    ],
+    "contexts": [
+      "Selecting among system-level design options",
+      "Preserving rationale for future maintainers and reviewers"
+    ],
+    "forces": [
+      "Evidence is incomplete when many decisions must be made",
+      "Alternatives affect multiple stakeholder concerns"
+    ],
+    "benefits": [
+      "Makes consequential choices and rationale traceable",
+      "Supports later review when assumptions or constraints change"
+    ],
+    "liabilities": [
+      "Capturing and maintaining decision context takes sustained effort"
+    ],
+    "risks": [
+      "A stale decision record can misrepresent the implemented architecture",
+      "Labeling routine implementation choices as architectural can create unnecessary process"
+    ],
+    "contraindications": [
+      "The choice is local, readily reversible, and has no material effect on system-level concerns"
+    ],
+    "alternatives": [
+      "Delegate non-architecturally-significant choices to the responsible implementation team"
+    ],
+    "qualityAttributes": [
+      "modifiability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.decision-part-of-architecture",
+      "architecture.foundation.relationship.decision-constrained-by-characteristic",
+      "architecture.foundation.relationship.tradeoff-part-of-decision",
+      "architecture.foundation.relationship.decision-constrained-by-constraint",
+      "architecture.foundation.relationship.risk-impacts-decision",
+      "architecture.foundation.relationship.decision-constrained-by-principle",
+      "architecture.foundation.relationship.governance-applies-to-decision",
+      "architecture.foundation.relationship.decision-impacts-technical-debt"
+    ],
+    "sources": [
+      {
+        "sourceId": "iso-iec-ieee-42010-2011",
+        "supportedClaims": [
+          "Architecture rationale records reasons for architecture decisions and links those decisions to concerns and architecture elements."
+        ]
+      },
+      {
+        "sourceId": "bass-clements-kazman-2021",
+        "supportedClaims": [
+          "Architecturally significant decisions shape structures and the quality attributes a system can achieve."
+        ]
+      }
+    ],
+    "disagreements": [
+      "The threshold for calling a decision architecturally significant depends on system context and expected cost of change."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.architecture-characteristic",
+    "type": "architecture-foundation",
+    "name": "Architecture Characteristic",
+    "summary": "A system property that matters to stakeholders and influences architecture structure or evaluation.",
+    "description": "An architecture characteristic expresses an operational, structural, or cross-cutting expectation such as availability, performance, security, or modifiability. It becomes actionable when stated with enough context and a measurable or observable response rather than as an unqualified adjective.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-architecture-characteristic"
+    ],
+    "tags": [
+      "architecture-characteristic",
+      "quality-attribute",
+      "evaluation"
+    ],
+    "contexts": [
+      "Eliciting non-functional expectations",
+      "Comparing architecture options against stakeholder outcomes"
+    ],
+    "forces": [
+      "Stakeholders may use the same quality term with different meanings",
+      "Improving one characteristic can consume resources or affect another"
+    ],
+    "benefits": [
+      "Provides criteria for architecture selection and evaluation",
+      "Makes cross-cutting expectations explicit"
+    ],
+    "liabilities": [
+      "Scenario definition and measurement require domain-specific effort"
+    ],
+    "risks": [
+      "Vague quality labels can produce designs that cannot be evaluated"
+    ],
+    "contraindications": [],
+    "alternatives": [
+      "Use a concrete quality-attribute scenario when a broad characteristic name is ambiguous"
+    ],
+    "qualityAttributes": [
+      "availability",
+      "modifiability",
+      "performance",
+      "security",
+      "testability",
+      "usability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.decision-constrained-by-characteristic",
+      "architecture.foundation.relationship.fitness-function-applies-to-characteristic",
+      "architecture.foundation.relationship.characteristic-impacts-tradeoff"
+    ],
+    "sources": [
+      {
+        "sourceId": "bass-clements-kazman-2021",
+        "supportedClaims": [
+          "Quality attributes are testable properties used to judge how well a system satisfies stakeholder needs.",
+          "Quality-attribute requirements influence architecture structures and should be expressed with concrete scenarios."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Sources use overlapping terms including quality attribute, non-functional requirement, and architecture characteristic, with differences in scope."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.separation-of-concerns",
+    "type": "architecture-foundation",
+    "name": "Separation of Concerns",
+    "summary": "The practice of organizing a system so distinct responsibilities can be reasoned about and changed with limited interference.",
+    "description": "Separation of concerns assigns responsibilities to boundaries that reflect different purposes, rates of change, or policy levels. The separation is useful when interfaces preserve the distinction; physical files or services alone do not establish it.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-separation-of-concerns"
+    ],
+    "tags": [
+      "boundaries",
+      "business-logic",
+      "coupling",
+      "infrastructure",
+      "responsibility",
+      "separation-of-concerns"
+    ],
+    "contexts": [
+      "Decomposing systems with multiple responsibilities",
+      "Isolating policies from volatile implementation details"
+    ],
+    "forces": [
+      "Responsibilities change for different reasons",
+      "Cross-cutting behavior can span otherwise distinct concerns"
+    ],
+    "benefits": [
+      "Reduces the amount of unrelated context needed for a change",
+      "Supports independent reasoning and testing"
+    ],
+    "liabilities": [
+      "Boundaries add interfaces and coordination work"
+    ],
+    "risks": [
+      "Artificial separation can fragment behavior that must remain coherent",
+      "Cross-cutting concerns can be duplicated if their ownership is unclear"
+    ],
+    "contraindications": [
+      "The proposed boundary separates behavior that must change atomically and has no stable interface"
+    ],
+    "alternatives": [],
+    "qualityAttributes": [
+      "modifiability",
+      "testability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.separation-supports-modularity",
+      "architecture.foundation.relationship.abstraction-supports-separation",
+      "architecture.foundation.relationship.separation-related-to-information-hiding"
+    ],
+    "sources": [
+      {
+        "sourceId": "parnas-1972-modules",
+        "supportedClaims": [
+          "System decomposition should be based on design decisions likely to change rather than only on processing steps."
+        ]
+      },
+      {
+        "sourceId": "martin-2017-clean-architecture",
+        "supportedClaims": [
+          "Separating high-level policy from implementation mechanisms limits the effect of changes in volatile details."
+        ]
+      }
+    ],
+    "disagreements": [],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.abstraction",
+    "type": "architecture-foundation",
+    "name": "Abstraction",
+    "summary": "A representation that emphasizes information relevant to a purpose while suppressing unnecessary detail.",
+    "description": "An abstraction gives a stable vocabulary or interface for reasoning at a chosen level. Its value depends on the decision being made: details omitted at one level may be essential at another, and an abstraction that exposes implementation accidents does not provide durable separation.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-abstraction"
+    ],
+    "tags": [
+      "abstraction",
+      "interface",
+      "reasoning"
+    ],
+    "contexts": [
+      "Managing complexity across architecture levels",
+      "Defining interfaces between policy and implementation"
+    ],
+    "forces": [
+      "Stakeholders need different levels of detail",
+      "Implementation details evolve more frequently than core policy"
+    ],
+    "benefits": [
+      "Reduces cognitive load for a specific purpose",
+      "Can provide a stable contract over changing implementations"
+    ],
+    "liabilities": [
+      "Creating and maintaining an abstraction adds design and translation work"
+    ],
+    "risks": [
+      "A leaky abstraction can hide costs or behavior that callers need to understand",
+      "An overly general abstraction can make common cases harder to express"
+    ],
+    "contraindications": [
+      "The omitted details materially determine the outcome of the current decision"
+    ],
+    "alternatives": [
+      "Expose concrete implementation details directly"
+    ],
+    "qualityAttributes": [
+      "modifiability",
+      "portability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.abstraction-supports-separation",
+      "architecture.foundation.relationship.abstraction-supports-encapsulation"
+    ],
+    "sources": [
+      {
+        "sourceId": "martin-2017-clean-architecture",
+        "supportedClaims": [
+          "Stable abstractions can protect higher-level policy from changes in lower-level implementation details.",
+          "Architecture boundaries should expose appropriate interfaces rather than implementation mechanisms."
+        ]
+      }
+    ],
+    "disagreements": [],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.modularity",
+    "type": "architecture-foundation",
+    "name": "Modularity",
+    "summary": "The organization of a system into bounded parts with explicit responsibilities and interfaces.",
+    "description": "Modularity decomposes a system so parts can be understood, developed, tested, or changed with controlled effects on other parts. Effective modules are defined by meaningful responsibilities and hidden design decisions, not merely by directories, libraries, processes, or deployment units.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-modularity"
+    ],
+    "tags": [
+      "boundaries",
+      "decomposition",
+      "modularity"
+    ],
+    "contexts": [
+      "Structuring systems that must evolve over time",
+      "Dividing ownership and implementation work"
+    ],
+    "forces": [
+      "Changes should be localized where practical",
+      "Modules must collaborate to deliver system behavior"
+    ],
+    "benefits": [
+      "Localizes reasoning and many categories of change",
+      "Can support parallel work and independent testing"
+    ],
+    "liabilities": [
+      "Module boundaries require interfaces, integration, and ownership discipline"
+    ],
+    "risks": [
+      "Poor decomposition can distribute one responsibility across many modules",
+      "Nominal modules can remain tightly coupled through shared data or implicit behavior"
+    ],
+    "contraindications": [
+      "A proposed split adds coordination without isolating a responsibility or likely source of change"
+    ],
+    "alternatives": [
+      "Retain a cohesive responsibility in one unit until a stable boundary is understood"
+    ],
+    "qualityAttributes": [
+      "deployability",
+      "maintainability",
+      "modifiability",
+      "testability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.separation-supports-modularity",
+      "architecture.foundation.relationship.information-hiding-supports-modularity",
+      "architecture.foundation.relationship.cohesion-supports-modularity",
+      "architecture.foundation.relationship.coupling-impacts-modularity",
+      "architecture.foundation.relationship.modularity-supports-evolutionary-architecture"
+    ],
+    "sources": [
+      {
+        "sourceId": "parnas-1972-modules",
+        "supportedClaims": [
+          "A module decomposition can improve flexibility and comprehensibility when each module hides a design decision from others."
+        ]
+      },
+      {
+        "sourceId": "bass-clements-kazman-2021",
+        "supportedClaims": [
+          "Module structures assign implementation responsibilities and support reasoning about development and modifiability."
+        ]
+      }
+    ],
+    "disagreements": [
+      "A module may be a source-code, runtime, ownership, or deployment boundary; those boundaries need not coincide."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.cohesion",
+    "type": "architecture-foundation",
+    "name": "Cohesion",
+    "summary": "The degree to which elements grouped within a unit contribute to a focused responsibility.",
+    "description": "Cohesion evaluates whether the contents of a module belong together for a clear reason. Higher cohesion usually means a unit has a more focused purpose, but the appropriate boundary remains contextual and can be undermined when unrelated behavior or data is grouped only for convenience.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-cohesion"
+    ],
+    "tags": [
+      "cohesion",
+      "module-design",
+      "responsibility"
+    ],
+    "contexts": [
+      "Evaluating module or component boundaries",
+      "Refactoring units with mixed responsibilities"
+    ],
+    "forces": [
+      "Related behavior and data benefit from proximity",
+      "Convenient grouping can obscure distinct reasons to change"
+    ],
+    "benefits": [
+      "Makes module purpose easier to explain and test",
+      "Helps localize changes tied to one responsibility"
+    ],
+    "liabilities": [
+      "Pursuing narrower responsibilities can increase the number of interfaces"
+    ],
+    "risks": [
+      "Subjective cohesion labels can conceal disagreement about responsibility boundaries"
+    ],
+    "contraindications": [],
+    "alternatives": [],
+    "qualityAttributes": [
+      "maintainability",
+      "modifiability",
+      "testability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.cohesion-supports-modularity",
+      "architecture.foundation.relationship.cohesion-related-to-coupling"
+    ],
+    "sources": [
+      {
+        "sourceId": "yourdon-constantine-1979",
+        "supportedClaims": [
+          "Cohesion characterizes the functional relatedness of elements placed within a module.",
+          "Focused module responsibilities are a central objective of structured design."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Named cohesion scales are useful heuristics but are not universally measured in the same way."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.coupling",
+    "type": "architecture-foundation",
+    "name": "Coupling",
+    "summary": "The degree and nature of interdependence between system elements.",
+    "description": "Coupling arises through calls, data, protocols, timing, shared resources, deployment, or knowledge of another element's internals. Some coupling is necessary for collaboration; architecture work seeks to make dependencies explicit and avoid forms that cause disproportionate propagation of change or failure.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-coupling"
+    ],
+    "tags": [
+      "coupling",
+      "dependency",
+      "module-design"
+    ],
+    "contexts": [
+      "Evaluating interactions between modules or services",
+      "Investigating propagation of changes and failures"
+    ],
+    "forces": [
+      "System behavior requires collaboration",
+      "Independent change and operation require controlled dependencies"
+    ],
+    "benefits": [
+      "Provides a vocabulary for analyzing dependency costs and change propagation"
+    ],
+    "liabilities": [
+      "Reducing one form of coupling can introduce another, such as protocol or temporal coupling"
+    ],
+    "risks": [
+      "Hidden coupling through shared data, timing, or operational assumptions can defeat explicit boundaries",
+      "Optimizing only a dependency count can ignore dependency direction and semantics"
+    ],
+    "contraindications": [],
+    "alternatives": [],
+    "qualityAttributes": [
+      "availability",
+      "modifiability",
+      "reliability",
+      "testability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.coupling-impacts-modularity",
+      "architecture.foundation.relationship.dependency-direction-reduces-coupling",
+      "architecture.foundation.relationship.cohesion-related-to-coupling"
+    ],
+    "sources": [
+      {
+        "sourceId": "yourdon-constantine-1979",
+        "supportedClaims": [
+          "Coupling characterizes interdependence between modules and is a primary concern in structured design."
+        ]
+      },
+      {
+        "sourceId": "bass-clements-kazman-2021",
+        "supportedClaims": [
+          "Dependencies among architecture elements affect modifiability and the propagation of change."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Coupling has multiple dimensions, so a single low-to-high label can omit important interaction semantics."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.encapsulation",
+    "type": "architecture-foundation",
+    "name": "Encapsulation",
+    "summary": "The control of access to an element's state or behavior through an explicit boundary and interface.",
+    "description": "Encapsulation places implementation state and operations behind a boundary that determines what clients may use. It provides a mechanism for enforcing invariants and limiting direct dependence on internals, although the interface can still reveal information that weakens information hiding.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-encapsulation"
+    ],
+    "tags": [
+      "boundary",
+      "encapsulation",
+      "interface"
+    ],
+    "contexts": [
+      "Protecting module invariants",
+      "Defining controlled access to stateful behavior"
+    ],
+    "forces": [
+      "Clients need useful operations",
+      "Internal representation should remain independently changeable"
+    ],
+    "benefits": [
+      "Centralizes enforcement of invariants",
+      "Limits direct client access to internal representation"
+    ],
+    "liabilities": [
+      "Interfaces and access mechanisms add indirection"
+    ],
+    "risks": [
+      "An interface that mirrors internal representation preserves access control but not meaningful information hiding"
+    ],
+    "contraindications": [],
+    "alternatives": [
+      "Expose representation and state directly to clients"
+    ],
+    "qualityAttributes": [
+      "integrity",
+      "maintainability",
+      "modifiability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.encapsulation-supports-information-hiding",
+      "architecture.foundation.relationship.abstraction-supports-encapsulation"
+    ],
+    "sources": [
+      {
+        "sourceId": "martin-2017-clean-architecture",
+        "supportedClaims": [
+          "Architecture boundaries control which implementation details are visible across components.",
+          "Interfaces can protect policy from direct dependence on concrete mechanisms."
+        ]
+      },
+      {
+        "sourceId": "parnas-1972-modules",
+        "supportedClaims": [
+          "Module interfaces should reveal as little as practical about hidden design decisions."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Encapsulation and information hiding are often used interchangeably; this record treats encapsulation as an access mechanism and information hiding as a decomposition objective."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.information-hiding",
+    "type": "architecture-foundation",
+    "name": "Information Hiding",
+    "summary": "The design of boundaries so volatile or private design decisions are not exposed to clients that do not need them.",
+    "description": "Information hiding decomposes a system around decisions that are likely to change or should remain private, then exposes interfaces that avoid revealing those decisions. The objective is to prevent unrelated modules from depending on knowledge that would cause changes to propagate.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-information-hiding"
+    ],
+    "tags": [
+      "change-isolation",
+      "information-hiding",
+      "module-design"
+    ],
+    "contexts": [
+      "Decomposing systems around likely sources of change",
+      "Designing stable module interfaces"
+    ],
+    "forces": [
+      "Design decisions change at different rates",
+      "Clients need capability without unnecessary implementation knowledge"
+    ],
+    "benefits": [
+      "Localizes many changes to the module that owns the hidden decision",
+      "Reduces assumptions shared across module boundaries"
+    ],
+    "liabilities": [
+      "Requires deliberate interface design and anticipation of likely change"
+    ],
+    "risks": [
+      "Hiding the wrong information can make valid use cases inefficient or impossible",
+      "Convenience accessors can gradually expose the hidden representation"
+    ],
+    "contraindications": [],
+    "alternatives": [
+      "Decompose primarily by processing sequence or implementation step"
+    ],
+    "qualityAttributes": [
+      "maintainability",
+      "modifiability",
+      "portability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.information-hiding-supports-modularity",
+      "architecture.foundation.relationship.encapsulation-supports-information-hiding",
+      "architecture.foundation.relationship.separation-related-to-information-hiding"
+    ],
+    "sources": [
+      {
+        "sourceId": "parnas-1972-modules",
+        "supportedClaims": [
+          "Modules should conceal design decisions that are likely to change from other modules.",
+          "Information-hiding decomposition can improve flexibility and independent development compared with decomposition by processing steps."
+        ]
+      }
+    ],
+    "disagreements": [],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.dependency-direction",
+    "type": "architecture-foundation",
+    "name": "Dependency Direction",
+    "summary": "The deliberate orientation of dependencies so policy and stable boundaries are not controlled by volatile details.",
+    "description": "Dependency direction distinguishes the flow of source-code or knowledge dependencies from runtime control flow. Interfaces and dependency inversion can allow a higher-level policy to invoke lower-level behavior while keeping compile-time knowledge pointed toward the policy or abstraction.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-dependency-direction"
+    ],
+    "tags": [
+      "boundaries",
+      "dependency-direction",
+      "dependency-inversion"
+    ],
+    "contexts": [
+      "Separating business policy from frameworks or infrastructure",
+      "Designing replaceable adapters around stable application rules"
+    ],
+    "forces": [
+      "Runtime work often flows toward volatile external mechanisms",
+      "Source dependencies determine which changes force recompilation or coordinated modification"
+    ],
+    "benefits": [
+      "Protects higher-level policy from direct knowledge of volatile implementations",
+      "Supports replacement and isolated testing of boundary implementations"
+    ],
+    "liabilities": [
+      "Interfaces, adapters, and inversion add concepts and indirection"
+    ],
+    "risks": [
+      "Confusing runtime call direction with source dependency direction can leave policy coupled to details",
+      "Indiscriminate inversion can create abstractions with no stable purpose"
+    ],
+    "contraindications": [
+      "A short-lived, local implementation has no meaningful policy boundary and the added indirection has no expected value"
+    ],
+    "alternatives": [
+      "Allow policy code to depend directly on concrete external mechanisms"
+    ],
+    "qualityAttributes": [
+      "modifiability",
+      "portability",
+      "testability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.dependency-direction-reduces-coupling"
+    ],
+    "sources": [
+      {
+        "sourceId": "martin-2017-clean-architecture",
+        "supportedClaims": [
+          "Source-code dependencies across architecture boundaries should point toward higher-level policy rather than volatile details.",
+          "Dependency inversion permits runtime control to cross a boundary without reversing the intended source dependency direction."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Different architecture approaches choose different definitions of inward or stable; the relevant invariant is the explicitly intended policy boundary."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.tradeoff",
+    "type": "architecture-foundation",
+    "name": "Tradeoff",
+    "summary": "A context-dependent balance in which improving or preserving one concern changes the cost or outcome of another.",
+    "description": "Architecture choices commonly affect several quality attributes, delivery constraints, and stakeholder goals at once. A tradeoff makes those competing effects explicit so an option can be judged against priorities and evidence rather than presented as universally superior.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-tradeoff"
+    ],
+    "tags": [
+      "decision-analysis",
+      "quality-attributes",
+      "tradeoff"
+    ],
+    "contexts": [
+      "Comparing architecture alternatives",
+      "Prioritizing conflicting stakeholder concerns"
+    ],
+    "forces": [
+      "Resources and time are finite",
+      "Architecture tactics can help one quality attribute while harming or costing another"
+    ],
+    "benefits": [
+      "Makes the consequences of a decision visible",
+      "Discourages context-free claims of a best architecture"
+    ],
+    "liabilities": [
+      "Meaningful comparison requires explicit priorities and evidence"
+    ],
+    "risks": [
+      "A false binary can hide options that improve both concerns",
+      "Unstated assumptions can make a tradeoff analysis invalid in another context"
+    ],
+    "contraindications": [],
+    "alternatives": [
+      "Run an experiment or prototype when evidence is insufficient to characterize the tradeoff"
+    ],
+    "qualityAttributes": [
+      "availability",
+      "modifiability",
+      "performance",
+      "security"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.tradeoff-part-of-decision",
+      "architecture.foundation.relationship.constraint-impacts-tradeoff",
+      "architecture.foundation.relationship.characteristic-impacts-tradeoff"
+    ],
+    "sources": [
+      {
+        "sourceId": "bass-clements-kazman-2021",
+        "supportedClaims": [
+          "Architecture analysis identifies tradeoff points where a decision affects multiple quality attributes.",
+          "Architecture choices must be evaluated in relation to prioritized stakeholder quality concerns."
+        ]
+      }
+    ],
+    "disagreements": [],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.constraint",
+    "type": "architecture-foundation",
+    "name": "Constraint",
+    "summary": "A restriction that limits the acceptable architecture options for a system or decision.",
+    "description": "Constraints can arise from laws, contracts, organizational policy, existing systems, budgets, schedules, technology, or physical conditions. They bound the solution space and should be distinguished from preferences because violating a genuine constraint makes an option unacceptable unless the constraint itself changes.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-constraint"
+    ],
+    "tags": [
+      "constraint",
+      "decision-analysis",
+      "solution-space"
+    ],
+    "contexts": [
+      "Defining acceptable architecture alternatives",
+      "Reviewing inherited organizational or technical limitations"
+    ],
+    "forces": [
+      "Some conditions are outside the architecture team's authority",
+      "Assumed constraints may become negotiable as context changes"
+    ],
+    "benefits": [
+      "Focuses evaluation on feasible options",
+      "Makes non-negotiable conditions visible to decision makers"
+    ],
+    "liabilities": [
+      "Constraints can remove otherwise beneficial options"
+    ],
+    "risks": [
+      "An undocumented constraint can invalidate a chosen design late",
+      "Treating a preference as permanent can unnecessarily narrow the solution space"
+    ],
+    "contraindications": [],
+    "alternatives": [
+      "Escalate or renegotiate a constraint when its cost exceeds the value it protects"
+    ],
+    "qualityAttributes": [
+      "compliance",
+      "portability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.decision-constrained-by-constraint",
+      "architecture.foundation.relationship.constraint-impacts-tradeoff"
+    ],
+    "sources": [
+      {
+        "sourceId": "iso-iec-ieee-42010-2011",
+        "supportedClaims": [
+          "Architecture descriptions account for stakeholder concerns and environmental conditions that constrain architecture choices."
+        ]
+      },
+      {
+        "sourceId": "bass-clements-kazman-2021",
+        "supportedClaims": [
+          "Business, technical, and organizational constraints shape the architecture solution space."
+        ]
+      }
+    ],
+    "disagreements": [
+      "A condition may be treated as a constraint by one decision authority and as a negotiable requirement by another."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.risk",
+    "type": "architecture-foundation",
+    "name": "Risk",
+    "summary": "Uncertainty that could materially affect architecture objectives or stakeholder outcomes.",
+    "description": "Architecture risk arises when a decision, assumption, dependency, or unresolved issue could prevent required outcomes. Useful risk statements identify the uncertain condition and its consequence, then connect them to mitigation, evidence gathering, acceptance, transfer, or monitoring.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-risk"
+    ],
+    "tags": [
+      "architecture-risk",
+      "decision-analysis",
+      "uncertainty"
+    ],
+    "contexts": [
+      "Evaluating architecture decisions under uncertainty",
+      "Planning prototypes, mitigations, and review work"
+    ],
+    "forces": [
+      "Consequences and likelihood are not fully known",
+      "Evidence gathering and mitigation consume limited resources"
+    ],
+    "benefits": [
+      "Directs attention and evidence gathering toward consequential uncertainty",
+      "Supports explicit ownership and mitigation choices"
+    ],
+    "liabilities": [
+      "Risk assessment must be revisited as evidence and context change"
+    ],
+    "risks": [
+      "False precision in scoring can conceal weak evidence",
+      "Generic risk statements can be too vague to guide action"
+    ],
+    "contraindications": [],
+    "alternatives": [
+      "Convert a resolvable uncertainty into a time-boxed experiment or decision task"
+    ],
+    "qualityAttributes": [
+      "availability",
+      "reliability",
+      "security"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.risk-impacts-decision",
+      "architecture.foundation.relationship.technical-debt-introduces-risk",
+      "architecture.foundation.relationship.governance-mitigates-risk"
+    ],
+    "sources": [
+      {
+        "sourceId": "bass-clements-kazman-2021",
+        "supportedClaims": [
+          "Architecture evaluation identifies decisions that present risks to required quality-attribute responses.",
+          "Risks, sensitivity points, and tradeoff points provide evidence for architecture action and review."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Organizations use different qualitative and quantitative methods to express likelihood, impact, and risk tolerance."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.technical-debt",
+    "type": "architecture-foundation",
+    "name": "Technical Debt",
+    "summary": "A design or implementation condition that gives near-term benefit while creating future cost or risk if left unresolved.",
+    "description": "Technical debt describes expedient technical choices or accumulated conditions whose continuing consequences impede future change. The metaphor is useful when the principal, ongoing consequences, business context, and possible remediation can be discussed; it should not be used as a synonym for every defect or maintenance task.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-technical-debt"
+    ],
+    "tags": [
+      "architecture-risk",
+      "maintenance",
+      "technical-debt"
+    ],
+    "contexts": [
+      "Making a deliberate short-term technical compromise",
+      "Prioritizing structural remediation in an evolving system"
+    ],
+    "forces": [
+      "Delivery pressure competes with sustainable design work",
+      "The future cost of a compromise is uncertain",
+      "Understanding of the system improves after implementation"
+    ],
+    "benefits": [
+      "Can make an intentional short-term tradeoff and its future obligation explicit"
+    ],
+    "liabilities": [
+      "Continuing consequences can slow delivery, increase defects, or restrict architecture options",
+      "Debt inventory and remediation require ownership and investment"
+    ],
+    "risks": [
+      "Unmanaged debt can compound as new work builds on the compromised structure",
+      "The metaphor can be used to justify work without evidence of future consequences"
+    ],
+    "contraindications": [
+      "The label is being applied to a defect or maintenance task with no identifiable tradeoff or continuing consequence"
+    ],
+    "alternatives": [
+      "Fund the sustainable design before delivery",
+      "Reduce scope instead of deferring structural work"
+    ],
+    "qualityAttributes": [
+      "maintainability",
+      "modifiability",
+      "reliability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.technical-debt-introduces-risk",
+      "architecture.foundation.relationship.decision-impacts-technical-debt"
+    ],
+    "sources": [
+      {
+        "sourceId": "brown-et-al-2010-technical-debt",
+        "supportedClaims": [
+          "Technical debt captures the tension between short-term benefit and longer-term consequences of immature or expedient software artifacts.",
+          "Technical debt should be made visible and managed in relation to business goals and system evolution."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Definitions differ on whether unintended degradation is debt; this record includes it only when continuing future consequences can be identified and managed."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.architecture-principle",
+    "type": "architecture-foundation",
+    "name": "Architecture Principle",
+    "summary": "A durable guideline used to steer related architecture decisions toward stated organizational or system goals.",
+    "description": "An architecture principle states an intended direction, its rationale, and implications for decisions. Principles are more useful when they are specific enough to guide action, connected to business or quality goals, and accompanied by a defined process for exceptions and review.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-architecture-principle"
+    ],
+    "tags": [
+      "architecture-principle",
+      "decision-guidance",
+      "governance"
+    ],
+    "contexts": [
+      "Coordinating recurring decisions across teams",
+      "Translating strategy and quality goals into decision guidance"
+    ],
+    "forces": [
+      "Teams need autonomy while maintaining system-wide coherence",
+      "Guidance must remain stable enough to be useful but revisable when context changes"
+    ],
+    "benefits": [
+      "Improves consistency across related decisions",
+      "Makes the rationale for recurring guidance explicit"
+    ],
+    "liabilities": [
+      "Principles require stewardship, interpretation, and exception handling"
+    ],
+    "risks": [
+      "Generic slogans can create the appearance of guidance without resolving choices",
+      "Outdated principles can inhibit better context-specific decisions"
+    ],
+    "contraindications": [
+      "A one-time choice needs a specific decision rather than durable organization-wide guidance"
+    ],
+    "alternatives": [
+      "Use a narrowly scoped policy or explicit decision criterion"
+    ],
+    "qualityAttributes": [
+      "consistency",
+      "governability",
+      "modifiability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.decision-constrained-by-principle",
+      "architecture.foundation.relationship.governance-supports-principle"
+    ],
+    "sources": [
+      {
+        "sourceId": "togaf-standard-10",
+        "supportedClaims": [
+          "Architecture principles provide general rules and guidelines for using and deploying organizational resources.",
+          "A useful principle includes rationale and implications that connect guidance to action."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Organizations vary in whether principles are advisory guidance or enforceable policy."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.conways-law",
+    "type": "architecture-foundation",
+    "name": "Conway's Law",
+    "summary": "The observation that a designed system tends to reflect the communication structure of the organization that produced it.",
+    "description": "Conway's Law links technical structure with the communication paths available to design teams. It is useful as a socio-technical diagnostic: team boundaries and coordination patterns can enable some decompositions and make others difficult, so organization design and architecture should be considered together.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-conways-law"
+    ],
+    "tags": [
+      "conways-law",
+      "organization-design",
+      "socio-technical"
+    ],
+    "contexts": [
+      "Aligning team ownership with intended system boundaries",
+      "Diagnosing coordination-heavy interfaces or fragmented designs"
+    ],
+    "forces": [
+      "Subsystem interfaces require communication among responsible groups",
+      "Large organizations cannot maintain unrestricted communication paths"
+    ],
+    "benefits": [
+      "Makes organizational communication an explicit architecture concern",
+      "Helps explain why nominal technical boundaries may not remain effective"
+    ],
+    "liabilities": [
+      "Changing ownership or communication structures can be costly and slow"
+    ],
+    "risks": [
+      "A simplistic organization-chart mapping can ignore informal and cross-team communication",
+      "Treating the observation as deterministic can obscure other design forces"
+    ],
+    "contraindications": [
+      "It is being used as a deterministic prediction without examining actual communication paths"
+    ],
+    "alternatives": [],
+    "qualityAttributes": [
+      "modifiability",
+      "team-autonomy"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.conways-law-impacts-architecture"
+    ],
+    "sources": [
+      {
+        "sourceId": "conway-1968",
+        "supportedClaims": [
+          "Organizations are constrained to produce designs that reflect their communication structures.",
+          "A design effort should be organized according to the communication required by the system concept."
+        ]
+      }
+    ],
+    "disagreements": [
+      "The strength and direction of the effect vary by context, so the law is generally applied as a heuristic rather than a deterministic guarantee."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.evolutionary-architecture",
+    "type": "architecture-foundation",
+    "name": "Evolutionary Architecture",
+    "summary": "An approach that supports guided, incremental architecture change across multiple dimensions.",
+    "description": "Evolutionary architecture treats change as an ongoing design condition and supplies feedback mechanisms that protect important characteristics while the system evolves. It combines incremental change with explicit direction; frequent delivery without architecture feedback is not sufficient by itself.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-evolutionary-architecture"
+    ],
+    "tags": [
+      "adaptability",
+      "architecture-evolution",
+      "incremental-change"
+    ],
+    "contexts": [
+      "Long-lived systems facing changing requirements and technology",
+      "Teams delivering architecture changes incrementally"
+    ],
+    "forces": [
+      "Future requirements and technology cannot be predicted completely",
+      "Incremental delivery must preserve important system characteristics"
+    ],
+    "benefits": [
+      "Makes architecture change an expected and guided activity",
+      "Uses feedback to detect erosion of intended characteristics"
+    ],
+    "liabilities": [
+      "Requires sustained investment in feedback, modularity, and governance mechanisms"
+    ],
+    "risks": [
+      "Change without explicit fitness criteria can become unguided architecture drift",
+      "Poor boundaries can make small intended changes system-wide in practice"
+    ],
+    "contraindications": [
+      "A fixed, short-lived system has no plausible evolution horizon that justifies the supporting mechanisms"
+    ],
+    "alternatives": [
+      "Optimize an up-front architecture for a fixed anticipated end state"
+    ],
+    "qualityAttributes": [
+      "deployability",
+      "maintainability",
+      "modifiability",
+      "testability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.evolutionary-architecture-applies-to-architecture",
+      "architecture.foundation.relationship.fitness-function-supports-evolutionary-architecture",
+      "architecture.foundation.relationship.modularity-supports-evolutionary-architecture"
+    ],
+    "sources": [
+      {
+        "sourceId": "ford-et-al-2022",
+        "supportedClaims": [
+          "Evolutionary architecture supports guided, incremental change across multiple architecture dimensions.",
+          "Fitness functions provide feedback that guides architecture evolution."
+        ]
+      }
+    ],
+    "disagreements": [
+      "The boundary between ordinary iterative architecture work and an explicitly evolutionary architecture approach is contextual."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.fitness-function",
+    "type": "architecture-foundation",
+    "name": "Fitness Function",
+    "summary": "An objective mechanism that evaluates how well a system satisfies an intended architecture characteristic or constraint.",
+    "description": "An architecture fitness function turns an architectural intention into repeatable feedback. It may be automated or manual and can operate at component, integration, deployment, or operational scope; its signal and threshold must be maintained as the system and goals change.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-fitness-function"
+    ],
+    "tags": [
+      "architecture-evaluation",
+      "feedback",
+      "fitness-function"
+    ],
+    "contexts": [
+      "Protecting architecture characteristics during continuous change",
+      "Automating checks for measurable architecture constraints"
+    ],
+    "forces": [
+      "Architecture intentions can erode as changes accumulate",
+      "Some important characteristics are easier to proxy than to measure directly"
+    ],
+    "benefits": [
+      "Provides timely, repeatable evidence about architecture conformance",
+      "Makes selected architecture expectations executable or observable"
+    ],
+    "liabilities": [
+      "Functions, thresholds, and test environments require maintenance",
+      "Manual functions can provide slower feedback than automated checks"
+    ],
+    "risks": [
+      "A weak proxy can improve while the intended outcome worsens",
+      "Teams can optimize for the metric rather than the underlying characteristic"
+    ],
+    "contraindications": [
+      "No meaningful signal can be connected to the intended architecture property"
+    ],
+    "alternatives": [
+      "Periodic manual architecture review",
+      "Scenario-based architecture evaluation"
+    ],
+    "qualityAttributes": [
+      "observability",
+      "testability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.fitness-function-supports-evolutionary-architecture",
+      "architecture.foundation.relationship.fitness-function-applies-to-characteristic"
+    ],
+    "sources": [
+      {
+        "sourceId": "ford-et-al-2022",
+        "supportedClaims": [
+          "An architecture fitness function objectively assesses an architecture characteristic.",
+          "Fitness functions can be automated or manual and supply feedback for evolutionary change."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Some practitioners reserve the term for automated checks, while the source framework also recognizes manual fitness functions."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  },
+  {
+    "id": "architecture.foundation.architecture-governance",
+    "type": "architecture-foundation",
+    "name": "Architecture Governance",
+    "summary": "Decision rights, processes, evidence, and accountability used to guide and oversee architecture activity.",
+    "description": "Architecture governance establishes how principles, standards, significant decisions, exceptions, and risks are managed. Effective governance is proportional to decision consequence and can be centralized, federated, or automated; it is broader than an approval board and should preserve clear ownership and feedback.",
+    "status": "verified",
+    "version": "1.0.0",
+    "packageId": "architecture-foundations",
+    "taxonomyIds": [
+      "architecture-foundations",
+      "foundation-architecture-governance"
+    ],
+    "tags": [
+      "accountability",
+      "architecture-governance",
+      "decision-rights"
+    ],
+    "contexts": [
+      "Coordinating architecture decisions across teams or portfolios",
+      "Managing standards, exceptions, compliance, and architecture risk"
+    ],
+    "forces": [
+      "Local autonomy must coexist with organization-wide obligations",
+      "Decision assurance must not impose disproportionate delay"
+    ],
+    "benefits": [
+      "Clarifies authority, accountability, and escalation paths",
+      "Provides consistent handling of principles, risks, and exceptions"
+    ],
+    "liabilities": [
+      "Reviews and controls consume time and coordination capacity"
+    ],
+    "risks": [
+      "Central approval can become a bottleneck for low-impact decisions",
+      "Governance without evidence or follow-through can become ceremonial"
+    ],
+    "contraindications": [
+      "A centralized approval step is being applied to a low-impact, reversible decision with clear local ownership"
+    ],
+    "alternatives": [
+      "Automated policy checks",
+      "Federated decision ownership with explicit guardrails"
+    ],
+    "qualityAttributes": [
+      "compliance",
+      "consistency",
+      "governability"
+    ],
+    "relationshipIds": [
+      "architecture.foundation.relationship.governance-supports-principle",
+      "architecture.foundation.relationship.governance-applies-to-decision",
+      "architecture.foundation.relationship.governance-mitigates-risk"
+    ],
+    "sources": [
+      {
+        "sourceId": "togaf-standard-10",
+        "supportedClaims": [
+          "Architecture governance provides controls and processes for developing, maintaining, and implementing architecture.",
+          "Governance includes compliance assessment, decision accountability, and management of architecture capability."
+        ]
+      }
+    ],
+    "disagreements": [
+      "Governance operating models vary substantially in centralization, enforcement, and organizational scope."
+    ],
+    "lastReviewedAt": "2026-07-26"
+  }
+]

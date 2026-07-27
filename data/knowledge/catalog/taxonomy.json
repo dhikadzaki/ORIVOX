@@ -1,0 +1,3137 @@
+{
+  "version": "1.1.0",
+  "domains": [
+    {
+      "id": "architecture-foundations",
+      "name": "Architecture Foundations",
+      "description": "Core concepts and principles used to reason about software architecture.",
+      "packageId": "architecture-foundations",
+      "units": [
+        {
+          "id": "foundation-software-architecture",
+          "name": "Software Architecture"
+        },
+        {
+          "id": "foundation-architecture-decision",
+          "name": "Architecture Decision"
+        },
+        {
+          "id": "foundation-architecture-characteristic",
+          "name": "Architecture Characteristic"
+        },
+        {
+          "id": "foundation-separation-of-concerns",
+          "name": "Separation of Concerns"
+        },
+        {
+          "id": "foundation-abstraction",
+          "name": "Abstraction"
+        },
+        {
+          "id": "foundation-modularity",
+          "name": "Modularity"
+        },
+        {
+          "id": "foundation-cohesion",
+          "name": "Cohesion"
+        },
+        {
+          "id": "foundation-coupling",
+          "name": "Coupling"
+        },
+        {
+          "id": "foundation-encapsulation",
+          "name": "Encapsulation"
+        },
+        {
+          "id": "foundation-information-hiding",
+          "name": "Information Hiding"
+        },
+        {
+          "id": "foundation-dependency-direction",
+          "name": "Dependency Direction"
+        },
+        {
+          "id": "foundation-tradeoff",
+          "name": "Tradeoff"
+        },
+        {
+          "id": "foundation-constraint",
+          "name": "Constraint"
+        },
+        {
+          "id": "foundation-risk",
+          "name": "Risk"
+        },
+        {
+          "id": "foundation-technical-debt",
+          "name": "Technical Debt"
+        },
+        {
+          "id": "foundation-architecture-principle",
+          "name": "Architecture Principle"
+        },
+        {
+          "id": "foundation-conways-law",
+          "name": "Conway's Law"
+        },
+        {
+          "id": "foundation-evolutionary-architecture",
+          "name": "Evolutionary Architecture"
+        },
+        {
+          "id": "foundation-fitness-function",
+          "name": "Fitness Function"
+        },
+        {
+          "id": "foundation-architecture-governance",
+          "name": "Architecture Governance"
+        }
+      ]
+    },
+    {
+      "id": "architecture-styles",
+      "name": "Architecture Styles",
+      "description": "Recognizable structural and interaction approaches for organizing software systems.",
+      "packageId": "architecture-styles",
+      "units": [
+        {
+          "id": "style-monolithic",
+          "name": "Monolithic Architecture"
+        },
+        {
+          "id": "style-modular-monolith",
+          "name": "Modular Monolith"
+        },
+        {
+          "id": "style-layered",
+          "name": "Layered Architecture"
+        },
+        {
+          "id": "style-n-tier",
+          "name": "N-Tier Architecture"
+        },
+        {
+          "id": "style-client-server",
+          "name": "Client-Server Architecture"
+        },
+        {
+          "id": "style-component-based",
+          "name": "Component-Based Architecture"
+        },
+        {
+          "id": "style-pipe-and-filter",
+          "name": "Pipe-and-Filter Architecture"
+        },
+        {
+          "id": "style-microkernel",
+          "name": "Microkernel Architecture"
+        },
+        {
+          "id": "style-service-based",
+          "name": "Service-Based Architecture"
+        },
+        {
+          "id": "style-service-oriented",
+          "name": "Service-Oriented Architecture"
+        },
+        {
+          "id": "style-microservices",
+          "name": "Microservices Architecture"
+        },
+        {
+          "id": "style-event-driven",
+          "name": "Event-Driven Architecture"
+        },
+        {
+          "id": "style-message-driven",
+          "name": "Message-Driven Architecture"
+        },
+        {
+          "id": "style-broker",
+          "name": "Broker Architecture"
+        },
+        {
+          "id": "style-peer-to-peer",
+          "name": "Peer-to-Peer Architecture"
+        },
+        {
+          "id": "style-space-based",
+          "name": "Space-Based Architecture"
+        },
+        {
+          "id": "style-serverless",
+          "name": "Serverless Architecture"
+        },
+        {
+          "id": "style-ports-and-adapters",
+          "name": "Hexagonal (Ports and Adapters) Architecture"
+        },
+        {
+          "id": "style-onion",
+          "name": "Onion Architecture"
+        },
+        {
+          "id": "style-clean",
+          "name": "Clean Architecture"
+        },
+        {
+          "id": "style-blackboard",
+          "name": "Blackboard Architecture"
+        },
+        {
+          "id": "style-cqrs",
+          "name": "Command Query Responsibility Segregation"
+        },
+        {
+          "id": "style-event-sourcing",
+          "name": "Event Sourcing Architecture"
+        },
+        {
+          "id": "style-reactive",
+          "name": "Reactive Architecture"
+        }
+      ]
+    },
+    {
+      "id": "design-patterns",
+      "name": "Design and Architecture Patterns",
+      "description": "Reusable design knowledge for recurring structural, behavioral, and system-level problems.",
+      "packageId": "design-patterns",
+      "units": [
+        {
+          "id": "pattern-creational-category",
+          "name": "Creational Patterns"
+        },
+        {
+          "id": "pattern-structural-category",
+          "name": "Structural Patterns"
+        },
+        {
+          "id": "pattern-behavioral-category",
+          "name": "Behavioral Patterns"
+        },
+        {
+          "id": "pattern-enterprise-application",
+          "name": "Enterprise Application Patterns"
+        },
+        {
+          "id": "pattern-integration",
+          "name": "Integration Patterns"
+        },
+        {
+          "id": "pattern-distributed-systems",
+          "name": "Distributed Systems Patterns"
+        },
+        {
+          "id": "pattern-resilience",
+          "name": "Resilience Patterns"
+        },
+        {
+          "id": "pattern-cloud",
+          "name": "Cloud Design Patterns"
+        },
+        {
+          "id": "pattern-concurrency",
+          "name": "Concurrency Patterns"
+        },
+        {
+          "id": "pattern-abstract-factory",
+          "name": "Abstract Factory"
+        },
+        {
+          "id": "pattern-builder",
+          "name": "Builder"
+        },
+        {
+          "id": "pattern-factory-method",
+          "name": "Factory Method"
+        },
+        {
+          "id": "pattern-prototype",
+          "name": "Prototype"
+        },
+        {
+          "id": "pattern-singleton",
+          "name": "Singleton"
+        },
+        {
+          "id": "pattern-adapter",
+          "name": "Adapter"
+        },
+        {
+          "id": "pattern-bridge",
+          "name": "Bridge"
+        },
+        {
+          "id": "pattern-composite",
+          "name": "Composite"
+        },
+        {
+          "id": "pattern-decorator",
+          "name": "Decorator"
+        },
+        {
+          "id": "pattern-facade",
+          "name": "Facade"
+        },
+        {
+          "id": "pattern-flyweight",
+          "name": "Flyweight"
+        },
+        {
+          "id": "pattern-proxy",
+          "name": "Proxy"
+        },
+        {
+          "id": "pattern-chain-of-responsibility",
+          "name": "Chain of Responsibility"
+        },
+        {
+          "id": "pattern-command",
+          "name": "Command"
+        },
+        {
+          "id": "pattern-interpreter",
+          "name": "Interpreter"
+        },
+        {
+          "id": "pattern-iterator",
+          "name": "Iterator"
+        },
+        {
+          "id": "pattern-mediator",
+          "name": "Mediator"
+        },
+        {
+          "id": "pattern-memento",
+          "name": "Memento"
+        },
+        {
+          "id": "pattern-observer",
+          "name": "Observer"
+        },
+        {
+          "id": "pattern-state",
+          "name": "State"
+        },
+        {
+          "id": "pattern-strategy",
+          "name": "Strategy"
+        },
+        {
+          "id": "pattern-template-method",
+          "name": "Template Method"
+        },
+        {
+          "id": "pattern-visitor",
+          "name": "Visitor"
+        },
+        {
+          "id": "pattern-dependency-injection",
+          "name": "Dependency Injection"
+        },
+        {
+          "id": "pattern-repository",
+          "name": "Repository"
+        },
+        {
+          "id": "pattern-unit-of-work",
+          "name": "Unit of Work"
+        },
+        {
+          "id": "pattern-service-layer",
+          "name": "Service Layer"
+        },
+        {
+          "id": "pattern-data-mapper",
+          "name": "Data Mapper"
+        },
+        {
+          "id": "pattern-active-record",
+          "name": "Active Record"
+        },
+        {
+          "id": "pattern-domain-model",
+          "name": "Domain Model"
+        },
+        {
+          "id": "pattern-transaction-script",
+          "name": "Transaction Script"
+        },
+        {
+          "id": "pattern-table-module",
+          "name": "Table Module"
+        },
+        {
+          "id": "pattern-front-controller",
+          "name": "Front Controller"
+        },
+        {
+          "id": "pattern-model-view-controller",
+          "name": "Model-View-Controller"
+        },
+        {
+          "id": "pattern-model-view-presenter",
+          "name": "Model-View-Presenter"
+        },
+        {
+          "id": "pattern-model-view-viewmodel",
+          "name": "Model-View-ViewModel"
+        },
+        {
+          "id": "pattern-message-channel",
+          "name": "Message Channel"
+        },
+        {
+          "id": "pattern-message-endpoint",
+          "name": "Message Endpoint"
+        },
+        {
+          "id": "pattern-message-router",
+          "name": "Message Router"
+        },
+        {
+          "id": "pattern-content-based-router",
+          "name": "Content-Based Router"
+        },
+        {
+          "id": "pattern-message-filter",
+          "name": "Message Filter"
+        },
+        {
+          "id": "pattern-message-translator",
+          "name": "Message Translator"
+        },
+        {
+          "id": "pattern-canonical-data-model",
+          "name": "Canonical Data Model"
+        },
+        {
+          "id": "pattern-publish-subscribe",
+          "name": "Publish-Subscribe"
+        },
+        {
+          "id": "pattern-request-reply",
+          "name": "Request-Reply"
+        },
+        {
+          "id": "pattern-competing-consumers",
+          "name": "Competing Consumers"
+        },
+        {
+          "id": "pattern-dead-letter-channel",
+          "name": "Dead Letter Channel"
+        },
+        {
+          "id": "pattern-circuit-breaker",
+          "name": "Circuit Breaker"
+        },
+        {
+          "id": "pattern-retry",
+          "name": "Retry"
+        },
+        {
+          "id": "pattern-timeout",
+          "name": "Timeout"
+        },
+        {
+          "id": "pattern-bulkhead",
+          "name": "Bulkhead"
+        },
+        {
+          "id": "pattern-rate-limiter",
+          "name": "Rate Limiter"
+        },
+        {
+          "id": "pattern-load-shedding",
+          "name": "Load Shedding"
+        },
+        {
+          "id": "pattern-saga",
+          "name": "Saga"
+        },
+        {
+          "id": "pattern-transactional-outbox",
+          "name": "Transactional Outbox"
+        },
+        {
+          "id": "pattern-idempotent-receiver",
+          "name": "Idempotent Receiver"
+        },
+        {
+          "id": "pattern-cache-aside",
+          "name": "Cache-Aside"
+        },
+        {
+          "id": "pattern-materialized-view",
+          "name": "Materialized View"
+        },
+        {
+          "id": "pattern-strangler-fig",
+          "name": "Strangler Fig"
+        },
+        {
+          "id": "pattern-anti-corruption-layer",
+          "name": "Anti-Corruption Layer"
+        },
+        {
+          "id": "pattern-scatter-gather",
+          "name": "Scatter-Gather"
+        },
+        {
+          "id": "pattern-sidecar",
+          "name": "Sidecar"
+        },
+        {
+          "id": "pattern-ambassador",
+          "name": "Ambassador"
+        },
+        {
+          "id": "pattern-backend-for-frontend",
+          "name": "Backend for Frontend"
+        },
+        {
+          "id": "pattern-api-gateway",
+          "name": "API Gateway"
+        },
+        {
+          "id": "pattern-externalized-configuration",
+          "name": "Externalized Configuration"
+        },
+        {
+          "id": "pattern-health-endpoint-monitoring",
+          "name": "Health Endpoint Monitoring"
+        },
+        {
+          "id": "pattern-service-discovery",
+          "name": "Service Discovery"
+        },
+        {
+          "id": "pattern-gateway-aggregation",
+          "name": "Gateway Aggregation"
+        },
+        {
+          "id": "pattern-producer-consumer",
+          "name": "Producer-Consumer"
+        },
+        {
+          "id": "pattern-thread-pool",
+          "name": "Thread Pool"
+        },
+        {
+          "id": "pattern-reactor",
+          "name": "Reactor"
+        },
+        {
+          "id": "pattern-active-object",
+          "name": "Active Object"
+        },
+        {
+          "id": "pattern-monitor-object",
+          "name": "Monitor Object"
+        },
+        {
+          "id": "pattern-cqrs",
+          "name": "Command Query Responsibility Segregation"
+        },
+        {
+          "id": "pattern-event-sourcing",
+          "name": "Event Sourcing"
+        }
+      ]
+    },
+    {
+      "id": "quality-attributes",
+      "name": "Quality Attributes",
+      "description": "Measurable or observable properties used to evaluate architecture behavior and outcomes.",
+      "packageId": "quality-attributes",
+      "units": [
+        {
+          "id": "quality-availability",
+          "name": "Availability"
+        },
+        {
+          "id": "quality-reliability",
+          "name": "Reliability"
+        },
+        {
+          "id": "quality-performance",
+          "name": "Performance"
+        },
+        {
+          "id": "quality-scalability",
+          "name": "Scalability"
+        },
+        {
+          "id": "quality-security",
+          "name": "Security"
+        },
+        {
+          "id": "quality-modifiability",
+          "name": "Modifiability"
+        },
+        {
+          "id": "quality-maintainability",
+          "name": "Maintainability"
+        },
+        {
+          "id": "quality-testability",
+          "name": "Testability"
+        },
+        {
+          "id": "quality-usability",
+          "name": "Usability"
+        },
+        {
+          "id": "quality-interoperability",
+          "name": "Interoperability"
+        },
+        {
+          "id": "quality-deployability",
+          "name": "Deployability"
+        },
+        {
+          "id": "quality-portability",
+          "name": "Portability"
+        },
+        {
+          "id": "quality-observability",
+          "name": "Observability"
+        },
+        {
+          "id": "quality-resilience",
+          "name": "Resilience"
+        },
+        {
+          "id": "quality-fault-tolerance",
+          "name": "Fault Tolerance"
+        },
+        {
+          "id": "quality-recoverability",
+          "name": "Recoverability"
+        },
+        {
+          "id": "quality-elasticity",
+          "name": "Elasticity"
+        },
+        {
+          "id": "quality-privacy",
+          "name": "Privacy"
+        },
+        {
+          "id": "quality-accessibility",
+          "name": "Accessibility"
+        },
+        {
+          "id": "quality-extensibility",
+          "name": "Extensibility"
+        },
+        {
+          "id": "quality-operability",
+          "name": "Operability"
+        },
+        {
+          "id": "quality-compatibility",
+          "name": "Compatibility"
+        },
+        {
+          "id": "quality-configurability",
+          "name": "Configurability"
+        },
+        {
+          "id": "quality-auditability",
+          "name": "Auditability"
+        },
+        {
+          "id": "quality-cost-efficiency",
+          "name": "Cost Efficiency"
+        },
+        {
+          "id": "quality-sustainability",
+          "name": "Sustainability"
+        }
+      ]
+    },
+    {
+      "id": "distributed-systems",
+      "name": "Distributed Systems",
+      "description": "Concepts for systems whose components coordinate across process or network boundaries.",
+      "packageId": "distributed-systems",
+      "units": [
+        {
+          "id": "distributed-partial-failure",
+          "name": "Partial Failure"
+        },
+        {
+          "id": "distributed-network-partitions",
+          "name": "Network Partitions"
+        },
+        {
+          "id": "distributed-latency",
+          "name": "Network Latency"
+        },
+        {
+          "id": "distributed-clock-skew",
+          "name": "Clock Skew"
+        },
+        {
+          "id": "distributed-logical-clocks",
+          "name": "Logical Clocks"
+        },
+        {
+          "id": "distributed-vector-clocks",
+          "name": "Vector Clocks"
+        },
+        {
+          "id": "distributed-event-ordering",
+          "name": "Event Ordering"
+        },
+        {
+          "id": "distributed-causality",
+          "name": "Causality"
+        },
+        {
+          "id": "distributed-cap-theorem",
+          "name": "CAP Theorem"
+        },
+        {
+          "id": "distributed-pacelc",
+          "name": "PACELC"
+        },
+        {
+          "id": "distributed-consistency",
+          "name": "Consistency Models"
+        },
+        {
+          "id": "distributed-linearizability",
+          "name": "Linearizability"
+        },
+        {
+          "id": "distributed-serializability",
+          "name": "Serializability"
+        },
+        {
+          "id": "distributed-strong-consistency",
+          "name": "Strong Consistency"
+        },
+        {
+          "id": "distributed-eventual-consistency",
+          "name": "Eventual Consistency"
+        },
+        {
+          "id": "distributed-causal-consistency",
+          "name": "Causal Consistency"
+        },
+        {
+          "id": "distributed-consensus",
+          "name": "Consensus"
+        },
+        {
+          "id": "distributed-leader-election",
+          "name": "Leader Election"
+        },
+        {
+          "id": "distributed-quorums",
+          "name": "Quorums"
+        },
+        {
+          "id": "distributed-replication",
+          "name": "Replication"
+        },
+        {
+          "id": "distributed-leader-follower-replication",
+          "name": "Leader-Follower Replication"
+        },
+        {
+          "id": "distributed-multi-leader-replication",
+          "name": "Multi-Leader Replication"
+        },
+        {
+          "id": "distributed-leaderless-replication",
+          "name": "Leaderless Replication"
+        },
+        {
+          "id": "distributed-partitioning",
+          "name": "Partitioning and Sharding"
+        },
+        {
+          "id": "distributed-consistent-hashing",
+          "name": "Consistent Hashing"
+        },
+        {
+          "id": "distributed-fault-tolerance",
+          "name": "Fault Tolerance"
+        },
+        {
+          "id": "distributed-failure-detection",
+          "name": "Failure Detection"
+        },
+        {
+          "id": "distributed-failover",
+          "name": "Failover"
+        },
+        {
+          "id": "distributed-split-brain",
+          "name": "Split Brain"
+        },
+        {
+          "id": "distributed-byzantine-faults",
+          "name": "Byzantine Faults"
+        },
+        {
+          "id": "distributed-idempotency",
+          "name": "Idempotency"
+        },
+        {
+          "id": "distributed-at-most-once-delivery",
+          "name": "At-Most-Once Delivery"
+        },
+        {
+          "id": "distributed-at-least-once-delivery",
+          "name": "At-Least-Once Delivery"
+        },
+        {
+          "id": "distributed-exactly-once-semantics",
+          "name": "Exactly-Once Semantics"
+        },
+        {
+          "id": "distributed-locks",
+          "name": "Distributed Locks"
+        },
+        {
+          "id": "distributed-leases",
+          "name": "Leases"
+        },
+        {
+          "id": "distributed-coordination",
+          "name": "Distributed Coordination"
+        },
+        {
+          "id": "distributed-transactions",
+          "name": "Distributed Transactions"
+        },
+        {
+          "id": "distributed-two-phase-commit",
+          "name": "Two-Phase Commit"
+        },
+        {
+          "id": "distributed-three-phase-commit",
+          "name": "Three-Phase Commit"
+        },
+        {
+          "id": "distributed-sagas",
+          "name": "Sagas"
+        },
+        {
+          "id": "distributed-messaging",
+          "name": "Distributed Messaging"
+        },
+        {
+          "id": "distributed-publish-subscribe",
+          "name": "Publish-Subscribe"
+        },
+        {
+          "id": "distributed-request-reply",
+          "name": "Request-Reply"
+        },
+        {
+          "id": "distributed-gossip-protocols",
+          "name": "Gossip Protocols"
+        },
+        {
+          "id": "distributed-backpressure",
+          "name": "Backpressure"
+        },
+        {
+          "id": "distributed-service-discovery",
+          "name": "Service Discovery"
+        },
+        {
+          "id": "distributed-load-balancing",
+          "name": "Load Balancing"
+        },
+        {
+          "id": "distributed-caching",
+          "name": "Distributed Caching"
+        },
+        {
+          "id": "distributed-cache-coherence",
+          "name": "Cache Coherence"
+        },
+        {
+          "id": "distributed-data-locality",
+          "name": "Data Locality"
+        }
+      ]
+    },
+    {
+      "id": "data-architecture",
+      "name": "Data Architecture",
+      "description": "Structures and practices for storing, moving, governing, and using data.",
+      "packageId": "data-architecture",
+      "units": [
+        {
+          "id": "data-modeling",
+          "name": "Data Modeling"
+        },
+        {
+          "id": "data-conceptual-modeling",
+          "name": "Conceptual Data Modeling"
+        },
+        {
+          "id": "data-logical-modeling",
+          "name": "Logical Data Modeling"
+        },
+        {
+          "id": "data-physical-modeling",
+          "name": "Physical Data Modeling"
+        },
+        {
+          "id": "data-relational-model",
+          "name": "Relational Data Model"
+        },
+        {
+          "id": "data-document-model",
+          "name": "Document Data Model"
+        },
+        {
+          "id": "data-key-value-model",
+          "name": "Key-Value Data Model"
+        },
+        {
+          "id": "data-wide-column-model",
+          "name": "Wide-Column Data Model"
+        },
+        {
+          "id": "data-graph-model",
+          "name": "Graph Data Model"
+        },
+        {
+          "id": "data-time-series-model",
+          "name": "Time-Series Data Model"
+        },
+        {
+          "id": "data-normalization",
+          "name": "Normalization"
+        },
+        {
+          "id": "data-denormalization",
+          "name": "Denormalization"
+        },
+        {
+          "id": "data-schema-design",
+          "name": "Schema Design"
+        },
+        {
+          "id": "data-schema-evolution",
+          "name": "Schema Evolution"
+        },
+        {
+          "id": "data-relational-databases",
+          "name": "Relational Databases"
+        },
+        {
+          "id": "data-document-databases",
+          "name": "Document Databases"
+        },
+        {
+          "id": "data-key-value-stores",
+          "name": "Key-Value Stores"
+        },
+        {
+          "id": "data-wide-column-stores",
+          "name": "Wide-Column Stores"
+        },
+        {
+          "id": "data-graph-databases",
+          "name": "Graph Databases"
+        },
+        {
+          "id": "data-time-series-databases",
+          "name": "Time-Series Databases"
+        },
+        {
+          "id": "data-search-indexes",
+          "name": "Search Indexes"
+        },
+        {
+          "id": "data-object-storage",
+          "name": "Object Storage"
+        },
+        {
+          "id": "data-polyglot-persistence",
+          "name": "Polyglot Persistence"
+        },
+        {
+          "id": "data-oltp",
+          "name": "Online Transaction Processing"
+        },
+        {
+          "id": "data-olap",
+          "name": "Online Analytical Processing"
+        },
+        {
+          "id": "data-htap",
+          "name": "Hybrid Transactional and Analytical Processing"
+        },
+        {
+          "id": "data-warehouses",
+          "name": "Data Warehouses"
+        },
+        {
+          "id": "data-lakes",
+          "name": "Data Lakes"
+        },
+        {
+          "id": "data-lakehouses",
+          "name": "Data Lakehouses"
+        },
+        {
+          "id": "data-mesh",
+          "name": "Data Mesh"
+        },
+        {
+          "id": "data-fabric",
+          "name": "Data Fabric"
+        },
+        {
+          "id": "data-batch-processing",
+          "name": "Batch Processing"
+        },
+        {
+          "id": "data-stream-processing",
+          "name": "Stream Processing"
+        },
+        {
+          "id": "data-lambda-architecture",
+          "name": "Lambda Architecture"
+        },
+        {
+          "id": "data-kappa-architecture",
+          "name": "Kappa Architecture"
+        },
+        {
+          "id": "data-integration",
+          "name": "Data Integration"
+        },
+        {
+          "id": "data-etl",
+          "name": "Extract, Transform, Load"
+        },
+        {
+          "id": "data-elt",
+          "name": "Extract, Load, Transform"
+        },
+        {
+          "id": "data-change-data-capture",
+          "name": "Change Data Capture"
+        },
+        {
+          "id": "data-pipelines",
+          "name": "Data Pipelines"
+        },
+        {
+          "id": "data-master-data-management",
+          "name": "Master Data Management"
+        },
+        {
+          "id": "data-metadata-management",
+          "name": "Metadata Management"
+        },
+        {
+          "id": "data-lineage",
+          "name": "Data Lineage"
+        },
+        {
+          "id": "data-catalogs",
+          "name": "Data Catalogs"
+        },
+        {
+          "id": "data-governance",
+          "name": "Data Governance"
+        },
+        {
+          "id": "data-quality",
+          "name": "Data Quality"
+        },
+        {
+          "id": "data-ownership-and-stewardship",
+          "name": "Data Ownership and Stewardship"
+        },
+        {
+          "id": "data-contracts",
+          "name": "Data Contracts"
+        },
+        {
+          "id": "data-lifecycle",
+          "name": "Data Lifecycle"
+        },
+        {
+          "id": "data-retention-and-archival",
+          "name": "Data Retention and Archival"
+        },
+        {
+          "id": "data-classification",
+          "name": "Data Classification"
+        },
+        {
+          "id": "data-privacy",
+          "name": "Data Privacy"
+        },
+        {
+          "id": "data-partitioning",
+          "name": "Data Partitioning"
+        },
+        {
+          "id": "data-replication",
+          "name": "Data Replication"
+        },
+        {
+          "id": "data-indexing",
+          "name": "Indexing"
+        }
+      ]
+    },
+    {
+      "id": "api-integration-architecture",
+      "name": "API and Integration Architecture",
+      "description": "Contracts, protocols, and interaction approaches used to connect systems and services.",
+      "packageId": "api-integration-architecture",
+      "units": [
+        {
+          "id": "api-design",
+          "name": "API Design"
+        },
+        {
+          "id": "api-first",
+          "name": "API-First Design"
+        },
+        {
+          "id": "api-contract-first",
+          "name": "Contract-First Design"
+        },
+        {
+          "id": "api-http",
+          "name": "HTTP Semantics"
+        },
+        {
+          "id": "api-rest",
+          "name": "REST"
+        },
+        {
+          "id": "api-rpc",
+          "name": "Remote Procedure Calls"
+        },
+        {
+          "id": "api-grpc",
+          "name": "gRPC"
+        },
+        {
+          "id": "api-graphql",
+          "name": "GraphQL"
+        },
+        {
+          "id": "api-soap",
+          "name": "SOAP"
+        },
+        {
+          "id": "api-websocket",
+          "name": "WebSocket"
+        },
+        {
+          "id": "api-server-sent-events",
+          "name": "Server-Sent Events"
+        },
+        {
+          "id": "api-webhooks",
+          "name": "Webhooks"
+        },
+        {
+          "id": "api-event-driven-interfaces",
+          "name": "Event-Driven Interfaces"
+        },
+        {
+          "id": "api-synchronous-interaction",
+          "name": "Synchronous Interaction"
+        },
+        {
+          "id": "api-asynchronous-interaction",
+          "name": "Asynchronous Interaction"
+        },
+        {
+          "id": "api-file-transfer-integration",
+          "name": "File Transfer Integration"
+        },
+        {
+          "id": "api-shared-database-integration",
+          "name": "Shared Database Integration"
+        },
+        {
+          "id": "api-remote-invocation-integration",
+          "name": "Remote Invocation Integration"
+        },
+        {
+          "id": "api-messaging-integration",
+          "name": "Messaging Integration"
+        },
+        {
+          "id": "api-message-queues",
+          "name": "Message Queues"
+        },
+        {
+          "id": "api-publish-subscribe",
+          "name": "Publish-Subscribe"
+        },
+        {
+          "id": "api-event-streaming",
+          "name": "Event Streaming"
+        },
+        {
+          "id": "api-request-reply",
+          "name": "Request-Reply"
+        },
+        {
+          "id": "api-contracts",
+          "name": "API Contracts"
+        },
+        {
+          "id": "api-schema-design",
+          "name": "Schema Design"
+        },
+        {
+          "id": "api-openapi",
+          "name": "OpenAPI"
+        },
+        {
+          "id": "api-asyncapi",
+          "name": "AsyncAPI"
+        },
+        {
+          "id": "api-schema-registry",
+          "name": "Schema Registry"
+        },
+        {
+          "id": "api-gateways",
+          "name": "API Gateways"
+        },
+        {
+          "id": "api-backend-for-frontend",
+          "name": "Backend for Frontend"
+        },
+        {
+          "id": "api-service-mesh",
+          "name": "Service Mesh"
+        },
+        {
+          "id": "api-enterprise-service-bus",
+          "name": "Enterprise Service Bus"
+        },
+        {
+          "id": "api-message-brokers",
+          "name": "Message Brokers"
+        },
+        {
+          "id": "api-versioning",
+          "name": "API Versioning"
+        },
+        {
+          "id": "api-backward-compatibility",
+          "name": "Backward Compatibility"
+        },
+        {
+          "id": "api-evolution",
+          "name": "API Evolution"
+        },
+        {
+          "id": "api-pagination",
+          "name": "Pagination"
+        },
+        {
+          "id": "api-filtering-and-sorting",
+          "name": "Filtering and Sorting"
+        },
+        {
+          "id": "api-idempotency",
+          "name": "Idempotency"
+        },
+        {
+          "id": "api-rate-limiting",
+          "name": "Rate Limiting"
+        },
+        {
+          "id": "api-caching",
+          "name": "API Caching"
+        },
+        {
+          "id": "api-authentication",
+          "name": "API Authentication"
+        },
+        {
+          "id": "api-authorization",
+          "name": "API Authorization"
+        },
+        {
+          "id": "api-error-models",
+          "name": "Error Models"
+        },
+        {
+          "id": "api-timeouts-and-retries",
+          "name": "Timeouts and Retries"
+        },
+        {
+          "id": "api-message-routing",
+          "name": "Message Routing"
+        },
+        {
+          "id": "api-message-transformation",
+          "name": "Message Transformation"
+        },
+        {
+          "id": "api-orchestration",
+          "name": "Integration Orchestration"
+        },
+        {
+          "id": "api-choreography",
+          "name": "Integration Choreography"
+        },
+        {
+          "id": "api-canonical-data-model",
+          "name": "Canonical Data Model"
+        },
+        {
+          "id": "api-consumer-driven-contract-testing",
+          "name": "Consumer-Driven Contract Testing"
+        },
+        {
+          "id": "api-discovery-and-catalog",
+          "name": "API Discovery and Catalog"
+        },
+        {
+          "id": "api-lifecycle",
+          "name": "API Lifecycle"
+        },
+        {
+          "id": "api-governance",
+          "name": "API Governance"
+        }
+      ]
+    },
+    {
+      "id": "security-architecture",
+      "name": "Security Architecture",
+      "description": "Architecture concepts for protecting systems, information, identities, and delivery paths.",
+      "packageId": "security-architecture",
+      "units": [
+        {
+          "id": "security-confidentiality",
+          "name": "Confidentiality"
+        },
+        {
+          "id": "security-integrity",
+          "name": "Integrity"
+        },
+        {
+          "id": "security-availability",
+          "name": "Availability"
+        },
+        {
+          "id": "security-authentication",
+          "name": "Authentication"
+        },
+        {
+          "id": "security-authorization",
+          "name": "Authorization"
+        },
+        {
+          "id": "security-accountability",
+          "name": "Accountability"
+        },
+        {
+          "id": "security-least-privilege",
+          "name": "Least Privilege"
+        },
+        {
+          "id": "security-defense-in-depth",
+          "name": "Defense in Depth"
+        },
+        {
+          "id": "security-zero-trust",
+          "name": "Zero Trust"
+        },
+        {
+          "id": "security-secure-by-design",
+          "name": "Secure by Design"
+        },
+        {
+          "id": "security-secure-by-default",
+          "name": "Secure by Default"
+        },
+        {
+          "id": "security-fail-secure",
+          "name": "Fail Secure"
+        },
+        {
+          "id": "security-separation-of-duties",
+          "name": "Separation of Duties"
+        },
+        {
+          "id": "security-complete-mediation",
+          "name": "Complete Mediation"
+        },
+        {
+          "id": "security-attack-surface-minimization",
+          "name": "Attack Surface Minimization"
+        },
+        {
+          "id": "security-threat-modeling",
+          "name": "Threat Modeling"
+        },
+        {
+          "id": "security-asset-identification",
+          "name": "Asset Identification"
+        },
+        {
+          "id": "security-threat-identification",
+          "name": "Threat Identification"
+        },
+        {
+          "id": "security-vulnerability-analysis",
+          "name": "Vulnerability Analysis"
+        },
+        {
+          "id": "security-attack-surface-analysis",
+          "name": "Attack Surface Analysis"
+        },
+        {
+          "id": "security-trust-boundaries",
+          "name": "Trust Boundaries"
+        },
+        {
+          "id": "security-stride",
+          "name": "STRIDE"
+        },
+        {
+          "id": "security-abuse-cases",
+          "name": "Abuse Cases"
+        },
+        {
+          "id": "security-identity-lifecycle",
+          "name": "Identity Lifecycle"
+        },
+        {
+          "id": "security-identity-federation",
+          "name": "Identity Federation"
+        },
+        {
+          "id": "security-single-sign-on",
+          "name": "Single Sign-On"
+        },
+        {
+          "id": "security-multi-factor-authentication",
+          "name": "Multi-Factor Authentication"
+        },
+        {
+          "id": "security-rbac",
+          "name": "Role-Based Access Control"
+        },
+        {
+          "id": "security-abac",
+          "name": "Attribute-Based Access Control"
+        },
+        {
+          "id": "security-oauth-2",
+          "name": "OAuth 2.0"
+        },
+        {
+          "id": "security-openid-connect",
+          "name": "OpenID Connect"
+        },
+        {
+          "id": "security-cryptography",
+          "name": "Cryptography"
+        },
+        {
+          "id": "security-encryption-at-rest",
+          "name": "Encryption at Rest"
+        },
+        {
+          "id": "security-encryption-in-transit",
+          "name": "Encryption in Transit"
+        },
+        {
+          "id": "security-hashing",
+          "name": "Cryptographic Hashing"
+        },
+        {
+          "id": "security-digital-signatures",
+          "name": "Digital Signatures"
+        },
+        {
+          "id": "security-key-management",
+          "name": "Key Management"
+        },
+        {
+          "id": "security-public-key-infrastructure",
+          "name": "Public Key Infrastructure"
+        },
+        {
+          "id": "security-secrets-management",
+          "name": "Secrets Management"
+        },
+        {
+          "id": "security-mutual-tls",
+          "name": "Mutual TLS"
+        },
+        {
+          "id": "security-network",
+          "name": "Network Security"
+        },
+        {
+          "id": "security-network-segmentation",
+          "name": "Network Segmentation"
+        },
+        {
+          "id": "security-service-to-service",
+          "name": "Service-to-Service Security"
+        },
+        {
+          "id": "security-application",
+          "name": "Application Security"
+        },
+        {
+          "id": "security-input-validation",
+          "name": "Input Validation"
+        },
+        {
+          "id": "security-output-encoding",
+          "name": "Output Encoding"
+        },
+        {
+          "id": "security-session-management",
+          "name": "Session Management"
+        },
+        {
+          "id": "security-data-classification",
+          "name": "Data Classification"
+        },
+        {
+          "id": "security-data-masking-and-tokenization",
+          "name": "Data Masking and Tokenization"
+        },
+        {
+          "id": "security-supply-chain",
+          "name": "Software Supply Chain Security"
+        },
+        {
+          "id": "security-software-bill-of-materials",
+          "name": "Software Bill of Materials"
+        },
+        {
+          "id": "security-privacy",
+          "name": "Privacy"
+        },
+        {
+          "id": "security-audit-logging",
+          "name": "Security Audit Logging"
+        },
+        {
+          "id": "security-non-repudiation",
+          "name": "Non-Repudiation"
+        },
+        {
+          "id": "security-secure-development-lifecycle",
+          "name": "Secure Development Lifecycle"
+        },
+        {
+          "id": "security-vulnerability-management",
+          "name": "Vulnerability Management"
+        },
+        {
+          "id": "security-patch-management",
+          "name": "Patch Management"
+        },
+        {
+          "id": "security-monitoring",
+          "name": "Security Monitoring"
+        },
+        {
+          "id": "security-incident-response",
+          "name": "Security Incident Response"
+        },
+        {
+          "id": "security-compliance",
+          "name": "Security Compliance"
+        }
+      ]
+    },
+    {
+      "id": "cloud-architecture",
+      "name": "Cloud and Infrastructure Architecture",
+      "description": "Architecture of cloud services, infrastructure resources, and deployment foundations.",
+      "packageId": "cloud-architecture",
+      "units": [
+        {
+          "id": "cloud-iaas",
+          "name": "Infrastructure as a Service"
+        },
+        {
+          "id": "cloud-paas",
+          "name": "Platform as a Service"
+        },
+        {
+          "id": "cloud-saas",
+          "name": "Software as a Service"
+        },
+        {
+          "id": "cloud-faas",
+          "name": "Function as a Service"
+        },
+        {
+          "id": "cloud-public",
+          "name": "Public Cloud"
+        },
+        {
+          "id": "cloud-private",
+          "name": "Private Cloud"
+        },
+        {
+          "id": "cloud-hybrid",
+          "name": "Hybrid Cloud"
+        },
+        {
+          "id": "cloud-community",
+          "name": "Community Cloud"
+        },
+        {
+          "id": "cloud-multi-cloud",
+          "name": "Multi-Cloud Architecture"
+        },
+        {
+          "id": "cloud-regions",
+          "name": "Cloud Regions"
+        },
+        {
+          "id": "cloud-availability-zones",
+          "name": "Availability Zones"
+        },
+        {
+          "id": "cloud-edge-computing",
+          "name": "Edge Computing"
+        },
+        {
+          "id": "cloud-shared-responsibility",
+          "name": "Shared Responsibility Model"
+        },
+        {
+          "id": "cloud-bare-metal",
+          "name": "Bare-Metal Compute"
+        },
+        {
+          "id": "cloud-virtual-machines",
+          "name": "Virtual Machines"
+        },
+        {
+          "id": "cloud-containers",
+          "name": "Containers"
+        },
+        {
+          "id": "cloud-serverless-compute",
+          "name": "Serverless Compute"
+        },
+        {
+          "id": "cloud-container-orchestration",
+          "name": "Container Orchestration"
+        },
+        {
+          "id": "cloud-virtual-networks",
+          "name": "Virtual Networks"
+        },
+        {
+          "id": "cloud-subnets",
+          "name": "Subnets"
+        },
+        {
+          "id": "cloud-routing",
+          "name": "Cloud Routing"
+        },
+        {
+          "id": "cloud-network-security-controls",
+          "name": "Network Security Controls"
+        },
+        {
+          "id": "cloud-load-balancing",
+          "name": "Load Balancing"
+        },
+        {
+          "id": "cloud-dns",
+          "name": "Domain Name Services"
+        },
+        {
+          "id": "cloud-content-delivery-networks",
+          "name": "Content Delivery Networks"
+        },
+        {
+          "id": "cloud-service-mesh",
+          "name": "Service Mesh"
+        },
+        {
+          "id": "cloud-private-connectivity",
+          "name": "Private Connectivity"
+        },
+        {
+          "id": "cloud-block-storage",
+          "name": "Block Storage"
+        },
+        {
+          "id": "cloud-file-storage",
+          "name": "File Storage"
+        },
+        {
+          "id": "cloud-object-storage",
+          "name": "Object Storage"
+        },
+        {
+          "id": "cloud-ephemeral-storage",
+          "name": "Ephemeral Storage"
+        },
+        {
+          "id": "cloud-managed-data-services",
+          "name": "Managed Data Services"
+        },
+        {
+          "id": "cloud-infrastructure-as-code",
+          "name": "Infrastructure as Code"
+        },
+        {
+          "id": "cloud-immutable-infrastructure",
+          "name": "Immutable Infrastructure"
+        },
+        {
+          "id": "cloud-desired-state-management",
+          "name": "Desired-State Management"
+        },
+        {
+          "id": "cloud-configuration-management",
+          "name": "Infrastructure Configuration Management"
+        },
+        {
+          "id": "cloud-autoscaling",
+          "name": "Autoscaling"
+        },
+        {
+          "id": "cloud-elasticity",
+          "name": "Cloud Elasticity"
+        },
+        {
+          "id": "cloud-high-availability",
+          "name": "High Availability"
+        },
+        {
+          "id": "cloud-fault-domains",
+          "name": "Fault Domains"
+        },
+        {
+          "id": "cloud-multi-region",
+          "name": "Multi-Region Architecture"
+        },
+        {
+          "id": "cloud-backup-and-restore",
+          "name": "Backup and Restore"
+        },
+        {
+          "id": "cloud-disaster-recovery",
+          "name": "Disaster Recovery"
+        },
+        {
+          "id": "cloud-recovery-time-objective",
+          "name": "Recovery Time Objective"
+        },
+        {
+          "id": "cloud-recovery-point-objective",
+          "name": "Recovery Point Objective"
+        },
+        {
+          "id": "cloud-stateless-compute",
+          "name": "Stateless Compute"
+        },
+        {
+          "id": "cloud-externalized-state",
+          "name": "Externalized State"
+        },
+        {
+          "id": "cloud-landing-zones",
+          "name": "Cloud Landing Zones"
+        },
+        {
+          "id": "cloud-account-organization",
+          "name": "Account and Subscription Organization"
+        },
+        {
+          "id": "cloud-resource-tagging",
+          "name": "Resource Tagging"
+        },
+        {
+          "id": "cloud-policy-as-code",
+          "name": "Cloud Policy as Code"
+        },
+        {
+          "id": "cloud-security-posture",
+          "name": "Cloud Security Posture"
+        },
+        {
+          "id": "cloud-cost-allocation",
+          "name": "Cost Allocation"
+        },
+        {
+          "id": "cloud-rightsizing",
+          "name": "Resource Rightsizing"
+        },
+        {
+          "id": "cloud-commitment-discounts",
+          "name": "Commitment Discounts"
+        },
+        {
+          "id": "cloud-finops",
+          "name": "FinOps"
+        },
+        {
+          "id": "cloud-quotas-and-service-limits",
+          "name": "Quotas and Service Limits"
+        },
+        {
+          "id": "cloud-sustainability",
+          "name": "Cloud Sustainability"
+        },
+        {
+          "id": "cloud-hybrid-connectivity",
+          "name": "Hybrid Connectivity"
+        },
+        {
+          "id": "cloud-migration-rehost",
+          "name": "Migration by Rehosting"
+        },
+        {
+          "id": "cloud-migration-replatform",
+          "name": "Migration by Replatforming"
+        },
+        {
+          "id": "cloud-migration-refactor",
+          "name": "Migration by Refactoring"
+        },
+        {
+          "id": "cloud-migration-repurchase",
+          "name": "Migration by Repurchasing"
+        },
+        {
+          "id": "cloud-migration-retain",
+          "name": "Migration Decision to Retain"
+        },
+        {
+          "id": "cloud-migration-retire",
+          "name": "Migration Decision to Retire"
+        },
+        {
+          "id": "cloud-reliability",
+          "name": "Cloud Reliability"
+        },
+        {
+          "id": "cloud-cost-architecture",
+          "name": "Cost Architecture"
+        }
+      ]
+    },
+    {
+      "id": "devops-architecture",
+      "name": "DevOps and Delivery Architecture",
+      "description": "Architecture and practices for building, testing, releasing, and operating software changes.",
+      "packageId": "devops-architecture",
+      "units": [
+        {
+          "id": "devops-culture",
+          "name": "DevOps Culture"
+        },
+        {
+          "id": "devops-collaboration",
+          "name": "Development and Operations Collaboration"
+        },
+        {
+          "id": "devops-calms",
+          "name": "CALMS Framework"
+        },
+        {
+          "id": "devops-version-control",
+          "name": "Version Control"
+        },
+        {
+          "id": "devops-trunk-based-development",
+          "name": "Trunk-Based Development"
+        },
+        {
+          "id": "devops-feature-branching",
+          "name": "Feature Branching"
+        },
+        {
+          "id": "devops-continuous-integration",
+          "name": "Continuous Integration"
+        },
+        {
+          "id": "devops-continuous-delivery",
+          "name": "Continuous Delivery"
+        },
+        {
+          "id": "devops-continuous-deployment",
+          "name": "Continuous Deployment"
+        },
+        {
+          "id": "devops-build-automation",
+          "name": "Build Automation"
+        },
+        {
+          "id": "devops-test-automation",
+          "name": "Test Automation"
+        },
+        {
+          "id": "devops-artifact-management",
+          "name": "Artifact Management"
+        },
+        {
+          "id": "devops-dependency-management",
+          "name": "Dependency Management"
+        },
+        {
+          "id": "devops-pipeline-architecture",
+          "name": "Pipeline Architecture"
+        },
+        {
+          "id": "devops-pipeline-as-code",
+          "name": "Pipeline as Code"
+        },
+        {
+          "id": "devops-quality-gates",
+          "name": "Quality Gates"
+        },
+        {
+          "id": "devops-static-analysis",
+          "name": "Static Analysis"
+        },
+        {
+          "id": "devops-dynamic-security-testing",
+          "name": "Dynamic Security Testing"
+        },
+        {
+          "id": "devops-dependency-scanning",
+          "name": "Dependency Scanning"
+        },
+        {
+          "id": "devops-software-bill-of-materials",
+          "name": "Software Bill of Materials"
+        },
+        {
+          "id": "devops-build-provenance",
+          "name": "Build Provenance"
+        },
+        {
+          "id": "devops-environment-management",
+          "name": "Environment Management"
+        },
+        {
+          "id": "devops-configuration-management",
+          "name": "Configuration Management"
+        },
+        {
+          "id": "devops-secrets-management",
+          "name": "Secrets Management"
+        },
+        {
+          "id": "devops-rolling-deployment",
+          "name": "Rolling Deployment"
+        },
+        {
+          "id": "devops-blue-green-deployment",
+          "name": "Blue-Green Deployment"
+        },
+        {
+          "id": "devops-canary-deployment",
+          "name": "Canary Deployment"
+        },
+        {
+          "id": "devops-recreate-deployment",
+          "name": "Recreate Deployment"
+        },
+        {
+          "id": "devops-feature-flags",
+          "name": "Feature Flags"
+        },
+        {
+          "id": "devops-dark-launching",
+          "name": "Dark Launching"
+        },
+        {
+          "id": "devops-shadow-traffic",
+          "name": "Shadow Traffic"
+        },
+        {
+          "id": "devops-progressive-delivery",
+          "name": "Progressive Delivery"
+        },
+        {
+          "id": "devops-release-management",
+          "name": "Release Management"
+        },
+        {
+          "id": "devops-rollback",
+          "name": "Rollback"
+        },
+        {
+          "id": "devops-roll-forward",
+          "name": "Roll Forward"
+        },
+        {
+          "id": "devops-infrastructure-as-code",
+          "name": "Infrastructure as Code"
+        },
+        {
+          "id": "devops-gitops",
+          "name": "GitOps"
+        },
+        {
+          "id": "devops-immutable-deployments",
+          "name": "Immutable Deployments"
+        },
+        {
+          "id": "devops-devsecops",
+          "name": "DevSecOps"
+        },
+        {
+          "id": "devops-platform-engineering",
+          "name": "Platform Engineering"
+        },
+        {
+          "id": "devops-internal-developer-platforms",
+          "name": "Internal Developer Platforms"
+        },
+        {
+          "id": "devops-self-service",
+          "name": "Developer Self-Service"
+        },
+        {
+          "id": "devops-golden-paths",
+          "name": "Golden Paths"
+        },
+        {
+          "id": "devops-delivery-supply-chain",
+          "name": "Delivery Supply Chain"
+        },
+        {
+          "id": "devops-developer-experience",
+          "name": "Developer Experience"
+        },
+        {
+          "id": "devops-deployment-frequency",
+          "name": "Deployment Frequency"
+        },
+        {
+          "id": "devops-lead-time-for-changes",
+          "name": "Lead Time for Changes"
+        },
+        {
+          "id": "devops-change-failure-rate",
+          "name": "Change Failure Rate"
+        },
+        {
+          "id": "devops-time-to-restore-service",
+          "name": "Time to Restore Service"
+        },
+        {
+          "id": "devops-flow-metrics",
+          "name": "Flow Metrics"
+        },
+        {
+          "id": "devops-toil-reduction",
+          "name": "Toil Reduction"
+        },
+        {
+          "id": "devops-continuous-improvement",
+          "name": "Continuous Improvement"
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "name": "Observability and Operations",
+      "description": "Signals and operating practices used to understand and manage systems in production.",
+      "packageId": "observability",
+      "units": [
+        {
+          "id": "observability-concept",
+          "name": "Observability"
+        },
+        {
+          "id": "observability-monitoring",
+          "name": "Monitoring"
+        },
+        {
+          "id": "observability-telemetry",
+          "name": "Telemetry"
+        },
+        {
+          "id": "observability-logs",
+          "name": "Logs"
+        },
+        {
+          "id": "observability-structured-logging",
+          "name": "Structured Logging"
+        },
+        {
+          "id": "observability-log-aggregation",
+          "name": "Log Aggregation"
+        },
+        {
+          "id": "observability-metrics",
+          "name": "Metrics"
+        },
+        {
+          "id": "observability-traces",
+          "name": "Traces"
+        },
+        {
+          "id": "observability-distributed-tracing",
+          "name": "Distributed Tracing"
+        },
+        {
+          "id": "observability-continuous-profiling",
+          "name": "Continuous Profiling"
+        },
+        {
+          "id": "observability-events",
+          "name": "Operational Events"
+        },
+        {
+          "id": "observability-instrumentation",
+          "name": "Instrumentation"
+        },
+        {
+          "id": "observability-context-propagation",
+          "name": "Context Propagation"
+        },
+        {
+          "id": "observability-correlation-identifiers",
+          "name": "Correlation Identifiers"
+        },
+        {
+          "id": "observability-sampling",
+          "name": "Telemetry Sampling"
+        },
+        {
+          "id": "observability-cardinality",
+          "name": "Metric Cardinality"
+        },
+        {
+          "id": "observability-golden-signals",
+          "name": "Golden Signals"
+        },
+        {
+          "id": "observability-latency-signal",
+          "name": "Latency Signal"
+        },
+        {
+          "id": "observability-traffic-signal",
+          "name": "Traffic Signal"
+        },
+        {
+          "id": "observability-error-signal",
+          "name": "Error Signal"
+        },
+        {
+          "id": "observability-saturation-signal",
+          "name": "Saturation Signal"
+        },
+        {
+          "id": "observability-red-method",
+          "name": "RED Method"
+        },
+        {
+          "id": "observability-use-method",
+          "name": "USE Method"
+        },
+        {
+          "id": "observability-service-level-indicators",
+          "name": "Service Level Indicators"
+        },
+        {
+          "id": "observability-service-level-objectives",
+          "name": "Service Level Objectives"
+        },
+        {
+          "id": "observability-service-level-agreements",
+          "name": "Service Level Agreements"
+        },
+        {
+          "id": "observability-error-budgets",
+          "name": "Error Budgets"
+        },
+        {
+          "id": "observability-dashboards",
+          "name": "Dashboards"
+        },
+        {
+          "id": "observability-alerting",
+          "name": "Alerting"
+        },
+        {
+          "id": "observability-symptom-based-alerting",
+          "name": "Symptom-Based Alerting"
+        },
+        {
+          "id": "observability-anomaly-detection",
+          "name": "Anomaly Detection"
+        },
+        {
+          "id": "observability-on-call",
+          "name": "On-Call Operations"
+        },
+        {
+          "id": "observability-incident-response",
+          "name": "Incident Response"
+        },
+        {
+          "id": "observability-incident-command",
+          "name": "Incident Command"
+        },
+        {
+          "id": "observability-escalation",
+          "name": "Incident Escalation"
+        },
+        {
+          "id": "observability-runbooks",
+          "name": "Runbooks"
+        },
+        {
+          "id": "observability-playbooks",
+          "name": "Operational Playbooks"
+        },
+        {
+          "id": "observability-post-incident-reviews",
+          "name": "Post-Incident Reviews"
+        },
+        {
+          "id": "observability-problem-management",
+          "name": "Problem Management"
+        },
+        {
+          "id": "observability-health-checks",
+          "name": "Health Checks"
+        },
+        {
+          "id": "observability-liveness-checks",
+          "name": "Liveness Checks"
+        },
+        {
+          "id": "observability-readiness-checks",
+          "name": "Readiness Checks"
+        },
+        {
+          "id": "observability-synthetic-monitoring",
+          "name": "Synthetic Monitoring"
+        },
+        {
+          "id": "observability-real-user-monitoring",
+          "name": "Real User Monitoring"
+        },
+        {
+          "id": "observability-operational-readiness",
+          "name": "Operational Readiness"
+        },
+        {
+          "id": "observability-capacity-planning",
+          "name": "Capacity Planning"
+        },
+        {
+          "id": "observability-performance-analysis",
+          "name": "Performance Analysis"
+        },
+        {
+          "id": "observability-chaos-engineering",
+          "name": "Chaos Engineering"
+        },
+        {
+          "id": "observability-game-days",
+          "name": "Game Days"
+        },
+        {
+          "id": "observability-backup-restore-validation",
+          "name": "Backup and Restore Validation"
+        },
+        {
+          "id": "observability-disaster-recovery-exercises",
+          "name": "Disaster Recovery Exercises"
+        },
+        {
+          "id": "observability-toil",
+          "name": "Operational Toil"
+        }
+      ]
+    },
+    {
+      "id": "architecture-documentation",
+      "name": "Architecture Documentation",
+      "description": "Representations and records used to communicate architecture and its rationale.",
+      "packageId": "architecture-documentation",
+      "units": [
+        {
+          "id": "documentation-architecture-descriptions",
+          "name": "Architecture Descriptions"
+        },
+        {
+          "id": "documentation-stakeholders",
+          "name": "Architecture Stakeholders"
+        },
+        {
+          "id": "documentation-concerns",
+          "name": "Architecture Concerns"
+        },
+        {
+          "id": "documentation-viewpoints",
+          "name": "Architecture Viewpoints"
+        },
+        {
+          "id": "documentation-views",
+          "name": "Architecture Views"
+        },
+        {
+          "id": "documentation-rationale",
+          "name": "Architecture Rationale"
+        },
+        {
+          "id": "documentation-decision-records",
+          "name": "Architecture Decision Records"
+        },
+        {
+          "id": "documentation-decision-log",
+          "name": "Architecture Decision Log"
+        },
+        {
+          "id": "documentation-request-for-comments",
+          "name": "Request for Comments"
+        },
+        {
+          "id": "documentation-c4-model",
+          "name": "C4 Model"
+        },
+        {
+          "id": "documentation-c4-context-diagram",
+          "name": "C4 System Context Diagram"
+        },
+        {
+          "id": "documentation-c4-container-diagram",
+          "name": "C4 Container Diagram"
+        },
+        {
+          "id": "documentation-c4-component-diagram",
+          "name": "C4 Component Diagram"
+        },
+        {
+          "id": "documentation-c4-code-diagram",
+          "name": "C4 Code Diagram"
+        },
+        {
+          "id": "documentation-uml",
+          "name": "Unified Modeling Language"
+        },
+        {
+          "id": "documentation-archimate",
+          "name": "ArchiMate"
+        },
+        {
+          "id": "documentation-sequence-diagrams",
+          "name": "Sequence Diagrams"
+        },
+        {
+          "id": "documentation-component-diagrams",
+          "name": "Component Diagrams"
+        },
+        {
+          "id": "documentation-deployment-diagrams",
+          "name": "Deployment Diagrams"
+        },
+        {
+          "id": "documentation-data-flow-diagrams",
+          "name": "Data Flow Diagrams"
+        },
+        {
+          "id": "documentation-entity-relationship-diagrams",
+          "name": "Entity-Relationship Diagrams"
+        },
+        {
+          "id": "documentation-system-context",
+          "name": "System Context Documentation"
+        },
+        {
+          "id": "documentation-interfaces",
+          "name": "Interface and API Documentation"
+        },
+        {
+          "id": "documentation-data",
+          "name": "Data Architecture Documentation"
+        },
+        {
+          "id": "documentation-security",
+          "name": "Security Architecture Documentation"
+        },
+        {
+          "id": "documentation-threat-models",
+          "name": "Threat Model Documentation"
+        },
+        {
+          "id": "documentation-deployment",
+          "name": "Deployment Documentation"
+        },
+        {
+          "id": "documentation-operations",
+          "name": "Operational Documentation"
+        },
+        {
+          "id": "documentation-runbooks",
+          "name": "Runbooks"
+        },
+        {
+          "id": "documentation-disaster-recovery-plans",
+          "name": "Disaster Recovery Plans"
+        },
+        {
+          "id": "documentation-quality-attribute-scenarios",
+          "name": "Quality Attribute Scenarios"
+        },
+        {
+          "id": "documentation-traceability",
+          "name": "Requirements and Decision Traceability"
+        },
+        {
+          "id": "documentation-as-code",
+          "name": "Documentation as Code"
+        },
+        {
+          "id": "documentation-diagrams-as-code",
+          "name": "Diagrams as Code"
+        },
+        {
+          "id": "documentation-living-documentation",
+          "name": "Living Documentation"
+        },
+        {
+          "id": "documentation-model-repositories",
+          "name": "Architecture Model Repositories"
+        },
+        {
+          "id": "documentation-versioning",
+          "name": "Documentation Versioning"
+        },
+        {
+          "id": "documentation-governance",
+          "name": "Documentation Governance"
+        }
+      ]
+    },
+    {
+      "id": "domain-driven-design",
+      "name": "Domain-Driven Design",
+      "description": "Strategic and tactical modeling concepts for aligning software with a business domain.",
+      "packageId": "domain-driven-design",
+      "units": [
+        {
+          "id": "ddd-strategic-design",
+          "name": "Strategic Design"
+        },
+        {
+          "id": "ddd-domain",
+          "name": "Domain"
+        },
+        {
+          "id": "ddd-domain-model",
+          "name": "Domain Model"
+        },
+        {
+          "id": "ddd-subdomains",
+          "name": "Subdomains"
+        },
+        {
+          "id": "ddd-core-subdomain",
+          "name": "Core Subdomain"
+        },
+        {
+          "id": "ddd-supporting-subdomain",
+          "name": "Supporting Subdomain"
+        },
+        {
+          "id": "ddd-generic-subdomain",
+          "name": "Generic Subdomain"
+        },
+        {
+          "id": "ddd-bounded-contexts",
+          "name": "Bounded Contexts"
+        },
+        {
+          "id": "ddd-context-mapping",
+          "name": "Context Mapping"
+        },
+        {
+          "id": "ddd-partnership",
+          "name": "Partnership"
+        },
+        {
+          "id": "ddd-shared-kernel",
+          "name": "Shared Kernel"
+        },
+        {
+          "id": "ddd-customer-supplier",
+          "name": "Customer-Supplier"
+        },
+        {
+          "id": "ddd-conformist",
+          "name": "Conformist"
+        },
+        {
+          "id": "ddd-anti-corruption-layer",
+          "name": "Anti-Corruption Layer"
+        },
+        {
+          "id": "ddd-open-host-service",
+          "name": "Open Host Service"
+        },
+        {
+          "id": "ddd-published-language",
+          "name": "Published Language"
+        },
+        {
+          "id": "ddd-separate-ways",
+          "name": "Separate Ways"
+        },
+        {
+          "id": "ddd-big-ball-of-mud",
+          "name": "Big Ball of Mud"
+        },
+        {
+          "id": "ddd-ubiquitous-language",
+          "name": "Ubiquitous Language"
+        },
+        {
+          "id": "ddd-tactical-design",
+          "name": "Tactical Design"
+        },
+        {
+          "id": "ddd-entities",
+          "name": "Entities"
+        },
+        {
+          "id": "ddd-value-objects",
+          "name": "Value Objects"
+        },
+        {
+          "id": "ddd-aggregates",
+          "name": "Aggregates"
+        },
+        {
+          "id": "ddd-aggregate-roots",
+          "name": "Aggregate Roots"
+        },
+        {
+          "id": "ddd-invariants",
+          "name": "Domain Invariants"
+        },
+        {
+          "id": "ddd-domain-events",
+          "name": "Domain Events"
+        },
+        {
+          "id": "ddd-commands",
+          "name": "Commands"
+        },
+        {
+          "id": "ddd-repositories",
+          "name": "Repositories"
+        },
+        {
+          "id": "ddd-domain-services",
+          "name": "Domain Services"
+        },
+        {
+          "id": "ddd-application-services",
+          "name": "Application Services"
+        },
+        {
+          "id": "ddd-factories",
+          "name": "Factories"
+        },
+        {
+          "id": "ddd-specifications",
+          "name": "Specifications"
+        },
+        {
+          "id": "ddd-modules",
+          "name": "Modules"
+        },
+        {
+          "id": "ddd-policies-and-process-managers",
+          "name": "Policies and Process Managers"
+        },
+        {
+          "id": "ddd-event-storming",
+          "name": "Event Storming"
+        },
+        {
+          "id": "ddd-domain-storytelling",
+          "name": "Domain Storytelling"
+        },
+        {
+          "id": "ddd-model-distillation",
+          "name": "Model Distillation"
+        },
+        {
+          "id": "ddd-anemic-domain-model",
+          "name": "Anemic Domain Model"
+        }
+      ]
+    },
+    {
+      "id": "architecture-governance",
+      "name": "Architecture Evaluation and Governance",
+      "description": "Methods and controls for evaluating architecture decisions and guiding their application.",
+      "packageId": "architecture-governance",
+      "units": [
+        {
+          "id": "governance-architecture-evaluation",
+          "name": "Architecture Evaluation"
+        },
+        {
+          "id": "governance-scenario-based-evaluation",
+          "name": "Scenario-Based Evaluation"
+        },
+        {
+          "id": "governance-atam",
+          "name": "Architecture Tradeoff Analysis Method"
+        },
+        {
+          "id": "governance-saam",
+          "name": "Software Architecture Analysis Method"
+        },
+        {
+          "id": "governance-cbam",
+          "name": "Cost Benefit Analysis Method"
+        },
+        {
+          "id": "governance-review-practices",
+          "name": "Architecture Review Practices"
+        },
+        {
+          "id": "governance-centralized-model",
+          "name": "Centralized Governance"
+        },
+        {
+          "id": "governance-federated-model",
+          "name": "Federated Governance"
+        },
+        {
+          "id": "governance-decentralized-model",
+          "name": "Decentralized Governance"
+        },
+        {
+          "id": "governance-architecture-board",
+          "name": "Architecture Board"
+        },
+        {
+          "id": "governance-community-of-practice",
+          "name": "Architecture Community of Practice"
+        },
+        {
+          "id": "governance-decision-rights",
+          "name": "Architecture Decision Rights"
+        },
+        {
+          "id": "governance-architecture-principles",
+          "name": "Architecture Principles"
+        },
+        {
+          "id": "governance-architecture-standards",
+          "name": "Architecture Standards"
+        },
+        {
+          "id": "governance-architecture-policies",
+          "name": "Architecture Policies"
+        },
+        {
+          "id": "governance-guardrails",
+          "name": "Architecture Guardrails"
+        },
+        {
+          "id": "governance-reference-architectures",
+          "name": "Reference Architectures"
+        },
+        {
+          "id": "governance-target-architectures",
+          "name": "Target Architectures"
+        },
+        {
+          "id": "governance-roadmaps",
+          "name": "Architecture Roadmaps"
+        },
+        {
+          "id": "governance-technology-portfolio",
+          "name": "Technology Portfolio Governance"
+        },
+        {
+          "id": "governance-technology-radar",
+          "name": "Technology Radar"
+        },
+        {
+          "id": "governance-standards-catalog",
+          "name": "Technology Standards Catalog"
+        },
+        {
+          "id": "governance-technology-lifecycle",
+          "name": "Technology Lifecycle Governance"
+        },
+        {
+          "id": "governance-obsolescence",
+          "name": "Technology Obsolescence"
+        },
+        {
+          "id": "governance-vendor-risk",
+          "name": "Vendor Risk"
+        },
+        {
+          "id": "governance-risk",
+          "name": "Architecture Risk Governance"
+        },
+        {
+          "id": "governance-technical-debt",
+          "name": "Technical Debt Governance"
+        },
+        {
+          "id": "governance-compliance",
+          "name": "Compliance Assurance"
+        },
+        {
+          "id": "governance-fitness-functions",
+          "name": "Governance Fitness Functions"
+        },
+        {
+          "id": "governance-quality-attribute-scenarios",
+          "name": "Quality Attribute Scenarios"
+        },
+        {
+          "id": "governance-tradeoff-analysis",
+          "name": "Tradeoff Analysis"
+        },
+        {
+          "id": "governance-exceptions",
+          "name": "Architecture Exceptions"
+        },
+        {
+          "id": "governance-waivers",
+          "name": "Architecture Waivers"
+        },
+        {
+          "id": "governance-policy-as-code",
+          "name": "Policy as Code"
+        },
+        {
+          "id": "governance-architecture-metrics",
+          "name": "Architecture Metrics"
+        },
+        {
+          "id": "governance-maturity-models",
+          "name": "Architecture Maturity Models"
+        },
+        {
+          "id": "governance-audits",
+          "name": "Architecture Audits"
+        },
+        {
+          "id": "governance-decision-records",
+          "name": "Governed Architecture Decision Records"
+        }
+      ]
+    },
+    {
+      "id": "technology-catalog",
+      "name": "Technology Knowledge",
+      "description": "Evidence-based knowledge about technology capabilities, constraints, and lifecycle concerns.",
+      "packageId": "technology-catalog",
+      "units": [
+        {
+          "id": "technology-programming-languages",
+          "name": "Programming Languages"
+        },
+        {
+          "id": "technology-runtimes",
+          "name": "Language Runtimes"
+        },
+        {
+          "id": "technology-application-frameworks",
+          "name": "Application Frameworks"
+        },
+        {
+          "id": "technology-libraries",
+          "name": "Software Libraries"
+        },
+        {
+          "id": "technology-relational-databases",
+          "name": "Relational Database Technologies"
+        },
+        {
+          "id": "technology-document-databases",
+          "name": "Document Database Technologies"
+        },
+        {
+          "id": "technology-key-value-stores",
+          "name": "Key-Value Store Technologies"
+        },
+        {
+          "id": "technology-graph-databases",
+          "name": "Graph Database Technologies"
+        },
+        {
+          "id": "technology-time-series-databases",
+          "name": "Time-Series Database Technologies"
+        },
+        {
+          "id": "technology-search-platforms",
+          "name": "Search Platforms"
+        },
+        {
+          "id": "technology-caching-platforms",
+          "name": "Caching Platforms"
+        },
+        {
+          "id": "technology-messaging-platforms",
+          "name": "Messaging Platforms"
+        },
+        {
+          "id": "technology-event-streaming-platforms",
+          "name": "Event Streaming Platforms"
+        },
+        {
+          "id": "technology-api-gateways",
+          "name": "API Gateway Technologies"
+        },
+        {
+          "id": "technology-integration-platforms",
+          "name": "Integration Platforms"
+        },
+        {
+          "id": "technology-web-servers-and-proxies",
+          "name": "Web Servers and Reverse Proxies"
+        },
+        {
+          "id": "technology-container-runtimes",
+          "name": "Container Runtimes"
+        },
+        {
+          "id": "technology-orchestration-platforms",
+          "name": "Container Orchestration Platforms"
+        },
+        {
+          "id": "technology-serverless-platforms",
+          "name": "Serverless Platforms"
+        },
+        {
+          "id": "technology-cloud-services",
+          "name": "Cloud Services"
+        },
+        {
+          "id": "technology-cloud-compute",
+          "name": "Cloud Compute Services"
+        },
+        {
+          "id": "technology-cloud-networking",
+          "name": "Cloud Networking Services"
+        },
+        {
+          "id": "technology-cloud-storage",
+          "name": "Cloud Storage Services"
+        },
+        {
+          "id": "technology-infrastructure-as-code",
+          "name": "Infrastructure-as-Code Tools"
+        },
+        {
+          "id": "technology-configuration-management",
+          "name": "Configuration Management Tools"
+        },
+        {
+          "id": "technology-ci-cd-platforms",
+          "name": "CI/CD Platforms"
+        },
+        {
+          "id": "technology-artifact-repositories",
+          "name": "Artifact Repositories"
+        },
+        {
+          "id": "technology-observability-tools",
+          "name": "Observability Tools"
+        },
+        {
+          "id": "technology-identity-platforms",
+          "name": "Identity and Access Platforms"
+        },
+        {
+          "id": "technology-security-platforms",
+          "name": "Security Platforms"
+        },
+        {
+          "id": "technology-testing-tools",
+          "name": "Testing Tools"
+        },
+        {
+          "id": "technology-data-processing-platforms",
+          "name": "Data Processing and Analytics Platforms"
+        },
+        {
+          "id": "technology-ai-ml-platforms",
+          "name": "AI and Machine Learning Platforms"
+        },
+        {
+          "id": "technology-developer-tools",
+          "name": "Developer Tools"
+        },
+        {
+          "id": "technology-operating-systems",
+          "name": "Operating Systems"
+        },
+        {
+          "id": "technology-functional-fit",
+          "name": "Functional Fit"
+        },
+        {
+          "id": "technology-maturity",
+          "name": "Technology Maturity"
+        },
+        {
+          "id": "technology-ecosystem",
+          "name": "Ecosystem and Community"
+        },
+        {
+          "id": "technology-interoperability",
+          "name": "Technology Interoperability"
+        },
+        {
+          "id": "technology-performance",
+          "name": "Technology Performance"
+        },
+        {
+          "id": "technology-scalability",
+          "name": "Technology Scalability"
+        },
+        {
+          "id": "technology-reliability",
+          "name": "Technology Reliability"
+        },
+        {
+          "id": "technology-security",
+          "name": "Technology Security"
+        },
+        {
+          "id": "technology-operability",
+          "name": "Technology Operability"
+        },
+        {
+          "id": "technology-cost",
+          "name": "Technology Cost"
+        },
+        {
+          "id": "technology-licensing",
+          "name": "Licensing"
+        },
+        {
+          "id": "technology-vendor-lock-in",
+          "name": "Vendor Lock-In"
+        },
+        {
+          "id": "technology-skills-availability",
+          "name": "Skills Availability"
+        },
+        {
+          "id": "technology-support-model",
+          "name": "Support Model"
+        },
+        {
+          "id": "technology-lifecycle-and-obsolescence",
+          "name": "Lifecycle and Obsolescence"
+        }
+      ]
+    },
+    {
+      "id": "domain-knowledge",
+      "name": "Domain Knowledge Framework",
+      "description": "A structure for recording business-domain concepts and architecture-relevant context.",
+      "packageId": "domain-knowledge",
+      "units": [
+        {
+          "id": "domain-discovery",
+          "name": "Domain Discovery"
+        },
+        {
+          "id": "domain-vocabulary-and-glossary",
+          "name": "Domain Vocabulary and Glossary"
+        },
+        {
+          "id": "domain-actors-and-stakeholders",
+          "name": "Domain Actors and Stakeholders"
+        },
+        {
+          "id": "domain-business-capabilities",
+          "name": "Business Capabilities"
+        },
+        {
+          "id": "domain-value-streams",
+          "name": "Value Streams"
+        },
+        {
+          "id": "domain-workflows-and-processes",
+          "name": "Domain Workflows and Processes"
+        },
+        {
+          "id": "domain-business-rules",
+          "name": "Business Rules"
+        },
+        {
+          "id": "domain-invariants",
+          "name": "Domain Invariants"
+        },
+        {
+          "id": "domain-entities",
+          "name": "Domain Entities"
+        },
+        {
+          "id": "domain-events",
+          "name": "Domain Events"
+        },
+        {
+          "id": "domain-data-ownership",
+          "name": "Domain Data Ownership"
+        },
+        {
+          "id": "domain-data-classification",
+          "name": "Domain Data Classification"
+        },
+        {
+          "id": "domain-integrations-and-dependencies",
+          "name": "Domain Integrations and Dependencies"
+        },
+        {
+          "id": "domain-regulatory-context",
+          "name": "Regulatory Context"
+        },
+        {
+          "id": "domain-compliance-obligations",
+          "name": "Domain Compliance Obligations"
+        },
+        {
+          "id": "domain-taxonomy",
+          "name": "Domain Taxonomy"
+        },
+        {
+          "id": "domain-quality-attribute-drivers",
+          "name": "Domain Quality Attribute Drivers"
+        },
+        {
+          "id": "domain-metrics",
+          "name": "Domain Metrics"
+        },
+        {
+          "id": "domain-risks",
+          "name": "Domain Risks"
+        },
+        {
+          "id": "domain-volume-and-seasonality",
+          "name": "Domain Volume and Seasonality"
+        },
+        {
+          "id": "domain-lifecycle-and-state-models",
+          "name": "Domain Lifecycle and State Models"
+        },
+        {
+          "id": "domain-common-patterns",
+          "name": "Common Domain Patterns"
+        },
+        {
+          "id": "domain-anti-patterns",
+          "name": "Domain Anti-Patterns"
+        },
+        {
+          "id": "domain-reference-architectures",
+          "name": "Domain Reference Architectures"
+        },
+        {
+          "id": "domain-sources-and-experts",
+          "name": "Domain Sources and Subject-Matter Experts"
+        },
+        {
+          "id": "domain-stakeholder-context",
+          "name": "Stakeholder Context"
+        },
+        {
+          "id": "domain-evolution",
+          "name": "Domain Evolution"
+        },
+        {
+          "id": "domain-example-e-commerce",
+          "name": "E-Commerce Domain Package"
+        },
+        {
+          "id": "domain-example-payments",
+          "name": "Payments Domain Package"
+        },
+        {
+          "id": "domain-example-banking",
+          "name": "Banking Domain Package"
+        },
+        {
+          "id": "domain-example-insurance",
+          "name": "Insurance Domain Package"
+        },
+        {
+          "id": "domain-example-healthcare",
+          "name": "Healthcare Domain Package"
+        },
+        {
+          "id": "domain-example-logistics",
+          "name": "Logistics and Supply Chain Domain Package"
+        },
+        {
+          "id": "domain-example-media",
+          "name": "Media and Content Domain Package"
+        },
+        {
+          "id": "domain-example-education",
+          "name": "Education Domain Package"
+        },
+        {
+          "id": "domain-example-government",
+          "name": "Government and Public Sector Domain Package"
+        },
+        {
+          "id": "domain-example-saas",
+          "name": "Software-as-a-Service Domain Package"
+        },
+        {
+          "id": "domain-example-iot",
+          "name": "Internet of Things Domain Package"
+        },
+        {
+          "id": "domain-example-telecommunications",
+          "name": "Telecommunications Domain Package"
+        },
+        {
+          "id": "domain-example-travel-and-hospitality",
+          "name": "Travel and Hospitality Domain Package"
+        },
+        {
+          "id": "domain-example-manufacturing",
+          "name": "Manufacturing Domain Package"
+        }
+      ]
+    }
+  ]
+}

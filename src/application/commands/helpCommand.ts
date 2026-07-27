@@ -1,0 +1,95 @@
+import { cloneFrozen, deepFreeze } from '../../core/deep-freeze.js';
+
+export interface CommandHelp {
+  command?: string;
+  name: string;
+  description: string;
+  usage?: string;
+}
+
+export const commandCatalog = deepFreeze<CommandHelp[]>([
+      {
+        name: 'orivox',
+        description: 'Display the startup banner and basic readiness status.',
+      },
+      {
+        command: 'help',
+        name: 'orivox help',
+        description: 'Display available commands.',
+      },
+      {
+        command: 'version',
+        name: 'orivox version',
+        description: 'Display the installed ORIVOX version.',
+      },
+      {
+        command: 'status',
+        name: 'orivox status',
+        description: 'Display version, workspace, configuration, and readiness.',
+      },
+      {
+        command: 'doctor',
+        name: 'orivox doctor [--repair]',
+        description: 'Run full system diagnostics and optional safe recovery.',
+      },
+      {
+        command: 'identity',
+        name: 'orivox identity',
+        description: 'Explain what ORIVOX is and its scope.',
+      },
+      {
+        command: 'init',
+        name: 'orivox init',
+        usage: '[workspace-name]',
+        description: 'Initialize an Orivox workspace in the current directory.',
+      },
+      {
+        command: 'scope',
+        name: 'orivox scope "<request>"',
+        description: 'Evaluate whether a request is within ORIVOX scope.',
+      },
+      {
+        command: 'knowledge',
+        name: 'orivox knowledge',
+        description: 'Show the Architecture Knowledge Engine summary.',
+      },
+      {
+        command: 'principles',
+        name: 'orivox principles',
+        description: 'List architecture principles.',
+      },
+      {
+        command: 'patterns',
+        name: 'orivox patterns',
+        description: 'List design patterns.',
+      },
+      {
+        command: 'styles',
+        name: 'orivox styles',
+        description: 'List architecture styles.',
+      },
+      {
+        command: 'standards',
+        name: 'orivox standards',
+        description: 'List architecture standards.',
+      },
+      {
+        command: 'technologies',
+        name: 'orivox technologies',
+        description: 'List technologies in the registry.',
+      },
+      {
+        command: 'quality',
+        name: 'orivox quality',
+        description: 'List quality attributes.',
+      },
+      {
+        command: 'architect',
+        name: 'orivox architect recommend [flags]',
+        description: 'Recommend an architecture style using deterministic rules.',
+      },
+]);
+
+export const helpCommand = async (): Promise<{ commands: CommandHelp[] }> => {
+  return { commands: cloneFrozen<CommandHelp[]>(commandCatalog) };
+};

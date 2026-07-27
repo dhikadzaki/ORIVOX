@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "relationship.schema.json",
+  "title": "Knowledge Relationship",
+  "description": "A directed relationship between two knowledge records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "sourceId",
+    "type",
+    "targetId",
+    "explanation",
+    "strength",
+    "evidenceReferences"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "requires",
+        "supports",
+        "improves",
+        "reduces",
+        "conflicts_with",
+        "alternative_to",
+        "often_used_with",
+        "specialization_of",
+        "part_of",
+        "applies_to",
+        "mitigates",
+        "introduces_risk",
+        "impacts",
+        "constrained_by",
+        "implemented_by",
+        "related_to"
+      ]
+    },
+    "targetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "strength": {
+      "type": "string",
+      "enum": [
+        "weak",
+        "moderate",
+        "strong"
+      ]
+    },
+    "evidenceReferences": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

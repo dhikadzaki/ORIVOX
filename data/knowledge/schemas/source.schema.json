@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "Knowledge Source",
+  "description": "A traceable source used as evidence for knowledge records and relationships.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "authors",
+    "sourceType",
+    "reviewedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "book",
+        "paper",
+        "specification",
+        "official-documentation",
+        "architecture-organization"
+      ]
+    },
+    "publicationDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?$"
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewedAt": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "anyOf": [
+    { "required": ["url"] },
+    { "required": ["identifier"] }
+  ]
+}
