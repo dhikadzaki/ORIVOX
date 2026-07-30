@@ -4,6 +4,7 @@ export * from './provider-registry.js';
 export * from './provider-base.js';
 export * from './noop-provider.js';
 export * from './compat-adapter.js';
+export * from './groq-provider.js';
 export * from './model-routing-models.js';
 export * from './model-routing-validation.js';
 export * from './model-routing-policy.js';

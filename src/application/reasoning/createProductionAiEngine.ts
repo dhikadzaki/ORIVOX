@@ -1,4 +1,4 @@
-import { createAiProviderRegistry, createAiNoopProvider, type AiProviderDescriptor } from '../../ai/provider/index.js';
+import { createAiProviderRegistry, createAiNoopProvider, createAiGroqProvider, type AiProviderDescriptor } from '../../ai/provider/index.js';
 import { createDefaultAiEngine, type AiEngine } from '../../ai/orchestrator/index.js';
 import { resolveAiConfig } from '../../ai/config/index.js';
 
@@ -33,7 +33,7 @@ export const createProductionAiProviderRegistry = () => {
       capabilities: ['chat', 'streaming'],
       defaultModel: 'llama3-70b-8192',
       credentialEnv: 'GROQ_API_KEY',
-      factory: createAiNoopProvider,
+      factory: createAiGroqProvider,
     },
   ];
 
