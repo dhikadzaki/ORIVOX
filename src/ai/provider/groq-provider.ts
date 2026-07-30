@@ -56,7 +56,7 @@ export class AiGroqProvider extends AbstractAiProvider {
       throw new AiProviderError({ code: 'NOT_CONFIGURED', provider: 'groq', message: 'GROQ_API_KEY is not set.', retryable: false });
     }
 
-    const model = request.config.provider.model ?? 'llama3-70b-8192';
+    const model = request.config.provider.model ?? 'llama-3.3-70b-versatile';
     const temperature = request.config.provider.temperature ?? 0.3;
     const maxTokens = request.config.provider.maxTokens ?? 2048;
     const timeoutMs = request.config.provider.timeoutMs ?? 30_000;

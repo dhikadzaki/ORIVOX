@@ -31,7 +31,7 @@ export const createProductionAiProviderRegistry = () => {
       name: 'groq',
       description: 'Groq LPU inference (OpenAI-compatible, fast inference).',
       capabilities: ['chat', 'streaming'],
-      defaultModel: 'llama3-70b-8192',
+      defaultModel: 'llama-3.3-70b-versatile',
       credentialEnv: 'GROQ_API_KEY',
       factory: createAiGroqProvider,
     },
