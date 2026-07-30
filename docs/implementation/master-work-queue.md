@@ -198,18 +198,19 @@ R2-005 Wire federation facade into CLI (`orivox federation status`) ✅
 R2-006 Add 4.6L Post-Incident Review lifecycle test (create/list/complete) ✅
 R2-007 Build architecture intelligence facade (4.4 composition root, 3 domains) ✅
 R2-008 Add 4.5 security hardening tests (production guard, destructive migration) ✅
+R2-009 Create 4.3Z release certification report (risk inspection + checklist) ✅
+R2-010 Create cross-phase end-to-end test (4.3+4.4+4.6+4.7) ✅
+R2-011 Split federation-ops-service into 5 per-domain sub-services ✅
+            (ops-roles, ops-execution, ops-collaboration, ops-governance, ops-infra)
 ```
 
 ## Remaining for Transition Gate Readiness
 
 ```text
-[ ] 4.3Z-018..Z-063: Release certification docs (risk inspection, diagrams, checklist)
 [ ] 4.4 composition root: 20 remaining architecture domains need concrete repos
 [ ] 4.6H-4.6W: Add analytical behavior beyond CRUD
-[ ] 4.7D-4.7W: Split monolithic federation-ops-service into per-domain services
 [ ] 4.7V: Federation SDK
 [ ] 4.7X/Y: Federation simulation/migration
-[ ] Cross-phase end-to-end test
 [ ] Provider chat implementations (openai/ollama adapters)
 ```
 
