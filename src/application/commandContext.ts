@@ -1,3 +1,4 @@
+import type { AiEngine } from '../ai/orchestrator/index.js';
 import { ReasoningProvider } from '../core/reasoning/engine.js';
 import { BrainRegistry } from '../core/brain/index.js';
 import { WorkspaceRepository } from './ports/workspace-repository.js';
@@ -12,6 +13,7 @@ export interface CommandContext {
   cwd: string;
   workspaceRepository: WorkspaceRepository;
   provider: ReasoningProvider;
+  aiEngine?: AiEngine;
   providerConfiguration?: ProviderConfiguration;
   providerRegistry?: ProviderRegistry;
   patrol?: SystemPatrol;

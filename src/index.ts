@@ -21,6 +21,7 @@ import { redactText } from './infrastructure/security/redaction.js';
 import { createFileRequirementsAnalysisRepository } from './infrastructure/storage/requirementsAnalysisRepository.js';
 import { createFileRequirementsSessionRepository } from './infrastructure/storage/requirementsSessionRepository.js';
 import { startOrivoxRepl } from './cli/orivox-repl.js';
+import { createProductionAiEngine } from './application/reasoning/createProductionAiEngine.js';
 import {
   BrainRegistry,
   createBrainRegistry,
@@ -96,11 +97,13 @@ export const main = async (
     packageSource,
     getBrain,
   });
+  const aiEngine = createProductionAiEngine();
   const context = createCommandContext({
     version: packageMetadata.version,
     cwd,
     workspaceRepository,
     provider,
+    aiEngine,
     providerConfiguration,
     providerRegistry,
     patrol,
