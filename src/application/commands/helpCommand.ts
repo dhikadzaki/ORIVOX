@@ -98,6 +98,11 @@ export const commandCatalog = deepFreeze<CommandHelp[]>([
         name: 'orivox architect recommend [flags]',
         description: 'Recommend an architecture style using deterministic rules.',
       },
+      {
+        command: 'architecture',
+        name: 'orivox architecture project <create|list|get|complete>',
+        description: 'Manage architecture intelligence projects.',
+      },
 ]);
 
 export const helpCommand = async (): Promise<{ commands: CommandHelp[] }> => {

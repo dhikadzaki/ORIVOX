@@ -35,6 +35,7 @@ export const DEFAULT_AI_CONFIG: AiConfig = {
 // ─── Environment variable prefix ──────────────────
 
 const ENV_PREFIX = 'ORIVOX_AI_';
+const LEGACY_ENV_PREFIX = 'ORIVOX_';
 
 // ─── Validation ───────────────────────────────────
 
@@ -183,16 +184,39 @@ const readEnvBool = (key: string): boolean | undefined => {
   return raw === '1' || raw.toLocaleLowerCase('en-US') === 'true';
 };
 
+const envVar = (...keys: string[]): string | undefined => {
+  for (const key of keys) {
+    const val = process.env[key];
+    if (val !== undefined && val.trim().length > 0) return val.trim();
+  }
+  return undefined;
+};
+
+let _legacyWarned = false;
+
+const warnLegacyEnv = (legacyKey: string, canonicalKey: string): void => {
+  if (!_legacyWarned && process.env[legacyKey] !== undefined) {
+    console.warn(`[deprecation] Environment variable ${legacyKey} is deprecated. Use ${canonicalKey} instead.`);
+    _legacyWarned = true;
+  }
+};
+
 export const resolveAiConfigFromEnv = (): Partial<AiConfig> => {
   const partial: Partial<AiConfig> = {};
   const p: Partial<AiProviderConfigOptions> = {};
   let hasProvider = false;
 
-  const name = process.env[`${ENV_PREFIX}PROVIDER`];
-  if (name !== undefined && name.trim().length > 0) { p.name = name.trim(); hasProvider = true; }
+  const name = envVar(`${ENV_PREFIX}PROVIDER`, `${LEGACY_ENV_PREFIX}PROVIDER`);
+  if (name !== undefined) {
+    if (process.env[`${ENV_PREFIX}PROVIDER`] === undefined) warnLegacyEnv(`${LEGACY_ENV_PREFIX}PROVIDER`, `${ENV_PREFIX}PROVIDER`);
+    p.name = name; hasProvider = true;
+  }
 
-  const model = process.env[`${ENV_PREFIX}MODEL`];
-  if (model !== undefined && model.trim().length > 0) { p.model = model.trim(); hasProvider = true; }
+  const model = envVar(`${ENV_PREFIX}MODEL`, `${LEGACY_ENV_PREFIX}MODEL`);
+  if (model !== undefined) {
+    if (process.env[`${ENV_PREFIX}MODEL`] === undefined) warnLegacyEnv(`${LEGACY_ENV_PREFIX}MODEL`, `${ENV_PREFIX}MODEL`);
+    p.model = model; hasProvider = true;
+  }
 
   const temp = readEnvNumber(`${ENV_PREFIX}TEMPERATURE`);
   if (temp !== undefined) { p.temperature = temp; hasProvider = true; }

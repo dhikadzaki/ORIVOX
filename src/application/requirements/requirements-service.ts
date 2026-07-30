@@ -11,11 +11,13 @@ import {
 import type { ReasoningProvider } from '../../core/reasoning/engine.js';
 import type { RequirementsAnalysisRepository } from '../ports/requirements-analysis-repository.js';
 import type { WorkspaceRepository } from '../ports/workspace-repository.js';
+import type { AiEngine } from '../../ai/orchestrator/index.js';
 import { reasonWithFallback } from '../reasoning/reasonWithFallback.js';
 import {
   buildRequirementsAiRequest,
   createRequirementsAiProvider,
 } from './requirements-ai.js';
+import { runAiEngineForRequirements } from './requirements-ai-engine.js';
 
 export type RequirementsApplicationErrorCode =
   | 'WORKSPACE_NOT_INITIALIZED'
@@ -49,6 +51,7 @@ export interface RequirementsServiceDependencies {
   analysisRepository: RequirementsAnalysisRepository;
   provider: ReasoningProvider;
   memory?: Memory;
+  aiEngine?: AiEngine;
 }
 
 export interface AnalyzeRequirementsOptions {
@@ -186,34 +189,46 @@ export const analyzeRequirements = async (
 
   let analysis = deterministic;
   let warnings: readonly string[] = Object.freeze([]);
-  if (options.deterministic !== true && dependencies.provider.name !== 'noop') {
-    let enriched: RequirementsAnalysis | undefined;
-    let fallback: RequirementsAnalysis | undefined;
-    const validatingProvider = createRequirementsAiProvider(
-      dependencies.provider,
-      (suggestions) => {
-        enriched = mergeValidatedAiSuggestions(deterministic, suggestions, {
+  if (options.deterministic !== true) {
+    if (dependencies.aiEngine) {
+      const aiResult = await runAiEngineForRequirements(deterministic, {
+        signal: options.signal,
+      });
+      warnings = aiResult.warnings;
+      if (Object.keys(aiResult.suggestions).length > 0) {
+        analysis = mergeValidatedAiSuggestions(deterministic, aiResult.suggestions, {
           ...(options.now === undefined ? {} : { now: options.now }),
         });
       }
-    );
-    const outcome = await reasonWithFallback({
-      provider: validatingProvider,
-      request: buildRequirementsAiRequest(
-        deterministic.originalInput,
-        deterministic,
-        options.signal
-      ),
-      deterministic: () => {
-        fallback = deterministicAnalysis(options, 'DETERMINISTIC_FALLBACK');
-        return fallback.id;
-      },
-    });
-    warnings = outcome.warnings;
-    analysis =
-      outcome.response.source === 'ai'
-        ? (enriched ?? deterministic)
-        : (fallback ?? deterministicAnalysis(options, 'DETERMINISTIC_FALLBACK'));
+    } else if (dependencies.provider.name !== 'noop') {
+      let enriched: RequirementsAnalysis | undefined;
+      let fallback: RequirementsAnalysis | undefined;
+      const validatingProvider = createRequirementsAiProvider(
+        dependencies.provider,
+        (suggestions) => {
+          enriched = mergeValidatedAiSuggestions(deterministic, suggestions, {
+            ...(options.now === undefined ? {} : { now: options.now }),
+          });
+        }
+      );
+      const outcome = await reasonWithFallback({
+        provider: validatingProvider,
+        request: buildRequirementsAiRequest(
+          deterministic.originalInput,
+          deterministic,
+          options.signal
+        ),
+        deterministic: () => {
+          fallback = deterministicAnalysis(options, 'DETERMINISTIC_FALLBACK');
+          return fallback.id;
+        },
+      });
+      warnings = outcome.warnings;
+      analysis =
+        outcome.response.source === 'ai'
+          ? (enriched ?? deterministic)
+          : (fallback ?? deterministicAnalysis(options, 'DETERMINISTIC_FALLBACK'));
+    }
   }
 
   if (options.save === false) {

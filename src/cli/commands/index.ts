@@ -4,6 +4,7 @@ import { print, printError } from '../output.js';
 import { parseLogFlags } from '../logger.js';
 import { formatUserError } from '../user-error.js';
 import { executeArchitect } from './architect.js';
+import { executeArchitectureProject } from './architecture-project.js';
 import { executeDefault } from './default.js';
 import { executeDoctor } from './doctor.js';
 import { executeHelp } from './help.js';
@@ -108,6 +109,8 @@ export const run = async (
       return executeTechnologies();
     case 'quality':
       return executeQuality();
+    case 'architecture':
+      return executeArchitectureProject(args, context);
     case 'architect':
       return executeArchitect(args);
     case undefined:

@@ -10,6 +10,7 @@ import type { RequirementsAnalysis } from '../core/requirements/index.js';
 import { startRequirementsRepl } from './requirements-repl.js';
 import { showMenu, type MenuItem } from './menu.js';
 import { c, print, printError } from './output.js';
+import { showAnimatedIntro } from './animated-intro.js';
 import { fitText, renderProgressWidget, renderRule, renderStatusBar, shouldUseAscii, terminalWidth, visibleLength } from './terminal-design.js';
 import {
   renderQuestionsTerminal,
@@ -169,6 +170,8 @@ export const startOrivoxRepl = async (
 
   const svc = createRequirementsService(deps);
   const startupStatus = await statusCommand(context);
+
+  await showAnimatedIntro();
 
   print(renderArchitectStartup(startupStatus).join('\n'));
 
