@@ -189,18 +189,34 @@ PASS - 1110 tests, 201 suites
 ## Recently Completed
 
 ```text
+R1-001 Master work queue truth correction ✅
 R2-001 Wire DefaultAiEngine into CLI application surface ✅
 R2-002 Consolidate provider config (ORIVOX_AI_PROVIDER canonical) ✅
 R2-003 Register openai/ollama provider descriptors ✅
 R2-004 Fix confirmHypothesis logic + strengthen tests ✅
 R2-005 Wire federation facade into CLI (`orivox federation status`) ✅
-R1-001 Master work queue truth correction ✅
+R2-006 Add 4.6L Post-Incident Review lifecycle test (create/list/complete) ✅
+R2-007 Build architecture intelligence facade (4.4 composition root, 3 domains) ✅
+R2-008 Add 4.5 security hardening tests (production guard, destructive migration) ✅
+```
+
+## Remaining for Transition Gate Readiness
+
+```text
+[ ] 4.3Z-018..Z-063: Release certification docs (risk inspection, diagrams, checklist)
+[ ] 4.4 composition root: 20 remaining architecture domains need concrete repos
+[ ] 4.6H-4.6W: Add analytical behavior beyond CRUD
+[ ] 4.7D-4.7W: Split monolithic federation-ops-service into per-domain services
+[ ] 4.7V: Federation SDK
+[ ] 4.7X/Y: Federation simulation/migration
+[ ] Cross-phase end-to-end test
+[ ] Provider chat implementations (openai/ollama adapters)
 ```
 
 ## Next Work Item
 
 ```text
-Menunggu instruksi Project Owner untuk Phase 4.8.
+Menunggu instruksi Project Owner untuk Phase 4.8 atau menyelesaikan remaining gate items.
 ```
 
 ## Controlled Active Phase Queue
