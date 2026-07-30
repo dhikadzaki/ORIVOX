@@ -27,6 +27,14 @@ export const createProductionAiProviderRegistry = () => {
       defaultModel: 'llama3.2',
       factory: createAiNoopProvider,
     },
+    {
+      name: 'groq',
+      description: 'Groq LPU inference (OpenAI-compatible, fast inference).',
+      capabilities: ['chat', 'streaming'],
+      defaultModel: 'llama3-70b-8192',
+      credentialEnv: 'GROQ_API_KEY',
+      factory: createAiNoopProvider,
+    },
   ];
 
   for (const descriptor of providers) {
