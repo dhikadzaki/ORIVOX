@@ -22,6 +22,7 @@ import { createFileRequirementsAnalysisRepository } from './infrastructure/stora
 import { createFileRequirementsSessionRepository } from './infrastructure/storage/requirementsSessionRepository.js';
 import { startOrivoxRepl } from './cli/orivox-repl.js';
 import { createProductionAiEngine } from './application/reasoning/createProductionAiEngine.js';
+import { createArchitectureIntelligenceFacade } from './application/architecture/architecture-intelligence-facade.js';
 import {
   BrainRegistry,
   createBrainRegistry,
@@ -98,12 +99,14 @@ export const main = async (
     getBrain,
   });
   const aiEngine = createProductionAiEngine();
+  const architectureIntelligence = createArchitectureIntelligenceFacade(cwd);
   const context = createCommandContext({
     version: packageMetadata.version,
     cwd,
     workspaceRepository,
     provider,
     aiEngine,
+    architectureIntelligence,
     providerConfiguration,
     providerRegistry,
     patrol,

@@ -7,6 +7,7 @@ import { ProviderConfiguration } from '../infrastructure/config/providerConfig.j
 import { ProviderRegistry } from '../infrastructure/providers/providerRegistry.js';
 import { RequirementsAnalysisRepository } from './ports/requirements-analysis-repository.js';
 import { RequirementsSessionRepository } from './ports/requirements-session-repository.js';
+import type { ArchitectureIntelligenceFacade } from './architecture/architecture-intelligence-facade.js';
 
 export interface CommandContext {
   version: string;
@@ -14,6 +15,7 @@ export interface CommandContext {
   workspaceRepository: WorkspaceRepository;
   provider: ReasoningProvider;
   aiEngine?: AiEngine;
+  architectureIntelligence?: ArchitectureIntelligenceFacade;
   providerConfiguration?: ProviderConfiguration;
   providerRegistry?: ProviderRegistry;
   patrol?: SystemPatrol;
