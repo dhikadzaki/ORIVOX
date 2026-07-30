@@ -31,6 +31,28 @@ describe('Operations Service (4.6H-4.6W)', () => {
     assert.equal(svc.listIncidents('resolved').values.length, 1);
   });
 
+  it('manages post-incident review lifecycle (4.6L)', () => {
+    const svc = createOpsService();
+    const review = {
+      reviewId: 'rev.1', incidentId: 'inc.1', status: 'draft' as const,
+      impactSummary: 'API downtime for 30 minutes',
+      detectionAnalysis: 'Monitoring alert', responseAnalysis: 'Page on-call',
+      recoveryAnalysis: 'Restarted service',
+      rootCauseRefs: ['hyp.2'], contributingFactors: ['Missing health check'],
+      whatWentWell: ['Fast detection'], whatWentWrong: ['No runbook'],
+      actionItems: [{ actionId: 'act.1', description: 'Add runbook', owner: 'team', priority: 'high' as const, targetDate: '2026-02-01', status: 'open' as const, metadata: {} }],
+      createdAt: T0, metadata: {},
+    };
+    svc.createReview(review);
+    assert.equal(svc.listReviews('inc.1').values.length, 1);
+    assert.equal(svc.listReviews().values.length, 1);
+
+    const completed = svc.completeReview('rev.1', '2026-01-02T00:00:00.000Z');
+    assert.equal(completed.ok, true);
+    assert.equal(completed.value?.status, 'completed');
+    assert.equal(completed.value?.completedAt, '2026-01-02T00:00:00.000Z');
+  });
+
   it('proposes root cause hypothesis (4.6J)', () => {
     const svc = createOpsService();
     svc.proposeHypothesis({
