@@ -40,7 +40,20 @@ describe('Operations Service (4.6H-4.6W)', () => {
       confidence: 0.6, deploymentCorrelation: ['deploy.1'],
       codeChangeCorrelation: [], proposedAt: T0, metadata: {},
     });
-    svc.confirmHypothesis('hyp.1');
+    assert.equal(svc.confirmHypothesis('hyp.1').ok, false);
+    assert.equal(svc.confirmHypothesis('hyp.1').errors[0].code, 'INSUFFICIENT_CONFIDENCE');
+
+    svc.proposeHypothesis({
+      hypothesisId: 'hyp.2', incidentId: 'inc.2',
+      title: 'High memory usage', status: 'proposed',
+      evidence: ['metrics'], conflictingEvidence: [],
+      confidence: 0.85, deploymentCorrelation: [],
+      codeChangeCorrelation: [], proposedAt: T0, metadata: {},
+    });
+    assert.equal(svc.confirmHypothesis('hyp.2').ok, true);
+
+    assert.equal(svc.confirmHypothesis('hyp.2').ok, false);
+    assert.equal(svc.confirmHypothesis('hyp.2').errors[0].code, 'ALREADY_CONFIRMED');
   });
 
   it('manages remediation, flags, experiments, maintenance, cost, security, privacy', () => {

@@ -141,6 +141,8 @@ export const createOpsService = (): OpsService => {
       const idx = hypotheses.findIndex((h) => h.hypothesisId === id);
       if (idx === -1) return okList([]);
       const h = hypotheses[idx];
+      if (h.status === 'confirmed') return fail('ALREADY_CONFIRMED', 'Hypothesis is already confirmed.');
+      if (h.status === 'rejected') return fail('ALREADY_REJECTED', 'Cannot confirm a rejected hypothesis.');
       if (h.confidence < 0.7) return fail('INSUFFICIENT_CONFIDENCE', 'Cannot confirm hypothesis with confidence below 0.7.');
       if (h.conflictingEvidence && h.conflictingEvidence.length > 0) return fail('CONFLICTING_EVIDENCE', 'Cannot confirm hypothesis with unresolved conflicting evidence.');
       const updated = Object.freeze({ ...h, status: 'confirmed' as const, confidence: h.confidence });
