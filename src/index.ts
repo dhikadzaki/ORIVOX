@@ -18,11 +18,28 @@ import { resolveProviderConfiguration } from './infrastructure/config/providerCo
 import { createProviderRegistry } from './infrastructure/providers/providerRegistry.js';
 import { createFileWorkspaceRepository } from './infrastructure/storage/workspaceRepository.js';
 import { redactText } from './infrastructure/security/redaction.js';
+import { createFileRequirementsAnalysisRepository } from './infrastructure/storage/requirementsAnalysisRepository.js';
+import { createFileRequirementsSessionRepository } from './infrastructure/storage/requirementsSessionRepository.js';
+import { startOrivoxRepl } from './cli/orivox-repl.js';
 import {
   BrainRegistry,
   createBrainRegistry,
   createBundledKnowledgePackageSource,
 } from './core/brain/index.js';
+
+const usesMachineRequirementsOutput = (argv: readonly string[]): boolean => {
+  if (argv[0] !== 'requirements') return false;
+  if (argv[1] === 'export') return true;
+  const formatIndex = argv.findIndex(
+    (argument) => argument === '--format' || argument.startsWith('--format=')
+  );
+  if (formatIndex < 0) return false;
+  const argument = argv[formatIndex];
+  const format = argument?.startsWith('--format=')
+    ? argument.slice('--format='.length)
+    : argv[formatIndex + 1];
+  return format === 'json' || format === 'markdown';
+};
 
 export const main = async (
   argv: string[] = process.argv.slice(2)
@@ -40,6 +57,10 @@ export const main = async (
     locatePackageRoot(),
   ]);
   const workspaceRepository = createFileWorkspaceRepository(cwd);
+  const requirementsAnalysisRepository =
+    createFileRequirementsAnalysisRepository(cwd);
+  const requirementsSessionRepository =
+    createFileRequirementsSessionRepository(cwd);
   let workspace = null;
   try {
     workspace = await workspaceRepository.load();
@@ -84,12 +105,24 @@ export const main = async (
     providerRegistry,
     patrol,
     getBrain,
+    requirementsAnalysisRepository,
+    requirementsSessionRepository,
   });
+
+  if (
+    commandArgv.length === 0 &&
+    process.stdin.isTTY === true &&
+    process.stdout.isTTY === true
+  ) {
+    return startOrivoxRepl(context);
+  }
 
   let healthExitCode = 0;
   if (commandArgv[0] !== 'doctor') {
     const report = await patrol.inspect({ mode: 'startup' });
-    printHealthReport(report, 'Startup Health');
+    if (!usesMachineRequirementsOutput(commandArgv)) {
+      printHealthReport(report, 'Startup Health');
+    }
     if (report.status === 'FAIL') healthExitCode = 1;
   }
 

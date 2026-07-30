@@ -54,6 +54,11 @@ export const commandCatalog = deepFreeze<CommandHelp[]>([
         description: 'Evaluate whether a request is within ORIVOX scope.',
       },
       {
+        command: 'requirements',
+        name: 'orivox requirements <analyze|show|questions|export|clear|session>',
+        description: 'Analyze, refine, persist, and export project requirements.',
+      },
+      {
         command: 'knowledge',
         name: 'orivox knowledge',
         description: 'Show the Architecture Knowledge Engine summary.',

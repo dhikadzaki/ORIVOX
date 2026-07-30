@@ -130,6 +130,16 @@ orivox provider status # Show local provider configuration without connecting
 orivox provider test   # Explicitly test selected-provider connectivity
 orivox --provider ollama status # Override selection for this invocation only
 
+# Phase 4.2 — Requirements Analysis
+orivox requirements analyze --deterministic "..." # Local deterministic analysis
+orivox --provider openai requirements analyze "..." # Optional validated AI enrichment
+orivox requirements show                         # Show the current saved analysis
+orivox requirements questions                    # Show unresolved questions
+orivox requirements export --format markdown     # Export validated Markdown
+orivox requirements export --format json         # Export the stable JSON schema
+orivox requirements clear                        # Clear only requirements analysis
+orivox requirements session --deterministic      # Interactive clarification session
+
 # Phase 3 — Architecture Knowledge Engine
 orivox knowledge                   # Knowledge engine summary
 orivox principles                  # Architecture principles
@@ -173,6 +183,40 @@ orivox scope "Help me make a platform"
 Classification is rule-based and uses transparent scoring. It is not perfect.
 Ambiguous requests intentionally return `NEEDS_CLARIFICATION` so the user can
 add more context.
+
+### Requirements analysis
+
+Requirements Analysis turns a natural-language project description into a
+versioned model containing goals, stakeholders, actors, functional and
+non-functional requirements, rules, constraints, assumptions, entities,
+contexts, events, risks, ambiguities, and clarification questions.
+
+Deterministic analysis is always available and does not invent missing facts.
+AI enrichment is optional, strictly validated, and retained only as unconfirmed
+suggestions. Provider failures or malformed provider JSON fall back to the
+deterministic result.
+
+The current analysis and interactive session are kept separately from
+`workspace.json`:
+
+```text
+.orivox/requirements-analysis.json
+.orivox/requirements-session.json
+```
+
+Use `--no-save` for one-shot analysis without changing either Requirements
+storage or Brain Memory. Running `orivox` in a terminal also exposes an
+interactive menu with the Requirements session and read commands. See
+`docs/requirements-analysis.md` for the schema, REPL commands, security
+boundary, and persistence lifecycle.
+
+### Terminal experience
+
+ORIVOX's long-term terminal product vision is documented separately from the
+official implementation roadmap. See `docs/terminal-experience-design.md` for
+the Terminal Experience (TX) design direction, including the Architect Console,
+command palette, dashboard, widgets, themes, accessibility, and responsive
+layout guidance.
 
 ### Architecture recommendation
 
@@ -234,8 +278,10 @@ environment variable containing a credential:
 
 The `provider` object is an optional field inside the existing complete
 `.orivox/workspace.json` document. API keys are never valid workspace fields.
-`provider status` and normal doctor execution are local-only. Only
-`provider test` explicitly performs a bounded connectivity request. See
+`provider status` and normal doctor execution are local-only. `provider test`
+performs a bounded connectivity request, while an explicit provider-backed
+`requirements analyze` or `requirements session` turn may submit the supplied
+project description for validated enrichment. See
 `docs/reasoning-providers.md` for contracts, fallback behavior, and security
 limits.
 
@@ -347,7 +393,12 @@ data/knowledge/
 - Phase 3 — Brain Core Architecture (modular brain) ✅
 - Phase 3.5 - Software Architecture Knowledge Foundation (framework and starter package) ✅
 - Phase 4.1 — AI provider foundation ✅
-- Phase 4 — Knowledge ingestion, project analysis, and later AI workflows
+- Phase 4.2 — Requirements Analysis ✅
+- Phase 4.3J — AI Observability: Events, Timeline, Metrics, Diagnostics, Execution Reports, and Exporters ✅
+- Phase 4.3K — AI Governance & Quality Control ✅
+- Phase 4.3L — Streaming foundation ✅
+- Phase 4.3M — Session Manager
+- Phase 4.3N — Extension SDK
 
 ## License
 

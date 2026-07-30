@@ -39,6 +39,7 @@ Examples:
 OPENAI_API_KEY=... ORIVOX_PROVIDER=openai orivox provider status
 ORIVOX_PROVIDER=ollama OLLAMA_HOST=http://127.0.0.1:11434 orivox provider test
 orivox --provider ollama provider status
+orivox --provider openai requirements analyze "Design an order management API"
 ```
 
 ## Workspace Configuration
@@ -90,6 +91,13 @@ source, model, safe endpoint, timeout, retry policy, credential presence, and
 `not-tested` connectivity. `test` is the only provider command that explicitly
 checks connectivity. It does not submit repository source, Memory entries, or
 Knowledge Repository data.
+
+`requirements analyze` and `requirements session` are explicit reasoning
+features. Unless `--deterministic` is supplied, they may send the user-provided
+project description and a bounded deterministic summary to the selected
+provider. They never attach source files, Workspace data, environment values,
+Memory entries, or Knowledge Repository objects. Provider output is accepted
+only as strict candidate JSON and is merged as unconfirmed suggestions.
 
 Normal doctor execution is also network-free. Provider configuration problems
 are warnings because deterministic operation remains available.
@@ -152,6 +160,10 @@ errors.
   application service.
 - Adapters have no workspace, repository, Memory, or Knowledge Repository
   reference and cannot mutate those systems.
+- Requirements provider output cannot set IDs, status, confidence,
+  confirmation, timestamps, or persistence behavior.
+- Raw Requirements provider output and provider metadata are discarded after
+  validation and are never written to Requirements storage.
 
 ORIVOX does not load `.env` files. Secrets remain under the process
 environment's existing lifecycle and access controls.

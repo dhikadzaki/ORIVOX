@@ -4,6 +4,7 @@ import { describe, it } from 'node:test';
 import { parseGlobalOptions } from '../../src/cli/global-options.js';
 import { error, setLogLevel } from '../../src/cli/logger.js';
 import {
+  containsSensitiveText,
   redactSensitive,
   redactText,
 } from '../../src/infrastructure/security/redaction.js';
@@ -40,13 +41,31 @@ describe('global provider option', () => {
 describe('secret redaction', () => {
   it('redacts bearer tokens, OpenAI keys, assignments, and known values', () => {
     const redacted = redactText(
-      'Bearer abc123 sk-abcdefghijkl apiKey=value custom-secret',
+      'Bearer abc123 sk-abcdefghijkl apiKey=value custom-secret "accessToken":"json-secret"',
       ['custom-secret']
     );
     assert.equal(redacted.includes('abc123'), false);
     assert.equal(redacted.includes('sk-abcdefghijkl'), false);
     assert.equal(redacted.includes('value'), false);
     assert.equal(redacted.includes('custom-secret'), false);
+    assert.equal(redacted.includes('json-secret'), false);
+  });
+
+  it('detects and redacts common standalone secret formats', () => {
+    const jwt = 'eyJhbGciOiJub25lIn0.eyJzdWIiOiJvcmldm94In0.signature123';
+    const github = 'ghp_1234567890abcdef1234567890abcdef1234';
+    const privateKey = '-----BEGIN PRIVATE KEY-----\nabc123\n-----END PRIVATE KEY-----';
+    const safe = 'Use token-based pagination as a product requirement.';
+
+    assert.equal(containsSensitiveText(jwt), true);
+    assert.equal(containsSensitiveText(github), true);
+    assert.equal(containsSensitiveText(privateKey), true);
+    assert.equal(containsSensitiveText(safe), false);
+
+    const redacted = redactText(`${jwt} ${github} ${privateKey}`);
+    assert.equal(redacted.includes(jwt), false);
+    assert.equal(redacted.includes(github), false);
+    assert.equal(redacted.includes('abc123'), false);
   });
 
   it('recursively redacts sensitive keys and handles circular values', () => {

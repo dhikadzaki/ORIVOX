@@ -19,6 +19,7 @@ import { executeStatus } from './status.js';
 import { executeStyles } from './styles.js';
 import { executeTechnologies } from './technologies.js';
 import { executeProvider } from './provider.js';
+import { executeRequirements } from './requirements.js';
 
 export const COMMAND_NAMES = Object.freeze(
   commandCatalog.flatMap((entry) =>
@@ -48,7 +49,9 @@ export const run = async (
   argv: string[],
   context: CommandContext
 ): Promise<number> => {
-  const remainingArgs = parseLogFlags(argv);
+  // Requirements accepts natural-language input; do not strip flag-like words
+  // after the command name. Leading global log flags are parsed by main().
+  const remainingArgs = argv[0] === 'requirements' ? argv : parseLogFlags(argv);
   const [commandName, ...args] = remainingArgs;
 
   if (
@@ -89,6 +92,8 @@ export const run = async (
       return executeInit(args, context);
     case 'scope':
       return executeScope(args);
+    case 'requirements':
+      return executeRequirements(args, context);
     case 'knowledge':
       return executeKnowledge(context);
     case 'principles':
