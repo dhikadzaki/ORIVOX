@@ -1,26 +1,20 @@
-import { createFedOpsError, type FedOpsResult, type PolicyBundleStatus } from './federation-ops-models.js';
 import type {
-  CollaborationSpace, ComplianceEvidencePackage, ConflictRecord, ControlPlaneNode,
-  DataResidencyRule, DelegatedRole, EdgeRuntime, Entitlement,
-  FederatedAgent, FederatedEvent, FederatedProvider, GlobalOperationalView,
-  KnowledgeExchangePackage, MarketplacePackage, OfflineOperation, PackageAttestation,
-  PolicyBundle, Quota, RegionalControlPlane, RemoteExecutionRequest,
-  RemoteExecutionResult, ReplicationCursor, SharedArtifact, SynchronizationSession,
+  DelegatedRole, PolicyBundle, ControlPlaneNode, RemoteExecutionRequest,
+  RemoteExecutionResult, FederatedAgent, EdgeRuntime, OfflineOperation,
+  SynchronizationSession, DataResidencyRule, CollaborationSpace, SharedArtifact,
+  KnowledgeExchangePackage, FederatedProvider, MarketplacePackage, PackageAttestation,
+  Entitlement, Quota, FederatedEvent, ReplicationCursor, ConflictRecord,
+  RegionalControlPlane, GlobalOperationalView, ComplianceEvidencePackage,
 } from './federation-ops-models.js';
 
-const ok = <T>(value: T): FedOpsResult<T> => Object.freeze({
-  ok: true, value: structuredClone(value) as T,
-  values: Object.freeze([]), errors: Object.freeze([]),
-});
-const okList = <T>(values: readonly T[]): FedOpsResult<T> => Object.freeze({
-  ok: true, values: Object.freeze(values.map((v) => structuredClone(v) as T)),
-  errors: Object.freeze([]),
-});
-const fail = (code: string, msg: string): FedOpsResult<never> => Object.freeze({
-  ok: false, values: Object.freeze([]),
-  errors: Object.freeze([createFedOpsError(code, msg)]),
-});
-const clone = <T>(v: T): T => structuredClone(v) as T;
+import type { FedOpsResult } from './federation-ops-models.js';
+import { createRolesService } from './ops/ops-roles.js';
+import { createExecutionService } from './ops/ops-execution.js';
+import { createCollaborationService } from './ops/ops-collaboration.js';
+import { createGovernanceService } from './ops/ops-governance.js';
+import { createInfraService } from './ops/ops-infra.js';
+
+
 
 export type FederationOpsService = Readonly<{
   assignRole(role: DelegatedRole): FedOpsResult<DelegatedRole>;
@@ -62,225 +56,57 @@ export type FederationOpsService = Readonly<{
 }>;
 
 export const createFederationOpsService = (): FederationOpsService => {
-  let roles: DelegatedRole[] = [];
-  let bundles: PolicyBundle[] = [];
-  let nodes: ControlPlaneNode[] = [];
-  let execReqs: RemoteExecutionRequest[] = [];
-  let execResults: RemoteExecutionResult[] = [];
-  let agents: FederatedAgent[] = [];
-  let runtimes: EdgeRuntime[] = [];
-  let offlineOps: OfflineOperation[] = [];
-  let syncSessions: SynchronizationSession[] = [];
-  let residencyRules: DataResidencyRule[] = [];
-  let collabSpaces: CollaborationSpace[] = [];
-  let sharedArtifacts: SharedArtifact[] = [];
-  let knowledgePackages: KnowledgeExchangePackage[] = [];
-  let fedProviders: FederatedProvider[] = [];
-  let mktPackages: MarketplacePackage[] = [];
-  let attestations: PackageAttestation[] = [];
-  let entitlements: Entitlement[] = [];
-  let quotas: Quota[] = [];
-  let fedEvents: FederatedEvent[] = [];
-  let cursors: ReplicationCursor[] = [];
-  let conflicts: ConflictRecord[] = [];
-  let regions: RegionalControlPlane[] = [];
-  let globalViews: GlobalOperationalView[] = [];
-  let complianceEvidence: ComplianceEvidencePackage[] = [];
+  const rolesSvc = createRolesService();
+  const execSvc = createExecutionService();
+  const collabSvc = createCollaborationService();
+  const govSvc = createGovernanceService();
+  const infraSvc = createInfraService();
 
-  const service: FederationOpsService = Object.freeze({
-    assignRole: (role): FedOpsResult<DelegatedRole> => {
-      if (roles.some((r) => r.roleId === role.roleId)) return fail('DUPLICATE_ROLE', `Role '${role.roleId}' already exists.`);
-      roles = [...roles, clone(role)];
-      return ok(role);
-    },
-    revokeRole: (roleId): FedOpsResult<void> => {
-      roles = roles.filter((r) => r.roleId !== roleId);
-      return ok(void 0);
-    },
-    listRoles: (orgId): FedOpsResult<DelegatedRole> => okList(roles.filter((r) => r.organizationId === orgId)),
+  return Object.freeze({
+    // Roles & Policy (4.7D-4.7E)
+    assignRole: (r) => rolesSvc.assignRole(r),
+    revokeRole: (id) => rolesSvc.revokeRole(id),
+    listRoles: (org) => rolesSvc.listRoles(org),
+    publishPolicyBundle: (b) => rolesSvc.publishPolicyBundle(b),
+    activatePolicyBundle: (id) => rolesSvc.activatePolicyBundle(id),
 
-    publishPolicyBundle: (bundle): FedOpsResult<PolicyBundle> => {
-      if (bundles.some((b) => b.bundleId === bundle.bundleId)) return fail('DUPLICATE_BUNDLE', `Bundle '${bundle.bundleId}' already exists.`);
-      if (!bundle.signatureRef || bundle.signatureRef.length === 0) return fail('MISSING_SIGNATURE', 'Policy bundle must have a signature reference.');
-      bundles = [...bundles, clone(bundle)];
-      return ok(bundle);
-    },
-    activatePolicyBundle: (bundleId): FedOpsResult<PolicyBundle> => {
-      const idx = bundles.findIndex((b) => b.bundleId === bundleId);
-      if (idx === -1) return fail('POLICY_BUNDLE_NOT_FOUND', 'Bundle not found.');
-      bundles[idx] = { ...bundles[idx], status: 'active' as PolicyBundleStatus };
-      return ok(bundles[idx]);
-    },
+    // Execution (4.7F-4.7I)
+    registerNode: (n) => execSvc.registerNode(n),
+    heartbeatNode: (id, ts) => execSvc.heartbeatNode(id, ts),
+    requestRemoteExecution: (r) => execSvc.requestRemoteExecution(r),
+    recordRemoteResult: (r) => execSvc.recordRemoteResult(r),
+    registerFederatedAgent: (a) => execSvc.registerFederatedAgent(a),
+    updateAgentStatus: (id, s) => execSvc.updateAgentStatus(id, s),
+    enrollEdgeRuntime: (r) => execSvc.enrollEdgeRuntime(r),
+    revokeEdgeRuntime: (id) => execSvc.revokeEdgeRuntime(id),
 
-    registerNode: (node): FedOpsResult<ControlPlaneNode> => {
-      nodes = [...nodes, clone(node)];
-      return ok(node);
-    },
-    heartbeatNode: (nodeId, timestamp): FedOpsResult<ControlPlaneNode> => {
-      const idx = nodes.findIndex((n) => n.nodeId === nodeId);
-      if (idx === -1) return fail('CONTROL_PLANE_NODE_NOT_FOUND', 'Node not found.');
-      nodes[idx] = { ...nodes[idx], lastHeartbeatAt: timestamp, status: 'active', version: nodes[idx].version + 1 };
-      return ok(nodes[idx]);
-    },
+    // Collaboration & Marketplace (4.7L-4.7P)
+    createCollaborationSpace: (s) => collabSvc.createCollaborationSpace(s),
+    shareArtifact: (a) => collabSvc.shareArtifact(a),
+    publishKnowledgePackage: (p) => collabSvc.publishKnowledgePackage(p),
+    registerFederatedProvider: (p) => collabSvc.registerFederatedProvider(p),
+    publishMarketplacePackage: (p) => collabSvc.publishMarketplacePackage(p),
+    installMarketplacePackage: (id) => collabSvc.installMarketplacePackage(id),
+    recordAttestation: (a) => collabSvc.recordAttestation(a),
+    revokeAttestation: (id) => collabSvc.revokeAttestation(id),
 
-    requestRemoteExecution: (req): FedOpsResult<RemoteExecutionRequest> => {
-      if (!req.signatureRef || req.signatureRef.length === 0) return fail('MISSING_SIGNATURE', 'Remote execution request must have a signature.');
-      if (!req.nonce || req.nonce.length === 0) return fail('MISSING_NONCE', 'Remote execution request must have a nonce for replay protection.');
-      if (execReqs.some((existing) => existing.nonce === req.nonce)) return fail('DUPLICATE_NONCE', 'Nonce already used; possible replay attack.');
-      if (req.expiresAt && req.expiresAt < new Date().toISOString()) return fail('EXPIRED_REQUEST', 'Remote execution request has expired.');
-      execReqs = [...execReqs, clone(req)];
-      return ok(req);
-    },
-    recordRemoteResult: (result): FedOpsResult<RemoteExecutionResult> => {
-      execResults = [...execResults, clone(result)];
-      return ok(result);
-    },
+    // Governance (4.7J-4.7K, 4.7Q, 4.7U-4.7W)
+    recordOfflineOperation: (o) => govSvc.recordOfflineOperation(o),
+    startSyncSession: (s) => govSvc.startSyncSession(s),
+    defineResidencyRule: (r) => govSvc.defineResidencyRule(r),
+    validateDataResidency: (id, reg) => govSvc.validateDataResidency(id, reg),
+    assignEntitlement: (e) => govSvc.assignEntitlement(e),
+    setQuota: (q) => govSvc.setQuota(q),
+    consumeQuota: (id, amt) => govSvc.consumeQuota(id, amt),
+    generateGlobalView: (v) => govSvc.generateGlobalView(v),
+    recordComplianceEvidence: (e) => govSvc.recordComplianceEvidence(e),
 
-    registerFederatedAgent: (agent): FedOpsResult<FederatedAgent> => {
-      agents = [...agents, clone(agent)];
-      return ok(agent);
-    },
-    updateAgentStatus: (agentId, status): FedOpsResult<FederatedAgent> => {
-      const idx = agents.findIndex((a) => a.agentId === agentId);
-      if (idx === -1) return fail('FEDERATED_AGENT_NOT_FOUND', 'Agent not found.');
-      agents[idx] = { ...agents[idx], status };
-      return ok(agents[idx]);
-    },
-
-    enrollEdgeRuntime: (runtime): FedOpsResult<EdgeRuntime> => {
-      runtimes = [...runtimes, clone(runtime)];
-      return ok(runtime);
-    },
-    revokeEdgeRuntime: (runtimeId): FedOpsResult<EdgeRuntime> => {
-      const idx = runtimes.findIndex((r) => r.runtimeId === runtimeId);
-      if (idx === -1) return fail('EDGE_RUNTIME_NOT_FOUND', 'Runtime not found.');
-      runtimes[idx] = { ...runtimes[idx], status: 'revoked' };
-      return ok(runtimes[idx]);
-    },
-
-    recordOfflineOperation: (op): FedOpsResult<OfflineOperation> => {
-      offlineOps = [...offlineOps, clone(op)];
-      return ok(op);
-    },
-    startSyncSession: (session): FedOpsResult<SynchronizationSession> => {
-      syncSessions = [...syncSessions, clone(session)];
-      return ok(session);
-    },
-
-    defineResidencyRule: (rule): FedOpsResult<DataResidencyRule> => {
-      residencyRules = [...residencyRules, clone(rule)];
-      return ok(rule);
-    },
-    validateDataResidency: (ruleId, targetRegion): FedOpsResult<boolean> => {
-      const rule = residencyRules.find((r) => r.ruleId === ruleId);
-      if (!rule) return fail('DATA_RESIDENCY_RULE_NOT_FOUND', 'Rule not found.');
-      return ok(rule.allowedStorageRegions.includes(targetRegion));
-    },
-
-    createCollaborationSpace: (space): FedOpsResult<CollaborationSpace> => {
-      collabSpaces = [...collabSpaces, clone(space)];
-      return ok(space);
-    },
-    shareArtifact: (artifact): FedOpsResult<SharedArtifact> => {
-      sharedArtifacts = [...sharedArtifacts, clone(artifact)];
-      return ok(artifact);
-    },
-
-    publishKnowledgePackage: (pkg): FedOpsResult<KnowledgeExchangePackage> => {
-      knowledgePackages = [...knowledgePackages, clone(pkg)];
-      return ok(pkg);
-    },
-
-    registerFederatedProvider: (provider): FedOpsResult<FederatedProvider> => {
-      fedProviders = [...fedProviders, clone(provider)];
-      return ok(provider);
-    },
-
-    publishMarketplacePackage: (pkg): FedOpsResult<MarketplacePackage> => {
-      mktPackages = [...mktPackages, clone(pkg)];
-      return ok(pkg);
-    },
-    installMarketplacePackage: (packageId): FedOpsResult<MarketplacePackage> => {
-      const idx = mktPackages.findIndex((p) => p.packageId === packageId);
-      if (idx === -1) return fail('MARKETPLACE_PACKAGE_NOT_FOUND', 'Package not found.');
-      mktPackages[idx] = { ...mktPackages[idx], installed: true };
-      return ok(mktPackages[idx]);
-    },
-
-    recordAttestation: (attestation): FedOpsResult<PackageAttestation> => {
-      attestations = [...attestations, clone(attestation)];
-      return ok(attestation);
-    },
-    revokeAttestation: (attestationId): FedOpsResult<PackageAttestation> => {
-      const idx = attestations.findIndex((a) => a.attestationId === attestationId);
-      if (idx === -1) return fail('ATTESTATION_NOT_FOUND', 'Attestation not found.');
-      attestations[idx] = { ...attestations[idx], status: 'revoked' };
-      return ok(attestations[idx]);
-    },
-
-    assignEntitlement: (entitlement): FedOpsResult<Entitlement> => {
-      entitlements = [...entitlements, clone(entitlement)];
-      return ok(entitlement);
-    },
-    setQuota: (quota): FedOpsResult<Quota> => {
-      quotas = [...quotas, clone(quota)];
-      return ok(quota);
-    },
-    consumeQuota: (quotaId, amount): FedOpsResult<Quota> => {
-      const idx = quotas.findIndex((q) => q.quotaId === quotaId);
-      if (idx === -1) return fail('QUOTA_NOT_FOUND', 'Quota not found.');
-      quotas[idx] = { ...quotas[idx], currentUsage: quotas[idx].currentUsage + amount };
-      return ok(quotas[idx]);
-    },
-
-    publishFederatedEvent: (event): FedOpsResult<FederatedEvent> => {
-      fedEvents = [...fedEvents, clone(event)];
-      return ok(event);
-    },
-    updateReplicationCursor: (cursor): FedOpsResult<ReplicationCursor> => {
-      const idx = cursors.findIndex((c) => c.cursorId === cursor.cursorId);
-      if (idx >= 0) cursors[idx] = clone(cursor);
-      else cursors = [...cursors, clone(cursor)];
-      return ok(cursor);
-    },
-
-    recordConflict: (conflict): FedOpsResult<ConflictRecord> => {
-      conflicts = [...conflicts, clone(conflict)];
-      return ok(conflict);
-    },
-    resolveConflict: (conflictId, method): FedOpsResult<ConflictRecord> => {
-      const idx = conflicts.findIndex((c) => c.conflictId === conflictId);
-      if (idx === -1) return fail('CONFLICT_NOT_FOUND', 'Conflict not found.');
-      conflicts[idx] = {
-        ...conflicts[idx],
-        status: method === 'deterministic_merge' ? 'resolved_auto' : 'resolved_manual',
-        resolutionMethod: method,
-        resolvedAt: new Date().toISOString(),
-      };
-      return ok(conflicts[idx]);
-    },
-
-    registerRegion: (region): FedOpsResult<RegionalControlPlane> => {
-      regions = [...regions, clone(region)];
-      return ok(region);
-    },
-    failoverRegion: (regionId, targetRegionId): FedOpsResult<RegionalControlPlane> => {
-      const idx = regions.findIndex((r) => r.regionId === regionId);
-      if (idx === -1) return fail('REGION_NOT_FOUND', 'Region not found.');
-      regions[idx] = { ...regions[idx], status: 'degraded', failoverTargetRegionId: targetRegionId };
-      return ok(regions[idx]);
-    },
-
-    generateGlobalView: (view): FedOpsResult<GlobalOperationalView> => {
-      globalViews = [...globalViews, clone(view)];
-      return ok(view);
-    },
-
-    recordComplianceEvidence: (evidence): FedOpsResult<ComplianceEvidencePackage> => {
-      complianceEvidence = [...complianceEvidence, clone(evidence)];
-      return ok(evidence);
-    },
+    // Infrastructure (4.7R-4.7T)
+    publishFederatedEvent: (e) => infraSvc.publishFederatedEvent(e),
+    updateReplicationCursor: (c) => infraSvc.updateReplicationCursor(c),
+    recordConflict: (c) => infraSvc.recordConflict(c),
+    resolveConflict: (id, m) => infraSvc.resolveConflict(id, m),
+    registerRegion: (r) => infraSvc.registerRegion(r),
+    failoverRegion: (id, target) => infraSvc.failoverRegion(id, target),
   });
-
-  return service;
 };
