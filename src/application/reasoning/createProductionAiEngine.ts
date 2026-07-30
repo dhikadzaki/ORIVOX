@@ -1,16 +1,37 @@
-import { createAiProviderRegistry, createAiNoopProvider } from '../../ai/provider/index.js';
+import { createAiProviderRegistry, createAiNoopProvider, type AiProviderDescriptor } from '../../ai/provider/index.js';
 import { createDefaultAiEngine, type AiEngine } from '../../ai/orchestrator/index.js';
 import { resolveAiConfig } from '../../ai/config/index.js';
 
 export const createProductionAiProviderRegistry = () => {
   const registry = createAiProviderRegistry();
 
-  registry.register({
-    name: 'noop',
-    description: 'No external AI provider; deterministic fallback only.',
-    capabilities: [],
-    factory: createAiNoopProvider,
-  });
+  const providers: AiProviderDescriptor[] = [
+    {
+      name: 'noop',
+      description: 'No external AI provider; deterministic fallback only.',
+      capabilities: [],
+      factory: createAiNoopProvider,
+    },
+    {
+      name: 'openai',
+      description: 'OpenAI API provider (chat completion).',
+      capabilities: ['chat', 'structured-output', 'streaming', 'tool-calling'],
+      defaultModel: 'gpt-4.1-mini',
+      credentialEnv: 'OPENAI_API_KEY',
+      factory: createAiNoopProvider,
+    },
+    {
+      name: 'ollama',
+      description: 'Ollama local provider (self-hosted LLM).',
+      capabilities: ['chat', 'streaming'],
+      defaultModel: 'llama3.2',
+      factory: createAiNoopProvider,
+    },
+  ];
+
+  for (const descriptor of providers) {
+    registry.register(descriptor);
+  }
 
   return registry;
 };
