@@ -21,7 +21,7 @@ import { redactText } from './infrastructure/security/redaction.js';
 import { createFileRequirementsAnalysisRepository } from './infrastructure/storage/requirementsAnalysisRepository.js';
 import { createFileRequirementsSessionRepository } from './infrastructure/storage/requirementsSessionRepository.js';
 import { startOrivoxRepl } from './cli/orivox-repl.js';
-import { createProductionAiEngine } from './application/reasoning/createProductionAiEngine.js';
+import { createProductionAiEngine, createAiEngineReasoningProvider } from './application/reasoning/createProductionAiEngine.js';
 import { createArchitectureIntelligenceFacade } from './application/architecture/architecture-intelligence-facade.js';
 import {
   BrainRegistry,
@@ -80,31 +80,31 @@ export const main = async (
       providerDescriptors.map((provider) => [provider.name, provider.credentialEnv])
     ),
   });
-  const provider = providerRegistry.create(providerConfiguration, process.env);
   const packageSource = createBundledKnowledgePackageSource();
   let brain: BrainRegistry | undefined;
   const getBrain = (): BrainRegistry => {
     brain ??= createBrainRegistry({ packageSource });
     return brain;
   };
+  const aiEngine = createProductionAiEngine();
+  const aiProvider = createAiEngineReasoningProvider();
   const patrol = createSystemPatrol({
     version: packageMetadata.version,
     packageRoot,
     cwd,
     workspaceRepository,
-    provider,
+    provider: aiProvider,
     providerConfiguration,
     commandNames: COMMAND_NAMES,
     packageSource,
     getBrain,
   });
-  const aiEngine = createProductionAiEngine();
   const architectureIntelligence = createArchitectureIntelligenceFacade(cwd);
   const context = createCommandContext({
     version: packageMetadata.version,
     cwd,
     workspaceRepository,
-    provider,
+    provider: aiProvider,
     aiEngine,
     architectureIntelligence,
     providerConfiguration,
