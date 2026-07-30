@@ -21,4 +21,19 @@ describe('Phase 4.5 Engineering Hardening', () => {
     assert.doesNotThrow(() => createSupplyChainService());
     assert.doesNotThrow(() => createDeploymentService());
   });
+
+  it('prevents production recreate deployment (45SEC-001)', () => {
+    const deployment = createDeploymentService();
+    const result = deployment.planDeployment('production', 'recreate', 'release.1');
+    assert.equal(result.ok, false);
+  });
+
+  it('detects destructive migration patterns (45SEC-002)', () => {
+    const migration = createMigrationService();
+    const result = migration.planMigration([
+      { changeId: 'chg.1', type: 'drop_table', target: 'users', description: 'Drop users table', backwardCompatible: false, destructive: true, requiresApproval: true, rollbackStrategy: 'restore from backup' },
+    ]);
+    assert.equal(result.ok, true);
+    assert.equal(result.value!.requiresApproval, true);
+  });
 });
