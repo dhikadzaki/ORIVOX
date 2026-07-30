@@ -207,7 +207,7 @@ describe('provider registry', () => {
     const registry = createProviderRegistry();
     assert.deepEqual(
       registry.list().map((entry) => entry.name),
-      ['noop', 'openai', 'ollama']
+      ['noop', 'openai', 'ollama', 'groq']
     );
     assert.equal(registry.has('OPENAI'), true);
 
