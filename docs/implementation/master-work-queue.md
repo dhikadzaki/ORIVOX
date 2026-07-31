@@ -206,13 +206,20 @@ R2-013 Wire Groq provider into CLI via AI engine adapter ✅
 R2-014 Phase 4.8A Mission contract foundation ✅
 R2-015 Phase 4.8B-4.8X Mission Intelligence domain (23 sub-service modules) ✅
 R2-016 Phase 4.8Y Mission CLI (`orivox mission create|inspect|status|...`) ✅
+R2-017 Phase 4.9A-4.9Y Constitutional Intelligence domain (25 sub-services) ✅
+R2-018 Phase 4.9Y CLI (`orivox constitution inspect|articles|health|simulate`) ✅
 ```
 
 ## Current Status
 
 ```text
-Phase 4.8: ✅ VERIFIED — Mission Intelligence, Enterprise Decision Control & Adaptive Organization Platform
-Phase 4.9: 🔒 BLOCKED — Menunggu instruksi Project Owner
+Phase 4.1-4.3: ✅ VERIFIED
+Phase 4.4:     ⚠️ PARTIAL (20 domain repos pending)
+Phase 4.5:     ✅ VERIFIED
+Phase 4.6:     ⚠️ PARTIAL (analytical logic pending)
+Phase 4.7:     ⚠️ PARTIAL (V/X/Y pending)
+Phase 4.8:     ✅ VERIFIED — Mission Intelligence
+Phase 4.9:     ✅ VERIFIED — Constitutional Governance
 ```
 
 ## Remaining Items
@@ -228,8 +235,7 @@ Phase 4.9: 🔒 BLOCKED — Menunggu instruksi Project Owner
 ## Next Work Item
 
 ```text
-Phase 4.9 — Constitutional Intelligence, Institutional Assurance & Long-Horizon Autonomous Governance
-Prompt: docs/prompts/orivox-phase-4.9-master-implementation-prompt.md
+Melanjutkan ke Phase 5.0 — menunggu instruksi Project Owner.
 ```
 
 ## Controlled Active Phase Queue
