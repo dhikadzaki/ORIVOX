@@ -1,0 +1,33 @@
+import type { ApprovalResult } from './approval-result.js';
+import type { ComplianceFinding } from './compliance-finding.js';
+import type { DownstreamUsageReadiness } from './downstream-usage-readiness.js';
+import type { GovernanceDecision } from './governance-decision.js';
+import type { GovernanceError } from './governance-error.js';
+import type { GovernanceEvidence } from './governance-evidence.js';
+import type { GovernanceFinding } from './governance-finding.js';
+import type { GovernanceMetadata } from './governance-metadata.js';
+import type { GovernancePolicyRef } from './governance-policy.js';
+import type { GovernanceStatus } from './governance-status.js';
+import type { GovernanceSummary } from './governance-summary.js';
+import type { GovernanceWarning } from './governance-warning.js';
+import type { QualityGateResult } from './quality-gate-result.js';
+import type { RiskAssessment } from './risk-assessment.js';
+
+export type GovernanceSnapshot = Readonly<{
+  schemaVersion: string;
+  executionId: string;
+  status: GovernanceStatus;
+  decision: GovernanceDecision;
+  summary: GovernanceSummary;
+  policy: GovernancePolicyRef;
+  qualityGates: readonly QualityGateResult[];
+  findings: readonly GovernanceFinding[];
+  risks: readonly RiskAssessment[];
+  compliance: readonly ComplianceFinding[];
+  approval: ApprovalResult;
+  downstreamUsage: DownstreamUsageReadiness;
+  evidence: readonly GovernanceEvidence[];
+  warnings: readonly GovernanceWarning[];
+  errors: readonly GovernanceError[];
+  metadata: GovernanceMetadata;
+}>;

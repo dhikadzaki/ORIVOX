@@ -54,6 +54,11 @@ export const commandCatalog = deepFreeze<CommandHelp[]>([
         description: 'Evaluate whether a request is within ORIVOX scope.',
       },
       {
+        command: 'requirements',
+        name: 'orivox requirements <analyze|show|questions|export|clear|session>',
+        description: 'Analyze, refine, persist, and export project requirements.',
+      },
+      {
         command: 'knowledge',
         name: 'orivox knowledge',
         description: 'Show the Architecture Knowledge Engine summary.',
@@ -92,6 +97,26 @@ export const commandCatalog = deepFreeze<CommandHelp[]>([
         command: 'architect',
         name: 'orivox architect recommend [flags]',
         description: 'Recommend an architecture style using deterministic rules.',
+      },
+      {
+        command: 'architecture',
+        name: 'orivox architecture project <create|list|get|complete>',
+        description: 'Manage architecture intelligence projects.',
+      },
+      {
+        command: 'federation',
+        name: 'orivox federation <status>',
+        description: 'Display federation status and manage federated services.',
+      },
+      {
+        command: 'mission',
+        name: 'orivox mission <create|inspect|status|objectives|risks>',
+        description: 'Manage missions and strategic intelligence (Phase 4.8).',
+      },
+      {
+        command: 'constitution',
+        name: 'orivox constitution <inspect|articles|health|simulate>',
+        description: 'Constitutional governance and institutional assurance (Phase 4.9).',
       },
 ]);
 

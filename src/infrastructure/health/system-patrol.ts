@@ -744,6 +744,7 @@ export const createSystemPatrol = (options: SystemPatrolOptions): SystemPatrol =
           'identity',
           'init',
           'scope',
+          'requirements',
           'knowledge',
           'architect',
         ];

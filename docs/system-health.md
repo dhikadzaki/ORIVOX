@@ -110,6 +110,15 @@ CLI exit codes are suitable for scripts and CI:
 Unexpected top-level errors are printed without a stack trace and exit with
 code `1`. Set `ORIVOX_DEBUG` to include the stack trace during diagnosis.
 
+Requirements JSON and Markdown modes suppress the human-readable startup health
+report so stdout remains machine-readable. Startup checks still execute and can
+still raise the process exit code.
+
+Requirements storage uses independent lock and atomic-write files under
+`.orivox/`. Startup, status, help, doctor, and repository construction do not
+create these files. `requirements clear` removes only the current analysis;
+session reset is an explicit REPL action and does not clear Brain Memory.
+
 ## Quality Gate
 
 The release gate is:

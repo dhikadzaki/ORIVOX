@@ -1,6 +1,7 @@
 import { CommandContext } from '../../application/commandContext.js';
 import { statusCommand } from '../../application/commands/statusCommand.js';
 import { showBanner } from '../banner.js';
+import { showAnimatedIntro } from '../animated-intro.js';
 import { bullet, section, statusLine, printError, c } from '../output.js';
 
 export const executeDefault = async (
@@ -9,6 +10,8 @@ export const executeDefault = async (
 ): Promise<number> => {
   try {
     const result = await statusCommand(context);
+
+    await showAnimatedIntro();
 
     showBanner({
       version: result.version,

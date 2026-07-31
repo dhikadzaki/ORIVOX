@@ -98,13 +98,27 @@ const safeEndpoint = (
   }
 };
 
+let _legacyProviderWarned = false;
+
+const warnLegacyProviderEnv = (): void => {
+  if (!_legacyProviderWarned) {
+    console.warn('[deprecation] Environment variable ORIVOX_PROVIDER is deprecated. Use ORIVOX_AI_PROVIDER instead.');
+    _legacyProviderWarned = true;
+  }
+};
+
 export const resolveProviderConfiguration = (
   options: ResolveProviderConfigurationOptions = {}
 ): ProviderConfiguration => {
   const env = options.env ?? process.env;
   const workspaceConfig = options.workspace?.provider;
   const override = value(options.providerOverride);
-  const environmentProvider = value(env.ORIVOX_PROVIDER);
+  const aiProviderEnv = value(env.ORIVOX_AI_PROVIDER);
+  const legacyProviderEnv = value(env.ORIVOX_PROVIDER);
+  if (aiProviderEnv !== undefined && legacyProviderEnv !== undefined) {
+    warnLegacyProviderEnv();
+  }
+  const environmentProvider = aiProviderEnv ?? (legacyProviderEnv !== undefined ? (warnLegacyProviderEnv(), legacyProviderEnv) : undefined);
   const workspaceProvider = value(workspaceConfig?.name);
   const selected = (
     override ?? environmentProvider ?? workspaceProvider ?? 'noop'
@@ -129,8 +143,16 @@ export const resolveProviderConfiguration = (
       : selected === 'ollama'
         ? OLLAMA_DEFAULT_MODEL
         : undefined;
+  let _legacyModelWarned = false;
+  const warnLegacyModelEnv = (): void => {
+    if (!_legacyModelWarned) {
+      console.warn('[deprecation] Environment variable ORIVOX_MODEL is deprecated. Use ORIVOX_AI_MODEL instead.');
+      _legacyModelWarned = true;
+    }
+  };
   const model =
-    value(env.ORIVOX_MODEL) ??
+    value(env.ORIVOX_AI_MODEL) ??
+    (value(env.ORIVOX_MODEL) !== undefined ? (warnLegacyModelEnv(), value(env.ORIVOX_MODEL)) : undefined) ??
     (workspaceMatches ? value(workspaceConfig?.model) : undefined) ??
     defaultModel;
   const ollamaEnvironmentEndpoint =

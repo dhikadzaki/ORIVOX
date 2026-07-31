@@ -111,6 +111,22 @@ performs another module's work.
 - Central registry of all brain modules.
 - Wires modules together without exposing concrete dependencies to the outside.
 
+### Requirements Analysis
+
+Requirements Analysis is a separate deterministic core domain under
+`src/core/requirements/`. It evaluates explicit project descriptions before
+architecture recommendation and does not change Cortex, Decision, or Knowledge
+responsibilities.
+
+The application layer may enrich a deterministic analysis through the existing
+`ReasoningProvider`, but provider output remains unconfirmed until a user
+explicitly supplies the information. Validated analyses are persisted through a
+dedicated repository, not in Knowledge or `workspace.json`.
+
+After a successful save, the current process may place a concise confirmed
+summary in the existing `project` Memory category. The full input, raw provider
+response, and unconfirmed AI suggestions are not stored in Brain Memory.
+
 ## Absolute rules
 
 - Knowledge never performs reasoning.
@@ -139,6 +155,7 @@ The Brain Core is structurally complete. Phase 3.5 supplies a deterministic,
 sourced knowledge-package framework and the 20-record
 `architecture-foundations` starter package. The broader taxonomy contains 751
 units and remains in progress. The Brain is not yet intelligent; future phases
-will add requirement discovery, architecture recommendation, blueprint
-generation, and review behavior without moving those responsibilities into
-Knowledge.
+will add intelligence without changing module responsibilities. ORIVOX now also
+includes the separate Phase 4.2 Requirements Analysis boundary. Architecture
+recommendation, blueprint generation, and review behavior remain independent
+future concerns and do not move into Knowledge.

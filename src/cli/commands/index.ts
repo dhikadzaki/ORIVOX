@@ -1,9 +1,10 @@
 import { CommandContext } from '../../application/commandContext.js';
 import { commandCatalog } from '../../application/commands/helpCommand.js';
-import { print, printError, c } from '../output.js';
+import { print, printError } from '../output.js';
 import { parseLogFlags } from '../logger.js';
 import { formatUserError } from '../user-error.js';
 import { executeArchitect } from './architect.js';
+import { executeArchitectureProject } from './architecture-project.js';
 import { executeDefault } from './default.js';
 import { executeDoctor } from './doctor.js';
 import { executeHelp } from './help.js';
@@ -19,6 +20,10 @@ import { executeStatus } from './status.js';
 import { executeStyles } from './styles.js';
 import { executeTechnologies } from './technologies.js';
 import { executeProvider } from './provider.js';
+import { executeRequirements } from './requirements.js';
+import { executeFederation } from './federation.js';
+import { executeMission } from './mission.js';
+import { executeConstitution } from './constitution.js';
 
 export const COMMAND_NAMES = Object.freeze(
   commandCatalog.flatMap((entry) =>
@@ -48,9 +53,10 @@ export const run = async (
   argv: string[],
   context: CommandContext
 ): Promise<number> => {
-  const remainingArgs = parseLogFlags(argv);
-  const [rawCommandName, ...args] = remainingArgs;
-  const commandName = rawCommandName?.toLowerCase();
+  // Requirements accepts natural-language input; do not strip flag-like words
+  // after the command name. Leading global log flags are parsed by main().
+  const remainingArgs = argv[0] === 'requirements' ? argv : parseLogFlags(argv);
+  const [commandName, ...args] = remainingArgs;
 
   if (
     commandName &&
@@ -66,16 +72,6 @@ export const run = async (
     });
     printError(error);
     return 2;
-  }
-
-  if (
-    commandName &&
-    argumentFreeCommands.has(commandName) &&
-    (args.includes('--help') || args.includes('-h'))
-  ) {
-    print(`${c('bold')}${commandName}${c('reset')} does not accept additional arguments.`);
-    print(`Run ${c('bold')}orivox help${c('reset')} for a list of available commands.`);
-    return 0;
   }
 
   switch (commandName) {
@@ -100,6 +96,8 @@ export const run = async (
       return executeInit(args, context);
     case 'scope':
       return executeScope(args);
+    case 'requirements':
+      return executeRequirements(args, context);
     case 'knowledge':
       return executeKnowledge(context);
     case 'principles':
@@ -114,15 +112,23 @@ export const run = async (
       return executeTechnologies();
     case 'quality':
       return executeQuality();
+    case 'architecture':
+      return executeArchitectureProject(args, context);
     case 'architect':
       return executeArchitect(args);
+    case 'federation':
+      return executeFederation(args);
+    case 'mission':
+      return executeMission(args, context.cwd);
+    case 'constitution':
+      return executeConstitution(args);
     case undefined:
     case '':
       return executeDefault(args, context);
     default:
       const error = formatUserError({
         problem: `Unknown command: ${commandName}`,
-        cause: `'${rawCommandName}' is not a recognized ORIVOX command.`,
+        cause: `'${commandName}' is not a recognized ORIVOX command.`,
         solution: 'Run `orivox help` to list available commands.',
       });
       printError(error);

@@ -64,6 +64,22 @@ const builtInDescriptors: ProviderDescriptor[] = [
         fetch,
       }),
   },
+  {
+    name: 'groq',
+    description: 'Groq LPU inference (OpenAI-compatible). Managed by new AI engine.',
+    defaultModel: 'llama-3.3-70b-versatile',
+    defaultEndpoint: 'https://api.groq.com/openai/v1',
+    credentialEnv: 'GROQ_API_KEY',
+    create: (configuration, credential, fetch) =>
+      createOpenAIReasoningProvider({
+        model: configuration.model ?? 'llama-3.3-70b-versatile',
+        endpoint: configuration.endpoint ?? 'https://api.groq.com/openai/v1',
+        apiKey: credential,
+        timeoutMs: configuration.timeoutMs,
+        retry: configuration.retry,
+        fetch,
+      }),
+  },
 ];
 
 export const createProviderRegistry = (

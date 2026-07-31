@@ -1,181 +1,276 @@
 import { emitKeypressEvents } from 'node:readline';
 
-const RAW_COLORS = {
-  reset: '\x1b[0m',
-  bold: '\x1b[1m',
-  dim: '\x1b[2m',
-  cyan: '\x1b[36m',
-  green: '\x1b[32m',
-  yellow: '\x1b[33m',
-  red: '\x1b[31m',
-  inverse: '\x1b[7m',
-};
-
-const colorEnabled =
-  process.stdout.isTTY === true && process.env.NO_COLOR == null;
-const clr = (name: keyof typeof RAW_COLORS): string =>
-  colorEnabled ? RAW_COLORS[name] : '';
+import { c } from './output.js';
+import {
+  fitText,
+  padVisible,
+  renderRule,
+  shouldUseAscii,
+  terminalWidth,
+  visibleLength,
+} from './terminal-design.js';
 
 const HIDE_CURSOR = '\x1b[?25l';
 const SHOW_CURSOR = '\x1b[?25h';
-const CLEAR_LINE = '\x1b[K';
+const CLEAR_LINE = '\x1b[2K';
+const MIN_MENU_WIDTH = 64;
+const MAX_MENU_WIDTH = 160;
 
 export interface MenuItem {
   command: string;
   label: string;
   description: string;
+  group?: string;
+  icon?: string;
+  shortcut?: string;
 }
 
-export interface MenuResult {
-  selected: string;
+export interface RenderedMenu {
+  lines: string[];
+  filteredItems: readonly MenuItem[];
+  cursor: number;
 }
+
+export interface MenuRenderOptions {
+  filter?: string;
+  cursor?: number;
+  width?: number;
+  maximumItems?: number;
+  prompt?: string;
+  queryPrefix?: string;
+}
+
+const normalizeQuery = (filter: string): string =>
+  filter.trim().replace(/^\//u, '').toLocaleLowerCase('en-US');
+
+const acronym = (value: string): string =>
+  value
+    .split(/[^a-zA-Z0-9]+/u)
+    .filter(Boolean)
+    .map((word) => word[0] ?? '')
+    .join('')
+    .toLocaleLowerCase('en-US');
+
+const isSubsequence = (query: string, value: string): boolean => {
+  let index = 0;
+  for (const char of value) {
+    if (char === query[index]) index += 1;
+    if (index === query.length) return true;
+  }
+  return query.length === 0;
+};
+
+const fuzzyScore = (item: MenuItem, query: string): number | null => {
+  if (!query) return 0;
+  const command = item.command.toLocaleLowerCase('en-US');
+  const commandName = command.replace(/^\//u, '');
+  const label = item.label.toLocaleLowerCase('en-US');
+  const description = item.description.toLocaleLowerCase('en-US');
+  const searchable = `${commandName} ${label}`;
+  if (command === `/${query}` || commandName === query) return 1000;
+  if (commandName.startsWith(query) || command.startsWith(query)) return 900;
+  if (label.split(/\s+/u).some((word) => word.startsWith(query))) return 760;
+  if (acronym(label).startsWith(query)) return 700;
+  if (searchable.includes(query)) return 620;
+  if (isSubsequence(query, searchable)) return 460;
+  if (description.includes(query)) return 260;
+  if (isSubsequence(query, description)) return 120;
+  return null;
+};
+
+export const resolveMenuWidth = (width = terminalWidth()): number => {
+  const terminal = Math.max(40, Math.floor(width));
+  const desired = Math.floor(terminal * 0.85);
+  return Math.min(terminal, Math.max(Math.min(MIN_MENU_WIDTH, terminal), Math.min(MAX_MENU_WIDTH, desired)));
+};
+
+export const filterMenuItems = (
+  items: readonly MenuItem[],
+  filter: string
+): readonly MenuItem[] => {
+  const query = normalizeQuery(filter);
+  if (!query) return items;
+  return items
+    .map((item, index) => ({ item, index, score: fuzzyScore(item, query) }))
+    .filter((result): result is { item: MenuItem; index: number; score: number } => result.score !== null)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map((result) => result.item);
+};
 
 const visibleItems = (
-  items: MenuItem[],
+  items: readonly MenuItem[],
   cursor: number,
-  maxHeight: number
+  maximum: number
 ): { start: number; end: number } => {
-  const half = Math.floor(maxHeight / 2);
+  const half = Math.floor(maximum / 2);
   let start = Math.max(0, cursor - half);
-  const end = Math.min(items.length, start + maxHeight);
-  if (end - start < maxHeight && start > 0) {
-    start = Math.max(0, end - maxHeight);
-  }
+  const end = Math.min(items.length, start + maximum);
+  if (end - start < maximum) start = Math.max(0, end - maximum);
   return { start, end };
 };
 
-export const showMenu = (
-  items: MenuItem[],
-  title: string
-): Promise<MenuResult | null> => {
-  return new Promise((resolve) => {
-    if (items.length === 0) {
-      resolve(null);
-      return;
+export const renderMenuFrame = (
+  items: readonly MenuItem[],
+  _title: string,
+  options: MenuRenderOptions = {}
+): RenderedMenu => {
+  const filter = options.filter ?? '';
+  const filteredItems = filterMenuItems(items, filter);
+  const maximumItems = options.maximumItems ?? 8;
+  const width = resolveMenuWidth(options.width ?? terminalWidth());
+  const innerWidth = width;
+  const cursor = filteredItems.length === 0
+    ? 0
+    : Math.max(0, Math.min(options.cursor ?? 0, filteredItems.length - 1));
+  const { start, end } = visibleItems(filteredItems, cursor, maximumItems);
+  const ascii = shouldUseAscii();
+  const commandWidth = Math.min(22, Math.max(14, Math.floor(innerWidth * 0.2)));
+  const shortcutWidth = innerWidth >= 96 ? 12 : 0;
+  const descWidth = Math.max(18, innerWidth - commandWidth - shortcutWidth - 5);
+  const lines: string[] = [renderRule(width, ascii)];
+
+  if (filteredItems.length === 0) {
+    lines.push(`${c('dim')}No matching commands. Try /requirements, /status, or /dashboard.${c('reset')}`);
+  } else {
+    if (start > 0) {
+      lines.push(`${c('dim')}${ascii ? '^' : '↑'} ${start} more${c('reset')}`);
     }
+    let currentGroup = '';
+    for (let index = start; index < end; index += 1) {
+      const item = filteredItems[index];
+      if (!item) continue;
+      const group = item.group ?? 'Commands';
+      if (group !== currentGroup) {
+        currentGroup = group;
+        lines.push(`${c('dim')}${fitText(group.toLocaleUpperCase('en-US'), innerWidth)}${c('reset')}`);
+      }
+      const selected = index === cursor;
+      const marker = selected ? `${c('green')}${ascii ? '>' : '›'}${c('reset')}` : ' ';
+      const plainCommand = fitText(item.command, commandWidth);
+      const plainDescription = fitText(item.description, descWidth);
+      const command = selected
+        ? `${c('bold')}${c('green')}${plainCommand}${c('reset')}`
+        : `${c('bold')}${plainCommand}${c('reset')}`;
+      const description = `${c('dim')}${plainDescription}${c('reset')}`;
+      const shortcut = shortcutWidth > 0 ? `${c('dim')}${fitText(item.shortcut ?? '', shortcutWidth)}${c('reset')}` : '';
+      const row = `${marker} ${padVisible(command, commandWidth)} ${padVisible(description, descWidth)}${shortcutWidth > 0 ? ` ${shortcut}` : ''}`;
+      lines.push(fitText(row, innerWidth));
+    }
+    if (end < filteredItems.length) {
+      lines.push(`${c('dim')}${ascii ? 'v' : '↓'} ${filteredItems.length - end} more${c('reset')}`);
+    }
+  }
 
-    const originalMode = process.stdin.isRaw;
+  lines.push(renderRule(width, ascii));
+  const query = `${options.queryPrefix ?? '/'}${normalizeQuery(filter)}`;
+  const hint = `${ascii ? 'Up/Down' : '↑↓'} move  Enter run  Tab complete  Esc close`;
+  const searchLabel = `Search ${query || '/'}`;
+  lines.push(`${c('dim')}${fitText(`${searchLabel}${' '.repeat(Math.max(1, width - visibleLength(searchLabel) - visibleLength(hint)))}${hint}`, width)}${c('reset')}`);
+  if (options.prompt !== undefined) lines.push(fitText(`${options.prompt}${query}`, width));
+  return { lines, filteredItems, cursor };
+};
+
+const clearArea = (count: number): void => {
+  if (count === 0) return;
+  process.stdout.write('\r');
+  for (let i = 0; i < count; i += 1) {
+    process.stdout.write(CLEAR_LINE);
+    if (i < count - 1) process.stdout.write('\x1b[1A');
+  }
+};
+
+export const showMenu = async (
+  items: readonly MenuItem[],
+  title: string,
+  options?: { clearOnFinish?: boolean; prompt?: string; queryPrefix?: string }
+): Promise<MenuItem | null> => {
+  if (
+    items.length === 0 ||
+    process.stdin.isTTY !== true ||
+    process.stdout.isTTY !== true
+  ) {
+    return null;
+  }
+
+  return new Promise<MenuItem | null>((resolve) => {
+    const originalRawMode = process.stdin.isRaw;
     let cursor = 0;
-    let filterText = '';
+    let filter = '';
+    let renderedLines = 0;
+    const clearOnFinish = options?.clearOnFinish ?? false;
 
-    const filtered = (): MenuItem[] => {
-      if (!filterText) return items;
-      const lower = filterText.toLowerCase();
-      return items.filter(
-        (item) =>
-          item.command.includes(lower) ||
-          item.label.toLowerCase().includes(lower) ||
-          item.description.toLowerCase().includes(lower)
-      );
+    const filteredItems = (): readonly MenuItem[] => filterMenuItems(items, filter);
+
+    const render = (): void => {
+      clearArea(renderedLines);
+      const rendered = renderMenuFrame(items, title, {
+        cursor,
+        filter,
+        prompt: options?.prompt,
+        queryPrefix: options?.queryPrefix,
+      });
+      cursor = rendered.cursor;
+      const lines = rendered.lines;
+      process.stdout.write(lines.join('\n'));
+      renderedLines = lines.length;
     };
 
-    const render = () => {
-      const list = filtered();
-      const { start, end } = visibleItems(list, cursor, 8);
-      const lines: string[] = [];
-
-      lines.push(`\n  ${clr('bold')}${clr('cyan')}${title}${clr('reset')}`);
-
-      if (filterText) {
-        lines.push(`  ${clr('dim')}filter: ${filterText}${clr('reset')}`);
-      }
-
-      lines.push(`${clr('dim')}  ${'─'.repeat(48)}${clr('reset')}`);
-
-      for (let i = start; i < end; i += 1) {
-        const item = list[i];
-        const isSelected = i === cursor;
-        const prefix = isSelected ? `${clr('green')}→${clr('reset')} ` : '  ';
-        const label = isSelected
-          ? `${clr('inverse')} ${item.command} ${clr('reset')}`
-          : item.command;
-        const desc =
-          item.description.length > 40
-            ? `${item.description.slice(0, 38)}..`
-            : item.description;
-        lines.push(`  ${prefix}${clr('bold')}${label}${clr('reset')}  ${clr('dim')}${desc}${clr('reset')}`);
-      }
-
-      lines.push(`${clr('dim')}  ${'─'.repeat(48)}${clr('reset')}`);
-      lines.push(
-        `  ${clr('dim')}↑↓ navigate  Enter select  Esc cancel  type to filter${clr('reset')}`
-      );
-
-      const output = `\x1b[${lines.length}A${lines.map((l) => `${CLEAR_LINE}${l}`).join('\n')}`;
-      process.stdout.write(output);
-    };
-
-    const cleanup = () => {
-      process.stdin.setRawMode(originalMode);
-      process.stdin.removeListener('keypress', onKey);
+    const cleanup = (): void => {
+      process.stdin.removeListener('keypress', onKeypress);
+      process.stdin.setRawMode(originalRawMode);
       process.stdout.write(SHOW_CURSOR);
+      process.stdin.pause();
     };
 
-    const finish = (result: MenuItem | null) => {
-      const list = filtered();
-      const lines = list.length > 0 ? 8 + (filterText ? 1 : 0) + 1 : 3;
-      process.stdout.write(`\x1b[${lines}A`);
-      for (let i = 0; i < lines; i += 1) {
-        process.stdout.write(`${CLEAR_LINE}\n`);
-      }
-      process.stdout.write(`\x1b[${lines}A`);
+    const finish = (selection: MenuItem | null): void => {
+      if (clearOnFinish) clearArea(renderedLines);
       cleanup();
-      resolve(result ? { selected: result.command } : null);
+      process.stdout.write('\n');
+      resolve(selection);
     };
 
-    const onKey = (_str: string, key: { name?: string; ctrl?: boolean }) => {
-      const list = filtered();
-
-      if (key.name === 'escape' || (key.ctrl && key.name === 'c')) {
+    const onKeypress = (
+      text: string | undefined,
+      key: { name?: string; ctrl?: boolean }
+    ): void => {
+      const list = filteredItems();
+      if (key.name === 'escape' || (key.ctrl === true && key.name === 'c')) {
         finish(null);
         return;
       }
-
       if (key.name === 'return' || key.name === 'enter') {
-        if (list.length > 0) {
-          finish(list[cursor]);
-        }
+        finish(list[cursor] ?? null);
         return;
       }
-
-      if (key.name === 'up') {
-        cursor = cursor > 0 ? cursor - 1 : list.length - 1;
-        render();
-        return;
-      }
-
-      if (key.name === 'down') {
-        cursor = cursor < list.length - 1 ? cursor + 1 : 0;
-        render();
-        return;
-      }
-
-      if (key.name === 'backspace') {
-        filterText = filterText.slice(0, -1);
-        cursor = 0;
-        render();
-        return;
-      }
-
       if (key.name === 'tab') {
-        finish(list[cursor]);
-        return;
-      }
-
-      if (key.name && key.name.length === 1 && !key.ctrl) {
-        filterText += key.name;
-        cursor = 0;
+        const selected = list[cursor];
+        if (selected !== undefined) filter = selected.command.replace(/^\//u, '');
         render();
         return;
       }
+      if (key.name === 'up') {
+        if (list.length > 0) cursor = (cursor - 1 + list.length) % list.length;
+      } else if (key.name === 'down') {
+        if (list.length > 0) cursor = (cursor + 1) % list.length;
+      } else if (key.name === 'pageup' || key.name === 'pagedown') {
+        return;
+      } else if (key.name === 'backspace') {
+        filter = filter.slice(0, -1);
+        cursor = 0;
+      } else if ((text?.length ?? 0) === 1 && key.ctrl !== true) {
+        filter += text ?? '';
+        cursor = 0;
+      } else {
+        return;
+      }
+      render();
     };
 
     process.stdin.setRawMode(true);
     process.stdin.resume();
     emitKeypressEvents(process.stdin);
-    process.stdin.on('keypress', onKey);
+    process.stdin.on('keypress', onKeypress);
     process.stdout.write(HIDE_CURSOR);
-    process.stdout.write('\n');
     render();
   });
 };

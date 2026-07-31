@@ -155,7 +155,7 @@ describe('provider application commands', () => {
     });
 
     const providers = listProviders(context);
-    assert.equal(providers.length, 3);
+    assert.equal(providers.length, 4);
     assert.equal(providers.find((provider) => provider.name === 'noop')?.selected, true);
     assert.equal(getProviderStatus(context).connectivity, 'not-tested');
   });
