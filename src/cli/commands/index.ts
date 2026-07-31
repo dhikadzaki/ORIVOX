@@ -23,6 +23,7 @@ import { executeProvider } from './provider.js';
 import { executeRequirements } from './requirements.js';
 import { executeFederation } from './federation.js';
 import { executeMission } from './mission.js';
+import { executeConstitution } from './constitution.js';
 
 export const COMMAND_NAMES = Object.freeze(
   commandCatalog.flatMap((entry) =>
@@ -119,6 +120,8 @@ export const run = async (
       return executeFederation(args);
     case 'mission':
       return executeMission(args, context.cwd);
+    case 'constitution':
+      return executeConstitution(args);
     case undefined:
     case '':
       return executeDefault(args, context);

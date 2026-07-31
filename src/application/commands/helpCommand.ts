@@ -113,6 +113,11 @@ export const commandCatalog = deepFreeze<CommandHelp[]>([
         name: 'orivox mission <create|inspect|status|objectives|risks>',
         description: 'Manage missions and strategic intelligence (Phase 4.8).',
       },
+      {
+        command: 'constitution',
+        name: 'orivox constitution <inspect|articles|health|simulate>',
+        description: 'Constitutional governance and institutional assurance (Phase 4.9).',
+      },
 ]);
 
 export const helpCommand = async (): Promise<{ commands: CommandHelp[] }> => {
